@@ -145,7 +145,7 @@ function Projects({ filter, onChange }: { filter: Filter; onChange: (f: Filter) 
 				<div className="section-head" data-reveal>
 					<div>
 						<BlurText id="projectsTitle" text="Projects" by="char" />
-						<p>Demo 는 가상 데이터로 목록·상세·예약 흐름을 직접 눌러 볼 수 있는 화면이에요.</p>
+						<p>Demo 는 가상 데이터로 목록·상세·예약 흐름을 직접 눌러 볼 수 있는 화면입니다.</p>
 					</div>
 					<div className="filters" role="group" aria-label="프로젝트 필터">
 						{FILTERS.filter((f) => countBy(f.key) > 0).map((f) => (
@@ -163,7 +163,7 @@ function Projects({ filter, onChange }: { filter: Filter; onChange: (f: Filter) 
 						))}
 					</div>
 				) : (
-					<p className="empty is-on">이 조건에 맞는 프로젝트가 없어요.</p>
+					<p className="empty is-on">이 조건에 맞는 프로젝트가 없습니다.</p>
 				)}
 			</div>
 		</section>

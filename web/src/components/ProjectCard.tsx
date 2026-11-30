@@ -24,7 +24,7 @@ export function ProjectLinks({ project, withDetail = false }: { project: Project
 				</a>
 			)}
 			{project.download && (
-				<a href={project.download} rel="noopener" title="Windows 용 실행 파일(.exe)을 내려받아요">
+				<a href={project.download} rel="noopener" title="Windows 용 실행 파일(.exe)을 내려받습니다">
 					내려받기 <IconDown />
 				</a>
 			)}
