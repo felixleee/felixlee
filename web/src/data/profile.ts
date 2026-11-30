@@ -4,12 +4,12 @@ export const profile = {
 	nameEn: 'Lee Jae Youn',
 	handle: 'jaeyoun.lee',
 	roleLine: 'Front-end Developer · UX/UI Designer · Stable & Communicative',
-	headline: ['디자인부터', '프런트 개발까지,'],
+	headline: ['디자인부터', '프론트 개발까지,'],
 	headlineEm: '한 사람이 끝까지.',
 	lead: '여행·교육·제조 관리자 시스템까지, 화면을 디자인, 설계하고 개발해 온 이재윤입니다.',
 	years: '2020 — 2026',
 	resume: 'files/lee_resume_ns.pdf',
-	whatIDo: ['UX/UI 디자인', '퍼블리싱', '프런트엔드 개발', '운영·유지보수'],
+	whatIDo: ['UX/UI 디자인', '퍼블리싱', '프론트엔드 개발', '운영·유지보수'],
 	stack: ['HTML', 'CSS · SCSS', 'JavaScript', 'jQuery', 'Vue.js', 'Next.js', 'React', '반응형 · 적응형 웹'],
 	howIWork: {
 		title: '고객사와 직접 이야기하며, 한 사람이 처음부터 끝까지.',
@@ -18,7 +18,7 @@ export const profile = {
 			{ icon: 'chat', title: '요구 정리', desc: '고객사와 직접 만나 필요한 것을 정리' },
 			{ icon: 'layout', title: '화면 설계 · 디자인', desc: '흐름을 그리고 화면을 디자인' },
 			{ icon: 'code', title: '퍼블리싱', desc: '반응형 · 적응형 웹으로 구현' },
-			{ icon: 'braces', title: '프런트 개발', desc: 'React · Vue 로 기능을 연결' },
+			{ icon: 'braces', title: '프론트 개발', desc: 'React · Vue 로 기능을 연결' },
 			{ icon: 'cycle', title: '운영 · 유지보수', desc: '오픈 뒤에도 고치고 다듬기' }
 		],
 		owner: '이 다섯 단계를 모두 직접 해요'

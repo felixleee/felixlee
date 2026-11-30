@@ -50,7 +50,7 @@ export const FILTERS: { key: FilterKey | 'all'; label: string }[] = [
 	{ key: 'all', label: '전체' },
 	{ key: 'demo', label: '데모 체험' },
 	{ key: 'side', label: '개인 프로젝트' },
-	{ key: 'dev', label: '프런트 개발' },
+	{ key: 'dev', label: '프론트 개발' },
 	{ key: 'responsive', label: '반응형' },
 	{ key: 'adaptive', label: '적응형' },
 	{ key: 'admin', label: '관리자' }
@@ -110,7 +110,7 @@ export const projects: Project[] = [
 		format: '웹앱',
 		stack: 'Cloudflare Workers · D1',
 		point: '둘이 번갈아 커피를 살 때 다음 차례를 알려 주는 웹앱이에요. 화면부터 서버 · DB · 앱 창까지 직접 만들었어요.',
-		roles: ['기획 · 디자인', '프런트 · 백엔드', '서버리스 배포'],
+		roles: ['기획 · 디자인', '프론트 · 백엔드', '서버리스 배포'],
 		tags: ['side', 'dev'],
 		thumb: 'img/whoscoffee.jpg',
 		download: 'https://github.com/felixleee/WHOSCOFFEE/releases/latest/download/WHOSCOFFEE.exe',
@@ -209,12 +209,12 @@ export const projects: Project[] = [
 		category: '자전거 라이딩 플랫폼',
 		format: '반응형',
 		stack: 'Vue.js',
-		point: '운영 중인 라이딩 플랫폼의 UI/UX를 다시 정리하고 Vue.js로 프런트를 개발했어요.',
+		point: '운영 중인 라이딩 플랫폼의 UI/UX를 다시 정리하고 Vue.js로 프론트를 개발했어요.',
 		roles: ['UI/UX 재정리', '퍼블리싱', 'Vue.js 개발'],
 		tags: ['dev', 'responsive'],
 		thumb: 'img/airbike.jpg',
 		live: 'https://airbike.tours',
-		description: '자전거 라이딩 플랫폼이에요. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프런트 개발을 맡았어요.'
+		description: '자전거 라이딩 플랫폼이에요. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프론트 개발을 맡았어요.'
 	},
 	{
 		slug: 'bs-uhak',
@@ -223,12 +223,12 @@ export const projects: Project[] = [
 		category: '어학연수 플랫폼',
 		format: '반응형',
 		stack: 'Next.js',
-		point: '어학연수 플랫폼을 UI/UX 디자인부터 Next.js 프런트 개발까지 맡았어요.',
+		point: '어학연수 플랫폼을 UI/UX 디자인부터 Next.js 프론트 개발까지 맡았어요.',
 		roles: ['UI/UX 디자인', '퍼블리싱', 'Next.js 개발'],
 		tags: ['dev', 'responsive'],
 		thumb: 'img/bs_uhak.jpg',
 		live: 'https://www.bs-uhak.com',
-		description: '어학연수 플랫폼 프로젝트예요. Next.js로 개발했고, UI/UX 디자인부터 퍼블리싱을 포함한 프런트 개발까지 맡았어요.'
+		description: '어학연수 플랫폼 프로젝트예요. Next.js로 개발했고, UI/UX 디자인부터 퍼블리싱을 포함한 프론트 개발까지 맡았어요.'
 	},
 	{
 		slug: 'woojoo',
@@ -242,7 +242,7 @@ export const projects: Project[] = [
 		tags: ['dev', 'responsive'],
 		thumb: 'img/woojoo.jpg',
 		live: 'https://www.woo-joo.com',
-		description: '유학원의 프로그램을 소개하는 사이트예요. Next.js로 개발했고, 사이트 전체의 디자인과 프런트 개발을 맡았어요.'
+		description: '유학원의 프로그램을 소개하는 사이트예요. Next.js로 개발했고, 사이트 전체의 디자인과 프론트 개발을 맡았어요.'
 	},
 	{
 		slug: 'stx-engine',
@@ -362,12 +362,12 @@ export const projects: Project[] = [
 		date: '2021.02',
 		category: '아웃도어 브랜드 쇼핑몰',
 		format: '적응형',
-		point: '메인 · 상세를 리뉴얼하며 프런트 기능을 개발하고, 이벤트 페이지 제작까지 이어서 맡았어요.',
-		roles: ['리뉴얼', '프런트 기능 개발', '이벤트 페이지'],
+		point: '메인 · 상세를 리뉴얼하며 프론트 기능을 개발하고, 이벤트 페이지 제작까지 이어서 맡았어요.',
+		roles: ['리뉴얼', '프론트 기능 개발', '이벤트 페이지'],
 		tags: ['adaptive'],
 		thumb: 'img/treksta.jpg',
 		live: 'https://www.treksta.co.kr/',
-		description: '아웃도어 브랜드의 공식 쇼핑몰이에요. 메인과 상세 페이지 리뉴얼, 프런트 기능 개발을 했고, 이후 배너와 이벤트 페이지 제작 등 유지보수를 맡았어요.'
+		description: '아웃도어 브랜드의 공식 쇼핑몰이에요. 메인과 상세 페이지 리뉴얼, 프론트 기능 개발을 했고, 이후 배너와 이벤트 페이지 제작 등 유지보수를 맡았어요.'
 	},
 	{
 		slug: 'touroffice-tms',
@@ -418,12 +418,12 @@ export const projects: Project[] = [
 		date: '2020.10',
 		category: '국내여행 전문 여행사',
 		format: '적응형',
-		point: '메인 · 상세를 퍼블리싱하고, 오픈 후 추가 기능 개발 등 프런트 유지보수를 맡았어요.',
+		point: '메인 · 상세를 퍼블리싱하고, 오픈 후 추가 기능 개발 등 프론트 유지보수를 맡았어요.',
 		roles: ['퍼블리싱', '추가 기능 개발', '유지보수'],
 		tags: ['adaptive'],
 		thumb: 'img/tourboss.jpg',
 		live: 'https://www.tourboss.co.kr/',
-		description: '국내여행 전문 여행사 사이트예요. 메인과 상세 페이지 퍼블리싱을 진행했고, 완료 후 추가 기능 개발 등 프런트 유지보수를 맡았어요.'
+		description: '국내여행 전문 여행사 사이트예요. 메인과 상세 페이지 퍼블리싱을 진행했고, 완료 후 추가 기능 개발 등 프론트 유지보수를 맡았어요.'
 	},
 	{
 		slug: 'touroffice',
