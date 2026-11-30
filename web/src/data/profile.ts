@@ -10,7 +10,9 @@ export const profile = {
 	years: '2020 — 2026',
 	resume: 'files/lee_resume_ns.pdf',
 	whatIDo: ['UX/UI 디자인', '퍼블리싱', '프론트엔드 개발', '운영·유지보수'],
-	stack: ['HTML', 'CSS · SCSS', 'JavaScript', 'jQuery', 'Vue.js', 'Next.js', 'React', '반응형 · 적응형 웹'],
+	stack: ['HTML', 'CSS · SCSS', 'Tailwind CSS', 'JavaScript', 'TypeScript', 'jQuery', 'Vue.js', 'Next.js', 'React', 'Redux', '반응형 · 적응형 웹', 'Figma'],
+	/** 주력은 아니지만 읽고 고칠 수 있는 정도 — Stack 아래 옅은 칩으로 (Familiar with) */
+	familiar: ['SQL (MSSQL · MySQL · PostgreSQL)', 'C# · .NET', 'Node.js', 'Cloudflare Workers', 'PHP'],
 	howIWork: {
 		title: '고객사와 직접 이야기하며, 한 사람이 처음부터 끝까지.',
 		/** icon 은 Home.tsx 의 WORK_ICONS 키 */

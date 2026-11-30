@@ -128,6 +128,14 @@ function Hero({ onShowDemos }: { onShowDemos: () => void }) {
 								<li key={s}>{s}</li>
 							))}
 						</ul>
+						<p className="tile-title" style={{ marginTop: 20 }}>
+							Familiar with
+						</p>
+						<ul className="chips chips-soft">
+							{profile.familiar.map((s) => (
+								<li key={s}>{s}</li>
+							))}
+						</ul>
 					</div>
 
 					<HowIWork />

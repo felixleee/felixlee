@@ -136,7 +136,8 @@ button.tile-stat:hover { transform: translateY(-2px); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { background: var(--chip); color: var(--chip-ink); font-size: 13px; padding: 6px 12px; border-radius: 999px; }
 .chips-role li { background: var(--tag); color: var(--tag-ink); font-weight: 600; }
-
+/* 주력이 아닌 기술 — 바탕 없이 테두리만, 글자는 옅게 */
+.chips-soft li { background: transparent; color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
 /* ---------- How I work — 일하는 순서 (스테퍼) ----------
    기본 스타일 = 다 켜진 마지막 모습. 애니메이션은 시작 모습만 정의(fill backwards)하고,
    화면에 들어와 .is-in 이 붙기 전까지는 멈춰 있음 → 끝나면 기본 스타일로 돌아가 hover 도 그대로 먹음 */
