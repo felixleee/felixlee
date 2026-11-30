@@ -161,12 +161,15 @@ export function useScrollReveal() {
 			if (added.size) take([...added], true);
 		});
 		mo.observe(document.getElementById('root') ?? document.body, { childList: true, subtree: true });
-		// 안전망 — 스크롤이 멈췄는데 화면 안(또는 위)에 아직 기다리는 요소가 있으면 보여 준다
+		// 안전망 — 스크롤이 멈췄는데 선 위(또는 화면 위)에 아직 기다리는 요소가 있으면 보여 준다.
+		// 페이지 끝에 닿았으면 더 올라올 수 없으니, 선 아래라도 화면에 보이는 건 모두 보여 줌 (세로로 긴 화면의 맨 아래 칸)
 		let idle = 0;
 		const onScroll = () => {
 			clearTimeout(idle);
 			idle = window.setTimeout(() => {
-				const late = [...document.querySelectorAll(`[${WAIT}]`)].filter((el) => el.getBoundingClientRect().top < limit());
+				const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+				const edge = atEnd ? window.innerHeight : limit();
+				const late = [...document.querySelectorAll(`[${WAIT}]`)].filter((el) => el.getBoundingClientRect().top < edge);
 				if (late.length) play(late);
 			}, 250);
 		};
