@@ -22,19 +22,28 @@ const HOME_RAIL = [
 	{ id: 'contact', label: 'Contact' }
 ];
 
-/** How I work — 단계가 왼쪽부터 차례로 켜지는 스테퍼 (화면에 들어올 때 한 번) */
+/** 다섯 단계 불이 다 켜지고 담당 표시가 나타난 뒤(3.2초) 2초 더 있다가 끔 — portfolio.css 의 How I work 시간과 맞춤 */
+const WORK_LIGHTS_OFF_MS = 5200;
+
+/** How I work — 선이 지나갈 때마다 단계에 불이 켜지고, 다 켜진 뒤 함께 꺼지는 스테퍼 (화면에 들어올 때 한 번) */
 function HowIWork() {
 	const w = profile.howIWork;
 	const { ref, inView } = useInView<HTMLDivElement>(0.35);
 	const [on, setOn] = useState(false);
+	const [done, setDone] = useState(false);
 	useEffect(() => {
 		if (!inView) return;
 		// 첫 화면 인트로로 칸들이 자리 잡는 중이면, 다 놓인 뒤에 단계를 켬
-		const t = window.setTimeout(() => setOn(true), document.documentElement.classList.contains('intro') ? 600 : 0);
+		const t = window.setTimeout(() => setOn(true), document.documentElement.classList.contains('intro') ? 1000 : 0);
 		return () => window.clearTimeout(t);
 	}, [inView]);
+	useEffect(() => {
+		if (!on) return;
+		const t = window.setTimeout(() => setDone(true), WORK_LIGHTS_OFF_MS);
+		return () => window.clearTimeout(t);
+	}, [on]);
 	return (
-		<div ref={ref} className={`tile tile-work${on ? ' is-in' : ''}`} data-reveal>
+		<div ref={ref} className={`tile tile-work${on ? ' is-in' : ''}${done ? ' is-done' : ''}`} data-reveal>
 			<p className="tile-title" style={{ marginBottom: 0 }}>
 				How I work
 			</p>
