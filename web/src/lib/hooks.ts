@@ -92,7 +92,11 @@ export function useScrollReveal() {
 		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 		const SEL = '[data-reveal]:not([data-revealed])';
 		const WAIT = 'data-reveal-wait'; // 화면 아래에서 기다리는 중 (CSS 가 투명하게)
-		const limit = () => window.innerHeight * 0.92;
+		/** 나타나는 선 — 요소 윗부분이 화면 아래 끝에서 이만큼(높이 비율) 올라온 선에 닿으면 재생 */
+		const LINE = 0.2;
+		const DURATION = 1200; // 떠오르는 시간 (ms)
+		const STAGGER = 110; // 함께 들어온 요소끼리의 시차 (ms)
+		const limit = () => window.innerHeight * (1 - LINE);
 		const done = (el: Element) => {
 			io.unobserve(el);
 			el.removeAttribute(WAIT);
@@ -103,7 +107,7 @@ export function useScrollReveal() {
 			const items = els.map((el) => ({ el, r: el.getBoundingClientRect() })).sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
 			items.forEach(({ el }, n) => {
 				done(el);
-				const delay = Math.min(n, 5) * 90;
+				const delay = Math.min(n, 5) * STAGGER;
 				if (el.getAttribute('data-reveal') === 'blur') {
 					// 흐릿한 글자가 또렷해지는 제목 (BlurText) — 제목은 그대로 두고 글자(단어)마다 시차
 					el.querySelectorAll('.bt').forEach((part, i) =>
@@ -117,7 +121,7 @@ export function useScrollReveal() {
 					return;
 				}
 				el.animate([{ opacity: 0, translate: '0 32px' }, { opacity: 1, translate: '0 0' }], {
-					duration: 900,
+					duration: DURATION,
 					delay,
 					easing: 'cubic-bezier(.16, 1, .3, 1)',
 					fill: 'backwards'
@@ -129,7 +133,7 @@ export function useScrollReveal() {
 				entries.filter((e) => !e.isIntersecting && e.boundingClientRect.bottom < 0).forEach((e) => done(e.target)); // 건너뛴 위쪽은 그냥 보여 줌
 				play(entries.filter((e) => e.isIntersecting).map((e) => e.target));
 			},
-			{ rootMargin: '0px 0px -8% 0px' }
+			{ rootMargin: `0px 0px -${LINE * 100}% 0px` }
 		);
 		/** 화면 아래 → 숨기고 기다림 / 화면 안 → (animate 면) 떠오르게, 아니면 그대로 / 화면 위 → 그대로 */
 		const take = (els: Element[], animate: boolean) => {
