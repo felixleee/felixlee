@@ -1,6 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
+import BlurText from '../components/BlurText';
 import { IconLeft, IconRight } from '../components/Icons';
 import { ProjectLinks } from '../components/ProjectCard';
+import RollText from '../components/RollText';
+import SectionRail, { type RailItem } from '../components/SectionRail';
 import { findProject, formatLabel, projects } from '../data/projects';
 import { useTitle } from '../lib/hooks';
 import { asset } from '../lib/util';
@@ -17,19 +20,34 @@ export default function ProjectDetail() {
 	const older = projects[i + 1];
 	const cs = project.caseStudy;
 
+	/** 왼쪽 세로 구간 표시 — 이 프로젝트에 있는 구간만 */
+	const rail: RailItem[] = [
+		{ id: 'overview', label: '개요' },
+		{ id: 'sec-intro', label: '소개' },
+		...(cs
+			? [
+					{ id: 'sec-bg', label: '배경' },
+					{ id: 'sec-did', label: '내가 한 일' },
+					...(cs.flow ? [{ id: 'sec-flow', label: cs.flow.title ?? '데모로 직접 해 보기' }] : []),
+					...(cs.shots && cs.shots.length > 0 ? [{ id: 'sec-shots', label: '화면' }] : [])
+				]
+			: [])
+	];
+
 	return (
-		<article className="detail">
+		// key: 다른 프로젝트로 넘어가면 새로 그려서 제목 · 등장 효과가 다시 재생되게
+		<article className="detail" key={project.slug}>
 			<div className="wrap">
 				<Link className="back" to={{ pathname: '/', hash: '#projects' }}>
 					<IconLeft /> 모든 프로젝트
 				</Link>
 
-				<header className="detail-head" data-reveal>
+				<header className="detail-head" id="overview" data-reveal>
 					<p className="eyebrow">
 						{project.date} · {project.format}
 						{project.stack ? ` · ${project.stack}` : ''}
 					</p>
-					<h1>{project.title}</h1>
+					<BlurText as="h1" text={project.title} />
 					<p className="lead">{project.point}</p>
 					<ProjectLinks project={project} />
 				</header>
@@ -64,20 +82,20 @@ export default function ProjectDetail() {
 				</dl>
 
 				<section className="detail-section" aria-labelledby="sec-intro" data-reveal>
-					<h2 id="sec-intro">프로젝트 소개</h2>
+					<BlurText id="sec-intro" text="프로젝트 소개" />
 					<p>{project.description}</p>
 				</section>
 
 				{cs && (
 					<>
 						<section className="detail-section" aria-labelledby="sec-bg" data-reveal>
-							<h2 id="sec-bg">배경</h2>
+							<BlurText id="sec-bg" text="배경" />
 							{cs.background.map((t) => (
 								<p key={t}>{t}</p>
 							))}
 						</section>
 						<section className="detail-section" aria-labelledby="sec-did" data-reveal>
-							<h2 id="sec-did">내가 한 일</h2>
+							<BlurText id="sec-did" text="내가 한 일" />
 							<ul className="bullets">
 								{cs.did.map((t) => (
 									<li key={t}>{t}</li>
@@ -86,7 +104,7 @@ export default function ProjectDetail() {
 						</section>
 						{cs.flow && (
 							<section className="detail-section" aria-labelledby="sec-flow" data-reveal>
-								<h2 id="sec-flow">{cs.flow.title ?? '데모로 직접 해 보기'}</h2>
+								<BlurText id="sec-flow" text={cs.flow.title ?? '데모로 직접 해 보기'} />
 								<ol className="steps">
 									{cs.flow.steps.map((t) => (
 										<li key={t}>{t}</li>
@@ -97,7 +115,7 @@ export default function ProjectDetail() {
 										{cs.flow.links.map((l, n) => (
 											// 실행 파일은 새 탭 없이 바로 내려받기
 											<a key={l.href} className={`btn${n === 0 ? ' btn-accent' : ''}`} href={asset(l.href)} target={/\.exe$/i.test(l.href) ? undefined : '_blank'} rel="noopener">
-												{l.label}
+												<RollText text={l.label} />
 											</a>
 										))}
 									</div>
@@ -107,7 +125,7 @@ export default function ProjectDetail() {
 						)}
 						{cs.shots && cs.shots.length > 0 && (
 							<section className="detail-section" aria-labelledby="sec-shots">
-								<h2 id="sec-shots" data-reveal>화면</h2>
+								<BlurText id="sec-shots" text="화면" />
 								<div className="shots">
 									{cs.shots.map((s) => (
 										<figure key={s.src} data-reveal>
@@ -144,6 +162,7 @@ export default function ProjectDetail() {
 					)}
 				</nav>
 			</div>
+			<SectionRail items={rail} />
 		</article>
 	);
 }

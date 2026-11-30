@@ -4,14 +4,24 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>이재윤 · Front-end Developer &amp; UX/UI Designer</title>
-	<meta name="description" content="디자인부터 프런트 개발까지 — 웹 퍼블리셔·프런트엔드 개발자 이재윤의 포트폴리오. 17개 프로젝트, 가상 데이터로 직접 체험하는 데모 8개.">
+	<!-- description · og:description 은 빌드 때 prerender 가 경로마다 채운다 (프로젝트 · 데모 개수는 projects.ts 에서 자동 계산) -->
+	<meta name="description" content="디자인부터 프런트 개발까지 — 웹 퍼블리셔·프런트엔드 개발자 이재윤의 포트폴리오.">
 	<meta property="og:title" content="이재윤 · Front-end Developer &amp; UX/UI Designer">
-	<meta property="og:description" content="디자인부터 프런트 개발까지, 한 사람이 끝까지. 프로젝트 17개 · 데모 8개">
+	<meta property="og:description" content="디자인부터 프런트 개발까지 — 웹 퍼블리셔·프런트엔드 개발자 이재윤의 포트폴리오.">
 	<meta property="og:image" content="https://felixleee.github.io/felixlee/img/toadmin.jpg">
 	<meta name="theme-color" content="#161412">
 	<script>
 		// 저장된 테마를 그리기 전에 적용 (깜빡임 방지)
 		try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) {}
+		// 첫 화면 인트로: 화면이 보이는 상태로 열 때만 (숨은 탭 · 움직임 줄이기 설정이면 건너뜀). 끝나면 떼어 다시 돌지 않게
+		try {
+			if (document.visibilityState === 'visible' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				var root = document.documentElement, endIntro = function () { root.classList.remove('intro'); };
+				root.classList.add('intro');
+				document.addEventListener('animationend', function (e) { if (e.animationName === 'intro-mark') endIntro(); });
+				setTimeout(endIntro, 4000);
+			}
+		} catch (e) {}
 	</script>
 	<link rel="preconnect" href="https://cdn.jsdelivr.net">
 	<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">

@@ -3,6 +3,7 @@ import { Link, Outlet, useLocation } from 'react-router-dom';
 import { profile } from '../data/profile';
 import { useScrolledPast, useScrollReveal, useTheme } from '../lib/hooks';
 import { IconMoon, IconSun, IconUp } from './Icons';
+import RollText from './RollText';
 
 /**
  * 주소가 바뀌면: #해시가 있으면 그 섹션으로, 없으면 맨 위로.
@@ -44,7 +45,9 @@ function Header() {
 				<nav className="nav" aria-label="주요 메뉴">
 					<Link to={{ pathname: '/', hash: '#projects' }}>Projects</Link>
 					<Link to={{ pathname: '/', hash: '#about' }}>About</Link>
-					<Link className="contact-link" to={{ pathname: '/', hash: '#contact' }}>Contact</Link>
+					<Link className="contact-link" to={{ pathname: '/', hash: '#contact' }}>
+						<RollText text="Contact" />
+					</Link>
 					<button type="button" className="theme-btn" onClick={toggle} aria-label="라이트/다크 테마 전환" aria-pressed={theme === 'light'}>
 						<IconMoon className="i-moon" />
 						<IconSun className="i-sun" />

@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
+import BlurText from '../components/BlurText';
 import ProjectCard from '../components/ProjectCard';
+import RollText from '../components/RollText';
+import SectionRail from '../components/SectionRail';
 import { IconBraces, IconChat, IconCode, IconCycle, IconDown, IconExternal, IconFile, IconLayout } from '../components/Icons';
 import { profile } from '../data/profile';
 import { countBy, FILTERS, projects, type FilterKey } from '../data/projects';
@@ -11,12 +14,27 @@ const isFilter = (v: string | null): v is Filter => !!v && FILTERS.some((f) => f
 
 const WORK_ICONS = { chat: IconChat, layout: IconLayout, code: IconCode, braces: IconBraces, cycle: IconCycle };
 
+/** 왼쪽 세로 구간 표시 */
+const HOME_RAIL = [
+	{ id: 'intro', label: '소개' },
+	{ id: 'projects', label: 'Projects' },
+	{ id: 'about', label: 'About' },
+	{ id: 'contact', label: 'Contact' }
+];
+
 /** How I work — 단계가 왼쪽부터 차례로 켜지는 스테퍼 (화면에 들어올 때 한 번) */
 function HowIWork() {
 	const w = profile.howIWork;
 	const { ref, inView } = useInView<HTMLDivElement>(0.35);
+	const [on, setOn] = useState(false);
+	useEffect(() => {
+		if (!inView) return;
+		// 첫 화면 인트로로 칸들이 자리 잡는 중이면, 다 놓인 뒤에 단계를 켬
+		const t = window.setTimeout(() => setOn(true), document.documentElement.classList.contains('intro') ? 600 : 0);
+		return () => window.clearTimeout(t);
+	}, [inView]);
 	return (
-		<div ref={ref} className={`tile tile-work${inView ? ' is-in' : ''}`} data-reveal>
+		<div ref={ref} className={`tile tile-work${on ? ' is-in' : ''}`} data-reveal>
 			<p className="tile-title" style={{ marginBottom: 0 }}>
 				How I work
 			</p>
@@ -48,7 +66,7 @@ function HowIWork() {
 
 function Hero({ onShowDemos }: { onShowDemos: () => void }) {
 	return (
-		<section className="hero" aria-labelledby="heroTitle">
+		<section className="hero" id="intro" aria-labelledby="heroTitle">
 			<div className="wrap">
 				<div className="bento">
 					<div className="tile tile-intro" data-reveal>
@@ -56,21 +74,22 @@ function Hero({ onShowDemos }: { onShowDemos: () => void }) {
 							<p className="eyebrow">{profile.roleLine}</p>
 							<h1 id="heroTitle">
 								{profile.headline.map((l) => (
-									<span key={l}>
-										{l}
-										<br />
+									<span key={l} className="h-line">
+										{l}{' '}
 									</span>
 								))}
-								<em>{profile.headlineEm}</em>
+								<em className="h-line">{profile.headlineEm}</em>
 							</h1>
 							<p className="lead">{profile.lead}</p>
 						</div>
 						<div className="hero-actions">
 							<a className="btn btn-accent" href="#projects">
-								프로젝트 보기 <IconDown />
+								<RollText text="프로젝트 보기" />
+								<IconDown />
 							</a>
 							<a className="btn" href={asset(profile.resume)} target="_blank" rel="noopener">
-								<IconFile /> Resume PDF
+								<IconFile />
+								<RollText text="Resume PDF" />
 							</a>
 						</div>
 					</div>
@@ -116,7 +135,7 @@ function Projects({ filter, onChange }: { filter: Filter; onChange: (f: Filter) 
 			<div className="wrap">
 				<div className="section-head" data-reveal>
 					<div>
-						<h2 id="projectsTitle">Projects</h2>
+						<BlurText id="projectsTitle" text="Projects" by="char" />
 						<p>Demo 는 가상 데이터로 목록·상세·예약 흐름을 직접 눌러 볼 수 있는 화면이에요.</p>
 					</div>
 					<div className="filters" role="group" aria-label="프로젝트 필터">
@@ -148,7 +167,7 @@ function About() {
 		<section className="section" id="about" aria-labelledby="aboutTitle">
 			<div className="wrap">
 				<div className="section-head" data-reveal>
-					<h2 id="aboutTitle">About</h2>
+					<BlurText id="aboutTitle" text="About" by="char" />
 				</div>
 				<div className="about">
 					<div className="about-photo" data-reveal>
@@ -162,7 +181,8 @@ function About() {
 						))}
 						<div className="hero-actions" style={{ marginTop: 24 }}>
 							<a className="btn btn-accent" href={asset(profile.resume)} target="_blank" rel="noopener">
-								<IconFile /> Resume PDF
+								<IconFile />
+								<RollText text="Resume PDF" />
 							</a>
 						</div>
 					</div>
@@ -214,6 +234,7 @@ export default function Home() {
 			/>
 			<Projects filter={filter} onChange={change} />
 			<About />
+			<SectionRail items={HOME_RAIL} />
 		</>
 	);
 }

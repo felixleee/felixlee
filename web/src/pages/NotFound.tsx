@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import RollText from '../components/RollText';
 import { useTitle } from '../lib/hooks';
 
 export default function NotFound() {
@@ -11,10 +12,10 @@ export default function NotFound() {
 				<p className="lead">주소가 바뀌었거나 없는 페이지예요.</p>
 				<div className="hero-actions">
 					<Link className="btn btn-accent" to="/">
-						첫 화면으로
+						<RollText text="첫 화면으로" />
 					</Link>
 					<Link className="btn" to={{ pathname: '/', hash: '#projects' }}>
-						프로젝트 보기
+						<RollText text="프로젝트 보기" />
 					</Link>
 				</div>
 			</div>

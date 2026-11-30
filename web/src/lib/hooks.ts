@@ -103,9 +103,22 @@ export function useScrollReveal() {
 			const items = els.map((el) => ({ el, r: el.getBoundingClientRect() })).sort((a, b) => a.r.top - b.r.top || a.r.left - b.r.left);
 			items.forEach(({ el }, n) => {
 				done(el);
+				const delay = Math.min(n, 5) * 90;
+				if (el.getAttribute('data-reveal') === 'blur') {
+					// 흐릿한 글자가 또렷해지는 제목 (BlurText) — 제목은 그대로 두고 글자(단어)마다 시차
+					el.querySelectorAll('.bt').forEach((part, i) =>
+						part.animate([{ opacity: 0, filter: 'blur(12px)', translate: '0 14px' }, { opacity: 1, filter: 'blur(0)', translate: '0 0' }], {
+							duration: 1000,
+							delay: delay + i * 60,
+							easing: 'cubic-bezier(.16, 1, .3, 1)',
+							fill: 'backwards'
+						})
+					);
+					return;
+				}
 				el.animate([{ opacity: 0, translate: '0 32px' }, { opacity: 1, translate: '0 0' }], {
 					duration: 900,
-					delay: Math.min(n, 5) * 90,
+					delay,
 					easing: 'cubic-bezier(.16, 1, .3, 1)',
 					fill: 'backwards'
 				});
