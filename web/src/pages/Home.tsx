@@ -128,14 +128,17 @@ function Hero({ onShowDemos }: { onShowDemos: () => void }) {
 								<li key={s}>{s}</li>
 							))}
 						</ul>
-						<p className="tile-title" style={{ marginTop: 20 }}>
-							Familiar with
-						</p>
-						<ul className="chips chips-soft">
-							{profile.familiar.map((s) => (
-								<li key={s}>{s}</li>
+						{/* 주력은 아닌 기술 — 칩 대신 작은 글 한 줄 */}
+						<p className="familiar-line">
+							<b>Familiar with</b>{' '}
+							{profile.familiar.map((s, i) => (
+								// 항목 안에서는 줄이 바뀌지 않게 (예: 'C# · .NET' 이 둘로 갈리지 않게)
+								<span key={s}>
+									{i > 0 && ' · '}
+									<span className="nowrap">{s}</span>
+								</span>
 							))}
-						</ul>
+						</p>
 					</div>
 
 					<HowIWork />

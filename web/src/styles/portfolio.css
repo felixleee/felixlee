@@ -108,8 +108,7 @@ button { font: inherit; color: inherit; }
 .hero h1 > span { display: block; }
 /* 형광펜: 글자 높이의 58 ~ 92% 에 띠 (인트로에서 띠 너비가 0 → 100% 로 그어짐) */
 .hero h1 em { display: inline-block; font-style: normal; color: var(--accent-text); padding: 0 .04em; background: linear-gradient(var(--em-mark), var(--em-mark)) no-repeat 0 88% / 100% 34%; }
-.hero .lead { margin-top: 16px; color: var(--sub); font-size: 16px; }
-.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
+.hero .lead { margin-top: 16px; color: var(--sub); font-size: 16px; }.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 28px; }
 .btn {
 	display: inline-flex; align-items: center; gap: 6px;
 	padding: 10px 18px; border-radius: 999px; font-size: 14px; font-weight: 600;
@@ -136,8 +135,10 @@ button.tile-stat:hover { transform: translateY(-2px); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips li { background: var(--chip); color: var(--chip-ink); font-size: 13px; padding: 6px 12px; border-radius: 999px; }
 .chips-role li { background: var(--tag); color: var(--tag-ink); font-weight: 600; }
-/* 주력이 아닌 기술 — 바탕 없이 테두리만, 글자는 옅게 */
-.chips-soft li { background: transparent; color: var(--sub); box-shadow: inset 0 0 0 1px var(--line); }
+/* 주력이 아닌 기술 (Familiar with) — 칩 대신 작은 글 한 줄 */
+.familiar-line { margin-top: 18px; font-size: 13px; line-height: 1.7; color: var(--sub); }
+.familiar-line b { margin-right: 4px; color: var(--fg); font-weight: 600; }
+.familiar-line .nowrap { white-space: nowrap; }
 /* ---------- How I work — 일하는 순서 (스테퍼) ----------
    기본 스타일 = 다 켜진 마지막 모습. 애니메이션은 시작 모습만 정의(fill backwards)하고,
    화면에 들어와 .is-in 이 붙기 전까지는 멈춰 있음 → 끝나면 기본 스타일로 돌아가 hover 도 그대로 먹음 */
