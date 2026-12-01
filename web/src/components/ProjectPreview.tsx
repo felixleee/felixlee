@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode, type SyntheticEvent } from 'react';
+import { useLocation } from 'react-router-dom';
 import type { Project } from '../data/projects';
 import { asset } from '../lib/util';
 
@@ -39,14 +40,16 @@ function Bar({ label, children }: { label: string; children?: ReactNode }) {
 	);
 }
 
-/** 체험 화면을 창 안에 — 누르기 전엔 썸네일만 (페이지가 무거워지지 않게), 누르면 그 자리에서 열림 */
+/** 체험 화면을 창 안에 — 누르기 전엔 썸네일만 (페이지가 무거워지지 않게), 누르면(또는 카드의 Try it 으로 들어오면) 그 자리에서 열림 */
 function DemoFrame({ project }: { project: Project }) {
+	const { state } = useLocation();
 	const stageRef = useRef<HTMLDivElement>(null);
 	const [started, setStarted] = useState(false);
 	const [dev, setDev] = useState<'pc' | 'mo'>('pc');
 	const [w, setW] = useState(0);
 
 	useEffect(() => {
+		if ((state as { try?: boolean } | null)?.try) setStarted(true); // 카드의 'Try it' 으로 들어오면 바로 켬
 		if (window.innerWidth < 760) setDev('mo'); // 휴대폰으로 보면 처음부터 모바일 화면
 		const el = stageRef.current;
 		if (!el) return;
@@ -80,8 +83,8 @@ function DemoFrame({ project }: { project: Project }) {
 						모바일
 					</button>
 				</span>
-				<a className="pv-open" href={src} target="_blank" rel="noopener">
-					새 창으로 ↗
+				<a className="pv-open" href={src} target="_blank" rel="noopener" title="가상 데이터로 만든 체험 화면을 새 탭에서 엽니다">
+					Playground ↗
 				</a>
 			</Bar>
 			<div ref={stageRef} className={`pv-stage is-${dev}`} style={{ height }}>

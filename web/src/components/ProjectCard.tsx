@@ -3,7 +3,13 @@ import { metaLine, type Project } from '../data/projects';
 import { asset } from '../lib/util';
 import { IconDown, IconExternal, IconPlay } from './Icons';
 
-/** Live(직접 운영하는 서비스) · Try it(가상 데이터로 눌러 보는 화면) · 내려받기(.exe) 버튼 */
+/**
+ * 카드 · 상세 맨 위 버튼
+ * - Live: 직접 운영하는 실제 서비스 (새 탭)
+ * - 가상 데이터 체험 화면: 카드에선 'Try it' → 상세 맨 위 미리보기 창에서 바로 켜짐,
+ *   상세에선 'Playground' → 체험 화면만 새 탭으로 (실제 사이트가 아니라 Live 와 구분)
+ * - 내려받기(.exe)
+ */
 export function ProjectLinks({ project, withDetail = false }: { project: Project; withDetail?: boolean }) {
 	if (!withDetail && !project.live && !project.demo && !project.download) return null; // 상세 페이지에 보여 줄 버튼이 없으면 빈 줄도 만들지 않음
 	return (
@@ -18,11 +24,16 @@ export function ProjectLinks({ project, withDetail = false }: { project: Project
 					Live <IconExternal />
 				</a>
 			)}
-			{project.demo && (
-				<a className="is-demo" href={asset(project.demo)} target="_blank" rel="noopener">
-					Try it <IconPlay />
-				</a>
-			)}
+			{project.demo &&
+				(withDetail ? (
+					<Link className="is-demo" to={`/projects/${project.slug}`} state={{ try: true }}>
+						Try it <IconPlay />
+					</Link>
+				) : (
+					<a className="is-demo" href={asset(project.demo)} target="_blank" rel="noopener" title="가상 데이터로 만든 체험 화면을 새 탭에서 엽니다">
+						Playground <IconExternal />
+					</a>
+				))}
 			{project.download && (
 				<a href={project.download} rel="noopener" title="Windows 용 실행 파일(.exe)을 내려받습니다">
 					내려받기 <IconDown />
