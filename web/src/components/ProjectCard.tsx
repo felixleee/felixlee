@@ -3,7 +3,7 @@ import { metaLine, type Project } from '../data/projects';
 import { asset } from '../lib/util';
 import { IconDown, IconExternal, IconPlay } from './Icons';
 
-/** Live(실서비스) · Demo(가상 데이터 데모) · 내려받기(.exe) 버튼 */
+/** Live(직접 운영하는 서비스) · Try it(가상 데이터로 눌러 보는 화면) · 내려받기(.exe) 버튼 */
 export function ProjectLinks({ project, withDetail = false }: { project: Project; withDetail?: boolean }) {
 	if (!withDetail && !project.live && !project.demo && !project.download) return null; // 상세 페이지에 보여 줄 버튼이 없으면 빈 줄도 만들지 않음
 	return (
@@ -20,7 +20,7 @@ export function ProjectLinks({ project, withDetail = false }: { project: Project
 			)}
 			{project.demo && (
 				<a className="is-demo" href={asset(project.demo)} target="_blank" rel="noopener">
-					Demo <IconPlay />
+					Try it <IconPlay />
 				</a>
 			)}
 			{project.download && (

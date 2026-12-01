@@ -88,7 +88,7 @@ function DemoFrame({ project }: { project: Project }) {
 				{!started ? (
 					<button type="button" className="pv-poster" onClick={() => setStarted(true)}>
 						<img src={asset(project.thumb)} alt="" width={1600} height={1000} />
-						<span>▶ 눌러서 미리보기</span>
+						<span>▶ Try it</span>
 					</button>
 				) : dev === 'pc' ? (
 					<iframe key="pc" src={src} title={title} onLoad={hideOverflowX} style={{ width: PC_W, height: PC_H, transform: `scale(${scale})` }} />

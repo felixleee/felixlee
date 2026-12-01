@@ -29,7 +29,7 @@ function headFor(path: string): Head {
 	if (path === '/404') return { title: `페이지를 찾을 수 없습니다 · ${profile.nameKo} 포트폴리오`, description: '주소가 바뀌었거나 없는 페이지입니다.' };
 	return {
 		title: SITE_TITLE,
-		description: `디자인부터 프론트 개발까지 — 웹 퍼블리셔·프론트엔드 개발자 ${profile.nameKo}의 포트폴리오. 프로젝트 ${projects.length}개, 가상 데이터로 직접 체험하는 데모 ${projects.filter((p) => p.demo).length}개.`
+		description: `디자인부터 프론트 개발까지 — 웹 퍼블리셔·프론트엔드 개발자 ${profile.nameKo}의 포트폴리오. 프로젝트 ${projects.length}개, 그중 ${projects.filter((p) => p.demo).length}개는 Try it 으로 직접 눌러 볼 수 있습니다.`
 	};
 }
 

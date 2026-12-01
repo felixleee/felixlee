@@ -29,7 +29,7 @@ export default function ProjectDetail() {
 			? [
 					{ id: 'sec-bg', label: '배경' },
 					{ id: 'sec-did', label: '내가 한 일' },
-					...(cs.flow ? [{ id: 'sec-flow', label: cs.flow.title ?? '데모로 직접 해 보기' }] : []),
+					...(cs.flow ? [{ id: 'sec-flow', label: cs.flow.title ?? '직접 해 보기' }] : []),
 					...(cs.shots && cs.shots.length > 0 ? [{ id: 'sec-shots', label: '화면' }] : [])
 				]
 			: [])
@@ -103,7 +103,7 @@ export default function ProjectDetail() {
 						</section>
 						{cs.flow && (
 							<section className="detail-section" aria-labelledby="sec-flow" data-reveal>
-								<BlurText id="sec-flow" text={cs.flow.title ?? '데모로 직접 해 보기'} />
+								<BlurText id="sec-flow" text={cs.flow.title ?? '직접 해 보기'} />
 								<ol className="steps">
 									{cs.flow.steps.map((t) => (
 										<li key={t}>{t}</li>

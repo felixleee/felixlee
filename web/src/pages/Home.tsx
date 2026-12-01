@@ -107,10 +107,10 @@ function Hero({ onShowDemos }: { onShowDemos: () => void }) {
 						<span className="num">{projects.length}</span>
 						<span className="label">projects · {profile.years}</span>
 					</a>
-					<button type="button" className="tile tile-stat" onClick={onShowDemos} aria-label="데모 체험 가능한 프로젝트만 보기" data-reveal>
+					<button type="button" className="tile tile-stat" onClick={onShowDemos} aria-label="Try it 으로 눌러 볼 수 있는 프로젝트만 보기" data-reveal>
 						<IconExternal className="go" />
 						<span className="num">{countBy('demo')}</span>
-						<span className="label">직접 눌러 보는 데모</span>
+						<span className="label">직접 눌러 보는 화면</span>
 					</button>
 
 					<div className="tile tile-stack" data-reveal>
@@ -156,7 +156,7 @@ function Projects({ filter, onChange }: { filter: Filter; onChange: (f: Filter) 
 				<div className="section-head" data-reveal>
 					<div>
 						<BlurText id="projectsTitle" text="Projects" by="char" />
-						<p>Demo 는 가상 데이터로 목록·상세·예약 흐름을 직접 눌러 볼 수 있는 화면입니다.</p>
+						<p>Try it 은 가상 데이터로 목록·상세·예약 흐름을 직접 눌러 볼 수 있는 화면입니다.</p>
 					</div>
 					<div className="filters" role="group" aria-label="프로젝트 필터">
 						{FILTERS.filter((f) => countBy(f.key) > 0).map((f) => (

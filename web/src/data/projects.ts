@@ -11,15 +11,15 @@ export interface CaseStudy {
 	background: string[];
 	/** 내가 맡아서 한 일 */
 	did: string[];
-	/** 데모에서 직접 따라 해 볼 수 있는 흐름 */
+	/** Try it 화면에서 직접 따라 해 볼 수 있는 흐름 */
 	flow?: {
-		/** 섹션 제목 (기본: 데모로 직접 해 보기) */
+		/** 섹션 제목 (기본: 직접 해 보기) */
 		title?: string;
 		steps: string[];
 		links?: { label: string; href: string }[];
 		note?: string;
 	};
-	/** 데모 화면 캡처 (web/public/case/ 아래) */
+	/** Try it 화면 캡처 (web/public/case/ 아래) */
 	shots?: { src: string; caption: string }[];
 }
 
@@ -50,7 +50,7 @@ export interface Project {
 
 export const FILTERS: { key: FilterKey | 'all'; label: string }[] = [
 	{ key: 'all', label: '전체' },
-	{ key: 'demo', label: '데모 체험' },
+	{ key: 'demo', label: 'Try it' },
 	{ key: 'side', label: '개인 프로젝트' },
 	{ key: 'dev', label: '프론트 개발' },
 	{ key: 'responsive', label: '반응형' },
@@ -216,7 +216,6 @@ export const projects: Project[] = [
 		tags: ['dev', 'responsive'],
 		thumb: 'img/airbike.jpg',
 		fullShot: 'img/full/airbike.jpg',
-		live: 'https://airbike.tours',
 		description: '자전거 라이딩 플랫폼입니다. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프론트 개발을 맡았습니다.'
 	},
 	{
@@ -230,7 +229,6 @@ export const projects: Project[] = [
 		roles: ['UI/UX 디자인', '퍼블리싱', 'Next.js 개발'],
 		tags: ['dev', 'responsive'],
 		thumb: 'img/bs_uhak.jpg',
-		live: 'https://www.bs-uhak.com',
 		description: '어학연수 플랫폼 프로젝트입니다. Next.js로 개발했고, UI/UX 디자인부터 퍼블리싱을 포함한 프론트 개발까지 맡았습니다.'
 	},
 	{
@@ -244,7 +242,6 @@ export const projects: Project[] = [
 		roles: ['전체 디자인', 'Next.js 개발'],
 		tags: ['dev', 'responsive'],
 		thumb: 'img/woojoo.jpg',
-		live: 'https://www.woo-joo.com',
 		description: '유학원의 프로그램을 소개하는 사이트입니다. Next.js로 개발했고, 사이트 전체의 디자인과 프론트 개발을 맡았습니다.'
 	},
 	{
@@ -281,7 +278,7 @@ export const projects: Project[] = [
 					{ label: '입고정보 조회', href: 'stxadmin/display/wh_view.html' },
 					{ label: '이력관리', href: 'stxadmin/display/record.html' }
 				],
-				note: '데모의 함명 · 인명 · 수치는 모두 가상 데이터입니다. 바꾼 내용은 이 브라우저에만 저장되고, 왼쪽 아래 [초기화]로 되돌릴 수 있습니다.'
+				note: '화면 속 함명 · 인명 · 수치는 모두 가상 데이터입니다. 바꾼 내용은 이 브라우저에만 저장되고, 왼쪽 아래 [초기화]로 되돌릴 수 있습니다.'
 			},
 			shots: [
 				{ src: 'case/stx-main.jpg', caption: '메인 — 즐겨찾기 · 공지 · 긴급일정 · 최근 입고 현황' },
@@ -301,7 +298,6 @@ export const projects: Project[] = [
 		roles: ['시안 피드백', '전체 퍼블리싱'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/ciel.jpg',
-		live: 'https://www.cielpia.com/',
 		demo: 'cielpia/main/pure_main.html',
 		description: '유치원생과 부모님을 대상으로 여러 강의를 제공하는 플랫폼형 사이트입니다. 클라이언트 측에 디자이너가 있어, 전달받은 시안에 대한 피드백과 전체 퍼블리싱을 맡았습니다.'
 	},
@@ -316,7 +312,6 @@ export const projects: Project[] = [
 		tags: ['responsive'],
 		thumb: 'img/vipevent.jpg',
 		fullShot: 'img/full/vipevent.jpg',
-		live: 'http://www.vipevent.co.kr/',
 		description: '해외 박람회를 전문으로 하는 여행사 사이트입니다. TourOffice 반응형 기본형을 바탕으로, 박람회를 전문으로 하려는 클라이언트의 요구를 반영해 개발했고 이후 유지보수를 맡았습니다.'
 	},
 	{
@@ -329,7 +324,6 @@ export const projects: Project[] = [
 		roles: ['디자이너 협업', '퍼블리싱 단독'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/athome.jpg',
-		live: 'https://athometrip2.clickis.kr/',
 		demo: 'athome/main/pure_main.html',
 		description: '미국 전문 여행사 사이트의 리뉴얼 프로젝트입니다. 클라이언트 측 디자이너와 협업해 시안을 결정한 뒤, 퍼블리싱은 단독으로 진행했습니다.'
 	},
@@ -344,7 +338,6 @@ export const projects: Project[] = [
 		tags: ['adaptive'],
 		thumb: 'img/hiddencliff.jpg',
 		fullShot: 'img/full/hidden-cliff.jpg',
-		live: 'https://www.hiddencliff.kr/',
 		description: '제주도에 있는 호텔의 공식 · 예약 사이트입니다. 메인과 상세 페이지 리뉴얼 작업을 했고, 완료 후 배너와 유지보수 일체를 맡았습니다.'
 	},
 	{
@@ -357,7 +350,6 @@ export const projects: Project[] = [
 		roles: ['레이아웃 리뉴얼', '퍼블리싱', '유지보수'],
 		tags: ['demo', 'adaptive'],
 		thumb: 'img/rothem.jpg',
-		live: 'http://www.rothemtour.co.kr/',
 		demo: 'rothem/main/pure_main.html',
 		description: '해외 성지순례 전문 여행사 사이트입니다. 서비스 중인 사이트의 전반적인 레이아웃 리뉴얼 퍼블리싱과 그 후 유지보수를 맡았습니다.'
 	},
@@ -372,7 +364,6 @@ export const projects: Project[] = [
 		tags: ['adaptive'],
 		thumb: 'img/treksta.jpg',
 		fullShot: 'img/full/treksta.jpg',
-		live: 'https://www.treksta.co.kr/',
 		description: '아웃도어 브랜드의 공식 쇼핑몰입니다. 메인과 상세 페이지 리뉴얼, 프론트 기능 개발을 했고, 이후 배너와 이벤트 페이지 제작 등 유지보수를 맡았습니다.'
 	},
 	{
@@ -381,7 +372,7 @@ export const projects: Project[] = [
 		date: '2021.01',
 		category: '여행사 운영자용 관리자',
 		format: 'PC',
-		point: '여행사 운영자가 쓰는 예약관리 시스템을 리뉴얼했습니다. 예약 처리 흐름을 데모로 직접 해 볼 수 있습니다.',
+		point: '여행사 운영자가 쓰는 예약관리 시스템을 리뉴얼했습니다. 예약 처리 흐름을 Try it 으로 직접 해 볼 수 있습니다.',
 		roles: ['리뉴얼 디자인', '퍼블리싱'],
 		tags: ['demo', 'admin'],
 		thumb: 'img/toadmin.jpg',
@@ -408,7 +399,7 @@ export const projects: Project[] = [
 					{ label: 'TMS 예약관리', href: 'toadmin/main/good_res.html' },
 					{ label: '고객 예약조회', href: 'touroffice/mypage/res_check.html' }
 				],
-				note: '데모의 예약자 · 연락처 · 금액은 모두 가상 데이터입니다. 고객 화면과 관리자 화면을 다른 탭으로 열어 두면, 예약하는 즉시 관리자 목록이 갱신됩니다.'
+				note: '화면 속 예약자 · 연락처 · 금액은 모두 가상 데이터입니다. 고객 화면과 관리자 화면을 다른 탭으로 열어 두면, 예약하는 즉시 관리자 목록이 갱신됩니다.'
 			},
 			shots: [
 				{ src: 'case/to-detail.jpg', caption: '고객 화면 — 출발일 · 인원 선택과 금액 계산' },
@@ -429,7 +420,6 @@ export const projects: Project[] = [
 		tags: ['adaptive'],
 		thumb: 'img/tourboss.jpg',
 		fullShot: 'img/full/tourboss.jpg',
-		live: 'https://www.tourboss.co.kr/',
 		description: '국내여행 전문 여행사 사이트입니다. 메인과 상세 페이지 퍼블리싱을 진행했고, 완료 후 추가 기능 개발 등 프론트 유지보수를 맡았습니다.'
 	},
 	{
@@ -442,9 +432,8 @@ export const projects: Project[] = [
 		roles: ['전체 디자인', '반응형 퍼블리싱'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/touroffice.jpg',
-		live: 'https://tour39sky.touroffice.co.kr/',
 		demo: 'touroffice/main/pure_main.html',
-		description: 'TourOffice 솔루션의 기본형을 반응형으로 리뉴얼한 프로젝트입니다. 전체 디자인과 퍼블리싱을 맡았습니다. 데모에서는 상품 목록 · 상세 · 예약을 해 보고, 그 예약을 TourOffice TMS 관리자 화면에서 처리할 수 있습니다.'
+		description: 'TourOffice 솔루션의 기본형을 반응형으로 리뉴얼한 프로젝트입니다. 전체 디자인과 퍼블리싱을 맡았습니다. Try it 에서는 상품 목록 · 상세 · 예약을 해 보고, 그 예약을 TourOffice TMS 관리자 화면에서 처리할 수 있습니다.'
 	},
 	{
 		slug: 'monami',
@@ -456,7 +445,6 @@ export const projects: Project[] = [
 		roles: ['시안 피드백', '퍼블리싱', '유지보수'],
 		tags: ['demo', 'adaptive'],
 		thumb: 'img/monami.jpg',
-		live: 'https://monamifrance.com/',
 		demo: 'monami/main/pure_main.html',
 		description: '프랑스 전문 여행사 사이트입니다. 클라이언트 측 디자이너의 시안을 받아 피드백과 퍼블리싱을 진행했고, 서비스 시작 후 유지보수도 맡았습니다.'
 	},
@@ -471,7 +459,6 @@ export const projects: Project[] = [
 		tags: ['responsive'],
 		thumb: 'img/songdo.jpg',
 		fullShot: 'img/full/songdo-cablecar.jpg',
-		live: 'http://busanaircruise.co.kr/main/main.html',
 		description: '부산 송도에 있는 케이블카의 공식 사이트입니다. 배너 디자인과 퍼블리싱을 맡았습니다.'
 	},
 	{
@@ -484,7 +471,6 @@ export const projects: Project[] = [
 		roles: ['레이아웃 디자인', '퍼블리싱', '유지보수'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/myculture.jpg',
-		live: 'https://kor.mycultureis.com/',
 		demo: 'myculture/main/pure_main.html',
 		description: '세계 각국 요리부터 한국 전통문화까지 클래스를 예약하는 사이트입니다. 레이아웃 디자인과 퍼블리싱에 참여해 완성했고, 유지보수까지 맡았습니다.'
 	},
@@ -499,7 +485,6 @@ export const projects: Project[] = [
 		tags: ['responsive'],
 		thumb: 'img/ryokan.jpg',
 		fullShot: 'img/full/ryokanclub.jpg',
-		live: 'https://www.ryokanclub.com/',
 		description: '일본 료칸 여행 전문 여행사 사이트입니다. 이전 작업자의 작업을 이어받아 전반적인 퍼블리싱을 맡았고, 완료 후 유지보수도 맡았습니다.'
 	}
 ];
