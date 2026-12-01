@@ -7,6 +7,7 @@ import RollText from '../components/RollText';
 import SectionRail, { type RailItem } from '../components/SectionRail';
 import { findProject, formatLabel, projects } from '../data/projects';
 import { useTitle } from '../lib/hooks';
+import { homeSpot } from '../lib/scroll';
 import { asset } from '../lib/util';
 import NotFound from './NotFound';
 
@@ -39,7 +40,8 @@ export default function ProjectDetail() {
 		// key: 다른 프로젝트로 넘어가면 새로 그려서 제목 · 등장 효과가 다시 재생되게
 		<article className="detail" key={project.slug}>
 			<div className="wrap">
-				<Link className="back" to={{ pathname: '/', hash: '#projects' }}>
+				{/* 첫 화면에서 들어왔으면 보던 자리(같은 필터)로, 상세로 바로 들어왔으면 Projects 맨 위로 (Layout 의 ScrollManager) */}
+				<Link className="back" to={{ pathname: '/', search: homeSpot.search, hash: '#projects' }} state={{ restore: true }}>
 					<IconLeft /> 모든 프로젝트
 				</Link>
 

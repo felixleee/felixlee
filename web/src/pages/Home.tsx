@@ -8,6 +8,7 @@ import { IconBraces, IconChat, IconCode, IconCycle, IconDown, IconExternal, Icon
 import { profile } from '../data/profile';
 import { countBy, FILTERS, projects, type FilterKey } from '../data/projects';
 import { useInView, useTitle } from '../lib/hooks';
+import { app, homeSpot } from '../lib/scroll';
 import { asset, splitBold } from '../lib/util';
 
 type Filter = FilterKey | 'all';
@@ -227,18 +228,28 @@ function About() {
 	);
 }
 
+/** 주소의 ?filter= — 없거나 모르는 값이면 전체 */
+const readFilter = (): Filter => {
+	const q = new URLSearchParams(window.location.search).get('filter');
+	return isFilter(q) ? q : 'all';
+};
+const filterSearch = (f: Filter) => (f === 'all' ? '' : `?filter=${f}`);
+
 export default function Home() {
 	useTitle();
-	const [filter, setFilter] = useState<Filter>('all');
+	// 처음 열 때(hydrate)는 미리 그린 HTML(전체)과 맞추려고 전체로 시작하고 마운트 후 적용,
+	// 상세에서 돌아올 때처럼 그 뒤에 새로 그릴 때는 바로 주소대로 — 그래야 보던 자리로 정확히 돌아옴
+	const [filter, setFilter] = useState<Filter>(() => (app.hydrated ? readFilter() : 'all'));
 
-	// ?filter=demo 처럼 주소로 공유된 필터 — 서버 렌더(전체)와 어긋나지 않게 마운트 후 적용
 	useEffect(() => {
-		const q = new URLSearchParams(window.location.search).get('filter');
-		if (isFilter(q)) setFilter(q);
+		const f = readFilter();
+		setFilter(f);
+		homeSpot.search = filterSearch(f);
 	}, []);
 
 	const change = (f: Filter) => {
 		setFilter(f);
+		homeSpot.search = filterSearch(f);
 		const url = new URL(window.location.href);
 		if (f === 'all') url.searchParams.delete('filter');
 		else url.searchParams.set('filter', f);
