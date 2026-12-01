@@ -41,6 +41,8 @@ export interface Project {
 	demo?: string;
 	/** Windows 실행 파일(.exe) 직접 내려받기 — GitHub 릴리스의 최신 파일 */
 	download?: string;
+	/** 메인 화면 전체 캡처 (img/full/) — 체험 화면이 없는 프로젝트는 상세 맨 위에서 창 안 자동 스크롤로 보여 줌 */
+	fullShot?: string;
 	/** 상세 페이지 소개 문단 */
 	description: string;
 	caseStudy?: CaseStudy;
@@ -213,6 +215,7 @@ export const projects: Project[] = [
 		roles: ['UI/UX 재정리', '퍼블리싱', 'Vue.js 개발'],
 		tags: ['dev', 'responsive'],
 		thumb: 'img/airbike.jpg',
+		fullShot: 'img/full/airbike.jpg',
 		live: 'https://airbike.tours',
 		description: '자전거 라이딩 플랫폼입니다. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프론트 개발을 맡았습니다.'
 	},
@@ -312,6 +315,7 @@ export const projects: Project[] = [
 		roles: ['맞춤 개발', '퍼블리싱', '유지보수'],
 		tags: ['responsive'],
 		thumb: 'img/vipevent.jpg',
+		fullShot: 'img/full/vipevent.jpg',
 		live: 'http://www.vipevent.co.kr/',
 		description: '해외 박람회를 전문으로 하는 여행사 사이트입니다. TourOffice 반응형 기본형을 바탕으로, 박람회를 전문으로 하려는 클라이언트의 요구를 반영해 개발했고 이후 유지보수를 맡았습니다.'
 	},
@@ -339,6 +343,7 @@ export const projects: Project[] = [
 		roles: ['리뉴얼 퍼블리싱', '배너 제작', '유지보수'],
 		tags: ['adaptive'],
 		thumb: 'img/hiddencliff.jpg',
+		fullShot: 'img/full/hidden-cliff.jpg',
 		live: 'https://www.hiddencliff.kr/',
 		description: '제주도에 있는 호텔의 공식 · 예약 사이트입니다. 메인과 상세 페이지 리뉴얼 작업을 했고, 완료 후 배너와 유지보수 일체를 맡았습니다.'
 	},
@@ -366,6 +371,7 @@ export const projects: Project[] = [
 		roles: ['리뉴얼', '프론트 기능 개발', '이벤트 페이지'],
 		tags: ['adaptive'],
 		thumb: 'img/treksta.jpg',
+		fullShot: 'img/full/treksta.jpg',
 		live: 'https://www.treksta.co.kr/',
 		description: '아웃도어 브랜드의 공식 쇼핑몰입니다. 메인과 상세 페이지 리뉴얼, 프론트 기능 개발을 했고, 이후 배너와 이벤트 페이지 제작 등 유지보수를 맡았습니다.'
 	},
@@ -422,6 +428,7 @@ export const projects: Project[] = [
 		roles: ['퍼블리싱', '추가 기능 개발', '유지보수'],
 		tags: ['adaptive'],
 		thumb: 'img/tourboss.jpg',
+		fullShot: 'img/full/tourboss.jpg',
 		live: 'https://www.tourboss.co.kr/',
 		description: '국내여행 전문 여행사 사이트입니다. 메인과 상세 페이지 퍼블리싱을 진행했고, 완료 후 추가 기능 개발 등 프론트 유지보수를 맡았습니다.'
 	},
@@ -463,6 +470,7 @@ export const projects: Project[] = [
 		roles: ['배너 디자인', '퍼블리싱'],
 		tags: ['responsive'],
 		thumb: 'img/songdo.jpg',
+		fullShot: 'img/full/songdo-cablecar.jpg',
 		live: 'http://busanaircruise.co.kr/main/main.html',
 		description: '부산 송도에 있는 케이블카의 공식 사이트입니다. 배너 디자인과 퍼블리싱을 맡았습니다.'
 	},
@@ -490,6 +498,7 @@ export const projects: Project[] = [
 		roles: ['작업 인수', '퍼블리싱', '유지보수'],
 		tags: ['responsive'],
 		thumb: 'img/ryokan.jpg',
+		fullShot: 'img/full/ryokanclub.jpg',
 		live: 'https://www.ryokanclub.com/',
 		description: '일본 료칸 여행 전문 여행사 사이트입니다. 이전 작업자의 작업을 이어받아 전반적인 퍼블리싱을 맡았고, 완료 후 유지보수도 맡았습니다.'
 	}

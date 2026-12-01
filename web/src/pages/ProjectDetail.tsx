@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import BlurText from '../components/BlurText';
 import { IconLeft, IconRight } from '../components/Icons';
 import { ProjectLinks } from '../components/ProjectCard';
+import ProjectPreview from '../components/ProjectPreview';
 import RollText from '../components/RollText';
 import SectionRail, { type RailItem } from '../components/SectionRail';
 import { findProject, formatLabel, projects } from '../data/projects';
@@ -52,9 +53,7 @@ export default function ProjectDetail() {
 					<ProjectLinks project={project} />
 				</header>
 
-				<div className="detail-hero" data-reveal>
-					<img src={asset(project.thumb)} alt={`${project.title} 화면`} width={1600} height={1000} />
-				</div>
+				<ProjectPreview project={project} />
 
 				<dl className="facts">
 					<div data-reveal>
