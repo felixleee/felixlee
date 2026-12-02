@@ -7,10 +7,10 @@
 export type FilterKey = 'demo' | 'side' | 'dev' | 'responsive' | 'adaptive' | 'admin';
 
 export interface CaseStudy {
-	/** 어떤 상황에서 시작된 프로젝트인지 */
-	background: string[];
-	/** 내가 맡아서 한 일 */
-	did: string[];
+	/** 어떤 상황에서 시작된 프로젝트인지 (없으면 섹션을 그리지 않음) */
+	background?: string[];
+	/** 내가 맡아서 한 일 (없으면 섹션을 그리지 않음) */
+	did?: string[];
 	/** Try it 화면에서 직접 따라 해 볼 수 있는 흐름 */
 	flow?: {
 		/** 섹션 제목 (기본: 직접 해 보기) */
@@ -39,6 +39,8 @@ export interface Project {
 	thumb: string;
 	live?: string;
 	demo?: string;
+	/** 미리보기 창의 처음 화면 — 모바일 웹으로 만든 프로젝트는 'mo' (기본 PC) */
+	demoView?: 'mo';
 	/** Windows 실행 파일(.exe) 직접 내려받기 — GitHub 릴리스의 최신 파일 */
 	download?: string;
 	/** 메인 화면 전체 캡처 (img/full/) — 체험 화면이 없는 프로젝트는 상세 맨 위에서 창 안 자동 스크롤로 보여 줌 */
@@ -213,10 +215,23 @@ export const projects: Project[] = [
 		stack: 'Vue.js',
 		point: '운영 중인 라이딩 플랫폼의 UI/UX를 다시 정리하고 Vue.js로 프론트를 개발했습니다.',
 		roles: ['UI/UX 재정리', '퍼블리싱', 'Vue.js 개발'],
-		tags: ['dev', 'responsive'],
+		tags: ['demo', 'dev', 'responsive'],
 		thumb: 'img/airbike.jpg',
+		demo: 'airbike/#/',
 		fullShot: 'img/full/airbike.jpg',
-		description: '자전거 라이딩 플랫폼입니다. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프론트 개발을 맡았습니다.'
+		description: '자전거 라이딩 플랫폼입니다. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프론트 개발을 맡았습니다.',
+		caseStudy: {
+			flow: {
+				steps: [
+					'회원(rider@example.com)으로 로그인해 상품을 찾고, 상세에서 일정과 후기를 봅니다',
+					'출발일 달력에서 날짜를 고르고 예약서를 작성해 결제합니다 — 실제 결제 없이 결제 완료로 처리됩니다',
+					'로컬라이더(local@example.com)로 다시 로그인해 관리자의 예약 관리에서 방금 들어온 예약을 승인합니다',
+					'회원 화면의 내 예약에서 상태가 예약완료로 바뀐 것을 확인합니다'
+				],
+				links: [{ label: '에어바이크 열기', href: 'airbike/#/' }],
+				note: '체험 계정 비밀번호는 모두 demo1234이고, 로그인 화면의 버튼으로 자동 입력됩니다. 관리자(admin@example.com)로는 상품 · 예약 · 회원 · 게시판 관리 화면을 볼 수 있습니다. 화면 속 데이터는 모두 가상이며, 남긴 데이터는 지금 쓰는 브라우저에만 저장됩니다.'
+			}
+		}
 	},
 	{
 		slug: 'bs-uhak',
@@ -227,9 +242,26 @@ export const projects: Project[] = [
 		stack: 'Next.js',
 		point: '어학연수 플랫폼을 UI/UX 디자인부터 Next.js 프론트 개발까지 맡았습니다.',
 		roles: ['UI/UX 디자인', '퍼블리싱', 'Next.js 개발'],
-		tags: ['dev', 'responsive'],
+		tags: ['demo', 'dev', 'responsive'],
 		thumb: 'img/bs_uhak.jpg',
-		description: '어학연수 플랫폼 프로젝트입니다. Next.js로 개발했고, UI/UX 디자인부터 퍼블리싱을 포함한 프론트 개발까지 맡았습니다.'
+		demo: 'bs-uhak/',
+		demoView: 'mo', // 원래 모바일 웹 (PC 에선 가운데 좁은 칸)
+		description: '어학연수 플랫폼 프로젝트입니다. Next.js로 개발했고, UI/UX 디자인부터 퍼블리싱을 포함한 프론트 개발까지 맡았습니다.',
+		caseStudy: {
+			flow: {
+				steps: [
+					'상품 목록 · 카테고리 · 검색에서 상품을 골라 상세를 보고 찜합니다',
+					'회원(user@example.com)으로 로그인한 뒤 구매하기에서 옵션과 결제 방식을 골라 주문합니다 — 카드결제는 실제 결제 없이 완료로 처리됩니다',
+					'주문 내역과 찜 목록을 확인하고, 커뮤니티에서 글을 보고 댓글 · 좋아요를 남깁니다',
+					'관리자(admin@example.com)로 로그인해 회원 관리 · 주문 관리에서 방금 낸 주문을 확인합니다'
+				],
+				links: [
+					{ label: 'BS유학 열기', href: 'bs-uhak/' },
+					{ label: '체험 계정으로 로그인', href: 'bs-uhak/login/old/' }
+				],
+				note: '체험 계정 비밀번호는 모두 demo1234이고, 로그인 화면(이메일 / ID로 로그인)의 버튼으로 자동 입력됩니다. 무통장입금 안내 계좌는 가린 번호입니다. 화면 속 데이터는 모두 가상이며, 남긴 데이터는 지금 쓰는 브라우저에만 저장됩니다.'
+			}
+		}
 	},
 	{
 		slug: 'woojoo',
@@ -240,9 +272,25 @@ export const projects: Project[] = [
 		stack: 'Next.js',
 		point: '유학원 프로그램 소개 사이트 전체를 디자인하고 Next.js로 개발했습니다.',
 		roles: ['전체 디자인', 'Next.js 개발'],
-		tags: ['dev', 'responsive'],
+		tags: ['demo', 'dev', 'responsive'],
 		thumb: 'img/woojoo.jpg',
-		description: '유학원의 프로그램을 소개하는 사이트입니다. Next.js로 개발했고, 사이트 전체의 디자인과 프론트 개발을 맡았습니다.'
+		demo: 'woojoo/',
+		description: '유학원의 프로그램을 소개하는 사이트입니다. Next.js로 개발했고, 사이트 전체의 디자인과 프론트 개발을 맡았습니다.',
+		caseStudy: {
+			flow: {
+				steps: [
+					'메인에서 프로그램 카드를 눌러 프로그램 상세를 봅니다',
+					'오른쪽 상담예약에서 상담 신청서를 작성해 제출합니다',
+					'푸터의 관리자 페이지에서 체험 계정(demo / demo1234)으로 로그인합니다 — 자동 입력 버튼이 있습니다',
+					'상담신청 목록 맨 위의 방금 낸 신청을 열어 진행 상태를 바꾸고 관리자 메모를 남깁니다'
+				],
+				links: [
+					{ label: 'Woojoo 열기', href: 'woojoo/' },
+					{ label: '관리자 로그인', href: 'woojoo/login/' }
+				],
+				note: '프로그램 · 상담 내용은 모두 가상 데이터이고, 남긴 데이터는 지금 쓰는 브라우저에만 저장됩니다. 관리자 화면에서는 관리자 계정 · 시스템 코드 관리와 계정설정도 해 볼 수 있습니다.'
+			}
+		}
 	},
 	{
 		slug: 'stx-engine',

@@ -1,0 +1,318 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+/* 데모: 원래 SBAggro 폰트 CSS(webfontworld.github.io/sandbox/SBAggro.css)가 지금 404 → 같은 글꼴을 jsDelivr 에서 */
+@font-face { font-family: "SBAggro"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroL.woff") format("woff"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "SBAggro"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroM.woff") format("woff"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "SBAggro"; src: url("https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2108@1.1/SBAggroB.woff") format("woff"); font-weight: 700; font-display: swap; }
+
+/*****공통*****/
+
+* {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  word-break: break-all;
+}
+body {
+  font-family: "Pretendard", sans-serif !important;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-user-select: none;
+
+}
+img {
+  border: 0;
+}
+ul {
+  margin: 0;
+  padding: 0;
+}
+li {
+  list-style: none;
+  padding: 0;
+  display: inline-block;
+}
+a {
+  text-decoration: none;
+  color: #222;
+}
+
+
+input {
+  font-size: 1rem;
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+/*커스튬컬러*/
+.bg-Pcolor {
+  background: #66baa7 !important;
+}
+.text-Pcolor {
+  color: #66baa7 !important;
+}
+.border-Pcolor  {
+  border-color: #66baa7 !important;
+}
+.slide_wrap ul {
+  height: 750px;
+  overflow: hidden;
+}
+
+.slide_wrap ul > li {
+  height: 750px;
+}
+
+.slide-txt > span {
+  text-shadow: -1px 1px 4px rgb(0, 0, 0);
+}
+
+.slide-txt > h2 {
+  text-shadow: -1px 2px 9px rgb(0, 0, 0);
+}
+
+.slide-txt > p {
+  text-shadow: -1px 2px 9px rgb(0, 0, 0);
+}
+
+/* 데모: 원래 css/img/ 를 가리켰지만 그 폴더가 없어 404 → 같은 이름의 public/images 파일로 */
+.slide01  {
+  background:url("../images/banner01.png") no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.slide02  {
+  background:url("../images/banner02.png") no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+.slide03  {
+  background:url("../images/banner03.png") no-repeat;
+  background-size: cover;
+  background-position: center;
+}
+
+.index_title {
+  font-family: 'SBAggro';
+  font-weight: 700 !important;
+}
+
+.index_category li  { margin: 0 auto;
+}
+
+.index_category li span  {
+  display: block;
+  width: 100%;
+  text-align: center;
+}
+
+
+.setting a:hover  {
+  background: #f8f6f6;
+}
+
+.banner  {
+  background:url("../images/ad_banner_index.png") no-repeat;
+  background-size: cover;
+  background-position: center;
+  min-height: 164px;
+}
+
+/*버튼*/
+.btn  {
+  display: inline-block;
+  border-radius: 0.3rem;
+  padding:0.357rem 0.75rem;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.route_detail li::before {
+  position: absolute;
+  top: 11px;
+  left: 1.5rem;
+  clear: both;
+  display: block;
+  width: 1px;
+  height: 100%;
+  border-left: 2px solid #e0e0e0;
+  content: '';
+}
+
+.route_detail li:last-of-type:before {
+  height: 1rem;
+  top: 0;
+}
+.album_img .photo {
+  width: 100%;
+  height: 190px;
+  background-size: cover;
+  background-position: 50% 50%;
+  background-repeat: no-repeat;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+
+.user-warp span::after  {
+  content: "·";
+  display: inline-block;
+  padding: 0 5px;
+  color: #ccc;
+}
+.user-warp span:last-child:after {
+  content: "";
+}
+
+.sub_category li::after  {
+  content: "·";
+  display: inline-block;
+  padding: 0 5px;
+  color: #555;
+}
+.sub_category li.no_after::after  {
+  content: "";
+}
+.sub_category li:last-child:after {
+  content: "";
+}
+
+.detail_pic  {
+  height: 28.2rem;
+}
+
+.info_wrap {
+  width: 50%;
+}
+
+/* .info_wrap span::after  {
+  content: "/";
+  display: inline-block;
+  margin-right: 5px;
+  color: rgb(148 163 184);
+} */
+.info_wrap span:last-child::after {
+  content: "";
+}
+
+.tap_warp li::before  {
+  content: " l ";
+  display: inline-block;
+  padding: 0 7px;
+  color: rgb(148, 163, 184);
+}
+.tap_warp li:first-child::before {
+  content: "";
+  padding: 0;
+}
+
+/*예약완료배경*/
+.bottom_reci {
+  background:url("../images/bottom_reci.png") repeat-x;
+  height: 43px;
+}
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.user input:focus, .user select:focus {
+  --tw-ring-color: #20b8a6 !important;
+  border-color: #20b8a6 !important;
+}
+
+.user input[type=checkbox] {
+  color: #20b8a6
+}
+
+:focus-visible {
+  outline: 0;
+}
+
+.scroll-bar-hidden::-webkit-scrollbar {
+  display:none;
+}
+
+/*****************미디어쿼리*********************/
+
+/* 모바일, 테블릿 반응형 CSS*/
+
+@media all and (max-width:1024px) {
+  .tab-for-mobile {
+    position: absolute;
+    top: 0;
+    left: -0.75rem;
+    width: calc(100% + 1.5rem);
+    padding: 0 0.75rem;
+  }
+  .mask-ease {
+    mask-image: linear-gradient(to right, transparent 0px, transparent 2px, #000 17px, #000 50%, transparent 50%, transparent 100%),
+                linear-gradient(to left, transparent 0, transparent 9px, #000 34px, #000 60%, transparent 50%, transparent 100%)
+  }
+  .slide-txt span {
+    word-break: keep-all;
+  }
+}
+
+/* 태블릿 중간 CSS */
+@media all and (max-width: 1000px) {
+  .slide_wrap ul {
+    height: 450px;
+    overflow: hidden;
+  }
+
+
+  .slide_wrap  ul > li {
+    height: 450px;
+  }
+
+  .index_category li  {
+    margin: 0 auto;
+  }
+  .index_category li span  {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .detail_pic  {
+    height: 14.2rem;
+  }
+
+}
+/* 모바일 */
+@media all and (max-width: 640px) {
+  .slide_wrap ul {
+    height: 450px;
+    overflow: hidden;
+  }
+
+  .slide_wrap ul > li {
+    height: 450px;
+  }
+
+  .tap_warp li::before  {
+    content: " l ";
+    display: inline-block;
+    padding: 0 4px;
+    color: rgb(148, 163, 184);
+  }
+  .tap_warp li:first-child::before {
+    content: "";
+    padding: 0;
+  }
+
+  input {
+    font-size: 0.875rem!important;
+  }
+
+  select {
+    font-size: 0.875rem!important;
+  }
+}

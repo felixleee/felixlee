@@ -28,8 +28,8 @@ export default function ProjectDetail() {
 		{ id: 'sec-intro', label: '소개' },
 		...(cs
 			? [
-					{ id: 'sec-bg', label: '배경' },
-					{ id: 'sec-did', label: '내가 한 일' },
+					...(cs.background?.length ? [{ id: 'sec-bg', label: '배경' }] : []),
+					...(cs.did?.length ? [{ id: 'sec-did', label: '내가 한 일' }] : []),
 					...(cs.flow ? [{ id: 'sec-flow', label: cs.flow.title ?? '직접 해 보기' }] : []),
 					...(cs.shots && cs.shots.length > 0 ? [{ id: 'sec-shots', label: '화면' }] : [])
 				]
@@ -89,20 +89,25 @@ export default function ProjectDetail() {
 
 				{cs && (
 					<>
-						<section className="detail-section" aria-labelledby="sec-bg" data-reveal>
-							<BlurText id="sec-bg" text="배경" />
-							{cs.background.map((t) => (
-								<p key={t}>{t}</p>
-							))}
-						</section>
-						<section className="detail-section" aria-labelledby="sec-did" data-reveal>
-							<BlurText id="sec-did" text="내가 한 일" />
-							<ul className="bullets">
-								{cs.did.map((t) => (
-									<li key={t}>{t}</li>
+						{/* 체험 흐름만 있는 프로젝트(배경 · 내가 한 일 없음)는 그 섹션을 건너뜀 */}
+						{cs.background?.length ? (
+							<section className="detail-section" aria-labelledby="sec-bg" data-reveal>
+								<BlurText id="sec-bg" text="배경" />
+								{cs.background.map((t) => (
+									<p key={t}>{t}</p>
 								))}
-							</ul>
-						</section>
+							</section>
+						) : null}
+						{cs.did?.length ? (
+							<section className="detail-section" aria-labelledby="sec-did" data-reveal>
+								<BlurText id="sec-did" text="내가 한 일" />
+								<ul className="bullets">
+									{cs.did.map((t) => (
+										<li key={t}>{t}</li>
+									))}
+								</ul>
+							</section>
+						) : null}
 						{cs.flow && (
 							<section className="detail-section" aria-labelledby="sec-flow" data-reveal>
 								<BlurText id="sec-flow" text={cs.flow.title ?? '직접 해 보기'} />

@@ -45,7 +45,7 @@ function DemoFrame({ project }: { project: Project }) {
 	const { state } = useLocation();
 	const stageRef = useRef<HTMLDivElement>(null);
 	const [started, setStarted] = useState(false);
-	const [dev, setDev] = useState<'pc' | 'mo'>('pc');
+	const [dev, setDev] = useState<'pc' | 'mo'>(project.demoView ?? 'pc');
 	const [w, setW] = useState(0);
 
 	useEffect(() => {

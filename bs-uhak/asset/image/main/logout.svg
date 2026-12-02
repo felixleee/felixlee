@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 28.1.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="레이어_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 512 512" style="enable-background:new 0 0 512 512;" xml:space="preserve">
+<style type="text/css">
+	.st0{display:none;}
+	.st1{display:inline;fill:none;stroke:#6028B3;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;}
+	.st2{fill:none;stroke:#6028B3;stroke-width:32;stroke-linecap:round;stroke-linejoin:round;}
+</style>
+<g class="st0">
+	<path class="st1" d="M144.9,176v-40c0-22.1,17.9-40,40-40h208c22.1,0,40,17.9,40,40v240c0,22.1-17.9,40-40,40h-208
+		c-22.1,0-40-17.9-40-40v-40"/>
+	<path class="st1" d="M240.9,336l80-80l-80-80 M66.9,256h238"/>
+</g>
+<g>
+	<path class="st2" d="M324.8,336v40c0,22.1-17.9,40-40,40l-178,0c-22.1,0-40-17.9-40-40l0-240c0-22.1,17.9-40,40-40l178,0
+		c22.1,0,40,17.9,40,40v40"/>
+	<path class="st2" d="M382.9,326l80-70l-80-70 M178.9,256h268"/>
+</g>
+</svg>

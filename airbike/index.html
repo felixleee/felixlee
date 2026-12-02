@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/felixlee/airbike/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- 데모: 실제 사이트처럼 검색에 잡히지 않게 -->
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Airbike (포트폴리오 데모)</title>
+    <meta name="description" content="Explore new horizons with Airbike!" />
+    <meta name="title" property="og:title" content="Airbike">
+    <meta name="image" property="og:image" content="/images/airbike_meta.png">
+    <meta property="og:description" content="Make easy global bike tour!">
+    <link href="/felixlee/airbike/css/common.css" rel="stylesheet" />
+    <link href="/felixlee/airbike/css/calendar.css" rel="stylesheet" />
+    <!-- 데모: 결제(NicePay) SDK 와 Google Analytics 는 실제 서비스 것이라 뺌 — 결제창은 src/demo/boot.js 의 goPay 가 흉내 냄 -->
+    <script type="module" crossorigin src="/felixlee/airbike/assets/index-c114d2bf.js"></script>
+    <link rel="stylesheet" href="/felixlee/airbike/assets/index-5c1c7246.css">
+  </head>
+
+  <body class="antialiased font-inter text-slate-600">
+    <div id="app"></div>
+
+    <!-- 영역 밖의 영역 -->
+    <div id="notification"></div>
+    <div id="modal"></div>
+    <div id="modal-alert"></div>
+    <div id="loading"></div>
+    
+    <script>
+      if (localStorage.getItem('sidebar-expanded') == 'true') {
+        document.querySelector('body').classList.add('sidebar-expanded');
+      } else {
+        document.querySelector('body').classList.remove('sidebar-expanded');
+      }
+    </script>
+  </body>
+
+  <script>
+    //[PC 결제창 전용]결제 최종 요청시 실행됩니다. <<'nicepaySubmit()' 이름 수정 불가능>>
+    function nicepaySubmit() {
+      document.payForm.submit();
+    }
+
+    //[PC 결제창 전용]결제창 종료 함수 <<'nicepayClose()' 이름 수정 불가능>>
+    function nicepayClose() {
+      const formChildEl = document.getElementById("payForm");
+      const moidInput = formChildEl?.querySelector('input[name="Moid"]');
+      const moidValue = moidInput?.value;
+
+      if (formChildEl) document.body?.removeChild(formChildEl);
+
+      if (moidValue) {
+        const url = `/info/reservation/${encodeURIComponent(moidValue)}`;
+        location.href = url;
+      } else {
+        location.reload();
+      }
+    }
+
+    </script>
+</html>
