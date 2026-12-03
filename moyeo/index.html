@@ -1,0 +1,3107 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MOYEO — 다 같이 모이는 날</title>
+<meta name="description" content="팀원들이 안 되는 날을 적으면 다 같이 모일 수 있는 날을 찾아 주는 앱">
+<!-- 폰 알림바 색 = 화면 바탕색(라이트 #F4F3FB·다크 #15141F). 보라는 보기 싫다고 함(11-27) — applyTheme 이 테마 따라 바꿈 -->
+<meta name="theme-color" content="#F4F3FB">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+@font-face{font-family:"Pretendard Variable";font-weight:45 920;font-display:swap;src:url("PretendardVariable.woff2") format("woff2-variations")}
+:root{
+  --bg:#F4F3FB;--surface:#FFFFFF;--surface2:#F8F7FD;--ink:#23213A;--ink2:#6B6987;--ink3:#9997B3;--line:#E4E2F2;
+  --brand:#5A4FCF;--brand-ink:#FFFFFF;--brand-soft:#ECEAFD;--sun:#E5484D;--sat:#3E7BD9;--ok:#2FB07B;--prog:#F0A818;--prog-ink:#94600A;--ok-ink:#1E7D55;
+  --shadow:0 6px 24px rgba(60,50,140,.08);--radius:18px;
+  --k-vac:#F2785C;--k-trip:#3D9BE9;--k-edu:#E0A526;--k-personal:#2FB07B;--k-etc:#8C93A3;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#15141F;--surface:#1F1E2C;--surface2:#262537;--ink:#ECEBF7;--ink2:#A3A1BF;--ink3:#6F6D8C;--line:#34324A;
+    --brand:#9D94FF;--brand-ink:#15141F;--brand-soft:#2D2A4A;--sun:#FF6B70;--sat:#6FA3F5;--shadow:0 6px 24px rgba(0,0,0,.35);--ok:#4CC995;--prog:#F5C04A;--prog-ink:#F5C04A;--ok-ink:#4CC995;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15141F;--surface:#1F1E2C;--surface2:#262537;--ink:#ECEBF7;--ink2:#A3A1BF;--ink3:#6F6D8C;--line:#34324A;
+  --brand:#9D94FF;--brand-ink:#15141F;--brand-soft:#2D2A4A;--sun:#FF6B70;--sat:#6FA3F5;--shadow:0 6px 24px rgba(0,0,0,.35);--ok:#4CC995;--prog:#F5C04A;--prog-ink:#F5C04A;--ok-ink:#4CC995;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Pretendard Variable",Pretendard,"Segoe UI","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body.modal-open{overflow:hidden}
+button,input,select,textarea{font:inherit;font-family:inherit;color:inherit}
+input::placeholder,textarea::placeholder{font-family:inherit}
+select option{font-family:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.wrap{max-width:860px;margin:0 auto;padding:16px 16px 48px}
+/* PC(넓은 화면): 전체 폭을 넓힘 */
+@media (min-width:1024px){.wrap{max-width:1180px}}
+/* 머리 */
+.top{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.logo{width:40px;height:40px;border-radius:12px;background:#5A4FCF;display:grid;place-items:center;flex:none}
+.logo svg{width:28px;height:28px}
+.brand{min-width:0}
+.brand h1{font-size:19px;margin:0;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1.app{letter-spacing:.06em}
+.brand p{margin:0;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.top .sp{flex:1}
+.me-btn{display:flex;align-items:center;gap:8px;background:var(--surface);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px 6px 6px;
+  font-weight:600;font-size:14px;max-width:40vw;flex:none}
+.me-btn .ava{width:26px;height:26px;font-size:12px}
+.me-btn .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-btn.empty{border-style:dashed;padding:6px 12px;color:var(--brand)}
+.icon-btn{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);flex:none}
+.icon-btn svg{width:18px;height:18px;stroke:var(--ink2)}
+.ava{border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;flex:none}
+
+/* 카드 */
+.card{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid var(--line)}
+.welcome{padding:16px 18px;margin-bottom:14px;display:flex;align-items:center;gap:14px}
+.welcome b{display:block;font-size:15.5px}
+.welcome span{font-size:13px;color:var(--ink2)}
+.welcome .sp{flex:1}
+
+/* 첫 화면(팀 만들기·참여) */
+.hero{text-align:center;padding:26px 8px 18px}
+.hero .big{width:76px;height:76px;border-radius:22px;background:#5A4FCF;display:grid;place-items:center;margin:0 auto 14px;box-shadow:0 10px 30px rgba(90,79,207,.3)}
+.hero .big svg{width:54px;height:54px}
+.hero h2{margin:0 0 6px;font-size:26px;letter-spacing:.08em;font-weight:850}
+.hero p{margin:0;color:var(--ink2);font-size:14.5px}
+.login-pin{display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:14px;letter-spacing:.1em;font-variant-numeric:tabular-nums}
+.setup{display:grid;gap:12px;max-width:460px;margin:0 auto}
+.setup .card{padding:18px}
+.setup h3{margin:0 0 4px;font-size:17px;font-weight:800}
+.setup .desc{font-size:13px;color:var(--ink2);margin-bottom:12px}
+/* 첫 화면 갈림길: 팀 들어가기 / 새 팀 만들기 */
+.setup .choose{padding:22px 18px 18px}
+.choose h3{text-align:center;font-size:19px}
+.choose .desc{text-align:center;margin-bottom:16px}
+.choices{display:grid;gap:10px}
+.choice{display:flex;align-items:center;gap:14px;width:100%;padding:16px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface);text-align:left;transition:border-color .12s,background .12s,transform .08s}
+.choice:hover{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 5%,var(--surface))}
+.choice:active{transform:scale(.98)}
+.choice .ci{width:46px;height:46px;border-radius:14px;background:var(--brand-soft);display:grid;place-items:center;flex:none}
+.choice .ci svg{width:22px;height:22px;stroke:var(--brand)}
+.choice.primary .ci{background:var(--brand)}
+.choice.primary .ci svg{stroke:var(--brand-ink)}
+.choice .ct{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.choice .ct b{font-size:16.5px;font-weight:800}
+.choice .ct small{font-size:12.5px;color:var(--ink2);font-weight:600}
+.choice .go{width:18px;height:18px;stroke:var(--ink3);flex:none}
+.backbtn{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:700;color:var(--ink2);padding:4px 6px 4px 0;margin:-6px 0 8px}
+.backbtn svg{width:15px;height:15px;stroke:currentColor}
+.backbtn:hover{color:var(--brand)}
+.pin-in{text-align:center;font-size:22px !important;letter-spacing:.35em;font-weight:800;font-variant-numeric:tabular-nums}
+.pin-in::placeholder{letter-spacing:.12em;font-size:15px;font-weight:600}
+
+/* 팀원 필터 */
+/* 팀원 칩 줄: 넘치면 옆으로 넘김(터치=밀기, 마우스=끌기·휠·화살표), 잘린 쪽 끝은 흐리게 */
+.fwrap{position:relative;margin:0 -2px}
+.filters{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.filters::-webkit-scrollbar{display:none}
+.filters.dragging{cursor:grabbing;user-select:none}
+.filters.dragging .fchip{pointer-events:none}
+.fwrap::before,.fwrap::after{content:"";position:absolute;top:0;bottom:8px;width:36px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:1}
+.fwrap::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.fwrap::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.fwrap.can-l::before,.fwrap.can-r::after{opacity:1}
+.fnav{position:absolute;top:3px;width:30px;height:30px;border-radius:50%;display:none;place-items:center;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);z-index:2}
+.fnav svg{width:14px;height:14px;stroke:var(--ink)}
+.fnav.l{left:2px}.fnav.r{right:2px}
+@media (hover:hover) and (pointer:fine){
+  .filters{cursor:grab}
+  .fwrap.can-l .fnav.l,.fwrap.can-r .fnav.r{display:grid}
+}
+.fchip{flex:none;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font-size:13.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.fchip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.fchip.add{border-style:dashed;color:var(--brand)}
+.fchip .me-tag{font-size:11px;opacity:.8;margin-left:3px}
+
+/* 다 같이 모일 수 있는 날 */
+.meet{padding:16px 16px 14px;margin-bottom:14px}
+.meet-h{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.meet-h h2{margin:0;font-size:18px;font-weight:800}
+.meet-h .sub{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.meet-h .sp{flex:1}
+.seg{display:inline-flex;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:2px;flex:none}
+.seg button{height:30px;padding:0 11px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink2)}
+.seg button.on{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.tcheck{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;cursor:pointer}
+.tcheck input{width:20px;height:20px;accent-color:var(--brand);flex:none}
+.perbadge{flex:none;font-size:13px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:10px;padding:6px 11px}
+.sel{flex:1;min-width:0;height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);padding:0 10px;font-size:14.5px}
+.nav-btn:disabled{opacity:.3;cursor:default}
+.meet .opt input{width:16px;height:16px;accent-color:var(--brand)}
+.first{display:flex;align-items:center;gap:10px;margin:12px 0 10px;padding:12px 14px;border-radius:14px;background:var(--brand);color:var(--brand-ink);width:100%;text-align:left}
+.first .l{font-size:12px;font-weight:700;opacity:.85}
+.first .d{font-size:18px;font-weight:800}
+.first .sp{flex:1}
+.first .n{display:flex;flex-direction:column;align-items:flex-end;line-height:1.2;flex:none}
+.first .n small{font-size:11.5px;font-weight:700;opacity:.8}
+.first .n b{font-size:15px;font-weight:800}
+/* 모임 정하기 보드: 머리(참여·요약) / 지금 유력한 조합 + 기간 정보 / ①날짜 ②시간대 ③장소 세 열(폰은 위아래) */
+.board{padding:16px 18px 6px;margin-bottom:14px}
+.bd-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.bd-h h2{margin:0;font-size:18px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.bd-h .sp{flex:1}
+.cal + .board{margin-top:14px}
+.board + .list{margin-top:0}
+/* 모임 탭(한 달에 모임 여러 개): 고른 탭은 채움, 확정된 모임은 초록 점 */
+.mtwrap{position:relative;margin:0 0 12px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;overscroll-behavior-x:contain;touch-action:pan-x pan-y}
+.mtabs::-webkit-scrollbar{display:none}
+.mtabs.dragging{cursor:grabbing;user-select:none}
+.mtabs.dragging .mtab{pointer-events:none}
+@media (hover:hover) and (pointer:fine){.mtabs{cursor:grab}}
+/* 잘린 쪽 끝을 카드 바탕색으로 흐리게(넘길 게 있을 때만) */
+.mtwrap::before,.mtwrap::after{content:"";position:absolute;top:0;bottom:2px;width:36px;pointer-events:none;opacity:0;transition:opacity .15s;z-index:1}
+.mtwrap::before{left:0;background:linear-gradient(90deg,var(--surface),transparent)}
+.mtwrap::after{right:0;background:linear-gradient(270deg,var(--surface),transparent)}
+.mtwrap.can-l::before,.mtwrap.can-r::after{opacity:1}
+/* 모임 이름과 작은 '9/12'는 글자 밑선(baseline)에 맞춤 — 가운데 맞춤이면 작은 글자가 1px쯤 떠 보였음(사용자 지적 11-27).
+   높이는 줄 높이 20 + 위아래 5.5 + 테두리 = 34px 그대로 */
+.mtab{flex:none;display:inline-flex;align-items:baseline;gap:6px;padding:5.5px 14px;line-height:20px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:border-color .12s}
+.mtab:hover{border-color:var(--brand)}
+.mtab small{font-size:11.5px;font-weight:700;opacity:.75;line-height:20px}
+.mtab.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.mtab .mbd{font-style:normal;font-size:11.5px;font-weight:700;line-height:17px;padding:0 7px;border-radius:999px;align-self:center}
+.mtab .mbd.prog{background:color-mix(in srgb,var(--prog) 17%,transparent);color:var(--prog-ink)}
+.mtab .mbd.ok{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok-ink)}
+.mtab.on .mbd{background:color-mix(in srgb,var(--brand-ink) 22%,transparent);color:var(--brand-ink)}
+.mtab.add{border-style:dashed;color:var(--brand)}
+.bd-lead.done{background:color-mix(in srgb,var(--ok) 15%,var(--surface));color:var(--ink);border:1.5px solid color-mix(in srgb,var(--ok) 55%,var(--line))}
+.bd-lead.done small{color:var(--ok);opacity:1}
+.bd-meta{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:10px 2px 0;font-size:12.5px;color:var(--ink2);font-weight:600}
+.bd-meta .sp{flex:1}
+.bd-acts{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.bd-meta .linkbtn{font-size:12.5px}
+.pill-btn.brand{border-color:var(--brand);color:var(--brand)}
+.pill-btn.brand:hover{background:var(--brand);color:var(--brand-ink)}
+.vchip em.sl{font-style:normal;font-size:10.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:1px 4px;margin-left:3px}
+.vchip.on em.sl{background:transparent;color:var(--brand-ink)}
+.vchip.conf:not(.on),.vseg-b.conf:not(.on),.vplace.conf:not(.on) .vp-main{border-color:var(--ok)}
+.vchips.plain{margin-top:2px}
+.vempty.big{margin:14px 0 10px;height:52px;font-size:14.5px;color:var(--brand);border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}
+.vseg-b:disabled,.btn:disabled{opacity:.45;cursor:default}
+.cf-sec{margin-top:14px}
+.cf-sec .lbl{margin-bottom:6px}
+/* 유력 카드 아래쪽 투표 참여 막대: 카드 글자색으로 칠함(라이트·다크·확정 카드 모두 맞음) */
+.bd-vote{display:flex;align-items:center;gap:10px;margin-top:11px;font-size:12.5px;font-weight:700;white-space:nowrap}
+.bd-vote .tr{flex:1;min-width:40px;height:7px;border-radius:4px;background:color-mix(in srgb,currentColor 25%,transparent);overflow:hidden;display:flex}
+.bd-vote .tr i{display:block;height:100%;background:currentColor;flex:none}
+.bd-vote .tr i.pt{opacity:.45} /* 일부만 고른 사람(옅은 칸) */
+.bd-lead.done .bd-vote .tr{background:color-mix(in srgb,var(--ok) 22%,transparent)}
+.bd-lead.done .bd-vote .tr i{background:var(--ok)}
+.bd-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:12px;margin-bottom:4px}
+.bd-lead{background:var(--brand);color:var(--brand-ink);border-radius:14px;padding:14px 18px;display:flex;flex-direction:column;justify-content:center;min-height:76px}
+.bd-lead small{font-size:12px;font-weight:700;opacity:.85}
+.bd-lead b{font-size:19px;font-weight:800;margin-top:3px;line-height:1.35}
+.bd-side{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:13px;color:var(--ink2)}
+.bd-side b{color:var(--ink);font-weight:800}
+.bd-vt{display:flex;align-items:center;gap:10px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.bd-vt .vt-t{flex:1;min-width:0;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
+.bd-vt b{font-size:16px;font-weight:800}
+.bd-vt span{font-size:12.5px;color:var(--ink2);font-weight:600}
+/* 보기 전용(다른 팀원을 고른 동안): 누를 수 있어 보이는 손가락·테두리 반응을 없앰 */
+.bd-ro .vchip:not(.one),.bd-ro .vseg-b,.bd-ro .vp-main{cursor:default}
+.bd-ro .vchip:not(.one):not(.on):not(.lead):hover,.bd-ro .vseg-b:not(.on):hover,.bd-ro .vplace:not(.on) .vp-main:hover{border-color:transparent}
+.bd-cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1.2fr)}
+.bd-col{padding:16px 18px 14px 0;min-width:0}
+.bd-col + .bd-col{padding-left:18px;border-left:1px solid var(--line)}
+.bd-col:last-child{padding-right:0}
+.bd-ch{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:28px}
+.bd-ch .num{width:20px;height:20px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-size:12px;font-weight:800;display:grid;place-items:center;flex:none}
+.bd-ch b{font-size:14px;font-weight:800}
+.bd-ch span:not(.num):not(.sp){font-size:12px;color:var(--ink2);font-weight:600}
+.bd-ch .sp{flex:1}
+.board .none{color:var(--ink2);font-size:13.5px}
+.board .vseg{grid-template-columns:1fr}
+.board .morebtn{margin-top:6px}
+@media (max-width:860px){
+  .bd-top{grid-template-columns:1fr}
+  .bd-cols{grid-template-columns:1fr}
+  .bd-col,.bd-col + .bd-col{padding:16px 0 14px;border-left:0}
+  .bd-col + .bd-col{border-top:1px solid var(--line)}
+  .board .vseg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:560px){
+  .board{padding:14px 14px 4px}
+  .bd-lead b{font-size:17px}
+}
+/* 투표 카드: 날짜·시간대·장소(여러 개 고르기). 구역은 얇은 선으로 나눔, 내가 고른 것=보라로 채움, 1위=보라 테두리 */
+.vote{padding:16px 16px 6px;margin-bottom:14px}
+.vote-h{display:flex;align-items:center;gap:10px;justify-content:space-between;margin-bottom:2px}
+.vote-h h2{margin:0;font-size:18px;font-weight:800}
+.vote-h .sub{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.pill-btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;color:var(--ink2);flex:none;white-space:nowrap;transition:border-color .12s,color .12s}
+.pill-btn svg{width:15px;height:15px;stroke:currentColor}
+.pill-btn:hover{border-color:var(--brand);color:var(--brand)}
+.vsec{padding:14px 0 14px;border-top:1px solid var(--line)}
+.vote-h + .vsec{border-top:0;padding-top:12px}
+.vsec-h{display:flex;align-items:center;gap:8px;margin-bottom:10px;min-height:28px}
+.vsec-h b{font-size:14px;font-weight:800}
+.vsec-h span{font-size:12px;color:var(--ink2);font-weight:600}
+.vsec-h .sp{flex:1}
+.vadd{height:28px;padding:0 10px 0 8px;border-radius:9px;display:inline-flex;align-items:center;gap:4px;background:var(--brand-soft);color:var(--brand);font-size:12.5px;font-weight:700;white-space:nowrap;flex:none;transition:background .12s,color .12s}
+.vadd svg{width:14px;height:14px;stroke:currentColor}
+.vadd:hover{background:var(--brand);color:var(--brand-ink)}
+.vote .none{color:var(--ink2);font-size:13.5px}
+.vchips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.vchip{display:inline-flex;align-items:center;gap:4px;height:32px;border:1.5px solid transparent;background:var(--surface2);border-radius:9px;padding:0 10px;font-size:13.5px;font-weight:700;white-space:nowrap;transition:background .1s,border-color .1s}
+.vchip:hover{border-color:var(--line)}
+.vchip span.sun,.vchip span.hol{color:var(--sun)}.vchip span.sat{color:var(--sat)}
+.vchip small{font-weight:600;color:var(--ink2);margin-left:1px}
+.vchip b{font-size:11.5px;font-weight:800;color:var(--brand);margin-left:3px}
+.vchip.lead:not(.on){border-color:var(--brand)}
+.vchip.on{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.vchip.on span,.vchip.on small,.vchip.on b{color:var(--brand-ink)!important}
+/* 날짜 투표 = 작은 달력: 맨 위 일~토 머리 + 주마다 7칸 한 줄(주 이름 없음, 범위는 '날짜' 제목 줄), 칸은 숫자 + 작은 줄 */
+.wcal{display:flex;flex-direction:column;gap:4px}
+.wplain{margin-top:12px}
+.wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wgrid.whead{margin-bottom:1px}
+.wdh{font-size:11px;font-weight:700;color:var(--ink2);text-align:center}
+.wdh.sun{color:var(--sun)}.wdh.sat{color:var(--sat)}
+.wgrid .vchip{height:42px;padding:0;min-width:0;flex-direction:column;justify-content:center;gap:1px;line-height:1.1}
+.wgrid .vchip > span{font-size:14px;font-weight:800}
+.wgrid .vchip em.wm{font-style:normal;font-size:10px;font-weight:700;color:var(--brand);height:11px;white-space:nowrap;overflow:hidden;max-width:100%}
+.wgrid .vchip.on em.wm{color:var(--brand-ink)}
+.wx{height:42px;border-radius:9px;border:1px dashed var(--line);display:grid;place-items:center;font-size:11.5px;font-weight:600;color:var(--ink3);opacity:.75}
+.wx.out{border:0}
+@media (max-width:560px){
+  .wcal,.wgrid{gap:3px}
+  .wgrid .vchip,.wx{height:40px}
+}
+.vseg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.vseg-b{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border-radius:12px;border:1.5px solid transparent;background:var(--surface2);font-size:14.5px;font-weight:700;min-width:0;transition:background .1s,border-color .1s}
+.vseg-b:hover{border-color:var(--line)}
+.vseg-b svg{width:17px;height:17px;stroke:var(--ink2);flex:none}
+.vseg-b em{margin-left:auto;font-style:normal;font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap}
+.vseg-b em i{font-style:normal;font-size:11px;color:var(--brand);margin-right:4px}
+.vseg-b.on{background:color-mix(in srgb,var(--brand) 14%,var(--surface2));border-color:var(--brand)}
+.vseg-b.on svg{stroke:var(--brand)}
+.vseg-b.on em{color:var(--brand)}
+.vplaces{display:flex;flex-direction:column;gap:6px}
+.vplace{position:relative}
+/* 장소 링크 아이콘(링크 있을 때만): 이름·메모 바로 뒤, 누르면 새 탭 */
+.vp-link{flex:none;align-self:center;display:inline-grid;place-items:center;width:24px;height:24px;margin-left:-2px;border-radius:7px;color:var(--brand);cursor:pointer;transition:background .1s}
+.vp-link svg{width:14px;height:14px;stroke:currentColor}
+.vp-link:hover,.vp-link:focus-visible{background:var(--brand-soft)}
+.vplace.on .vp-link{color:var(--brand)}
+.vp-edit svg{width:12px;height:12px}
+.vp-edit:hover{border-color:var(--brand)!important}.vp-edit:hover svg{stroke:var(--brand)!important}
+.vp-main{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:12px;border:1.5px solid transparent;background:var(--surface2);text-align:left;transition:background .1s,border-color .1s}
+.vp-main:hover{border-color:var(--line)}
+.vplace.on .vp-main{background:color-mix(in srgb,var(--brand) 14%,var(--surface2));border-color:var(--brand)}
+.vp-name{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;overflow:hidden;white-space:nowrap}
+.vp-name b{font-size:14.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+.vp-name em{font-style:normal;font-size:12.5px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0} /* 글자 길이만큼(링크 아이콘이 바로 뒤에 붙게), 넘치면 … */
+.vp-n{font-size:13px;font-weight:800;color:var(--ink2);white-space:nowrap;flex:none}
+.vp-n i{font-style:normal;font-size:11px;color:var(--brand);margin-right:4px}
+.vplace.on .vp-n{color:var(--brand)}
+.vp-bar{position:absolute;left:0;bottom:0;height:3px;background:var(--brand);opacity:.55;border-radius:0 3px 3px 0;transition:width .2s;pointer-events:none}
+.vp-del{position:absolute;right:-7px;top:-7px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow);opacity:0;transition:opacity .12s;z-index:2}
+.vp-del svg{width:11px;height:11px;stroke:var(--ink2)}
+.vp-del:hover{border-color:var(--sun)}.vp-del:hover svg{stroke:var(--sun)}
+.vplace:hover .vp-del,.vp-del:focus-visible{opacity:1}
+@media (hover:none){.vp-del{opacity:1}}
+.vempty{width:100%;height:46px;border-radius:12px;border:1.5px dashed var(--line);color:var(--ink2);font-size:13.5px;font-weight:600;transition:border-color .12s,color .12s}
+.vempty:hover{border-color:var(--brand);color:var(--brand)}
+
+/* 투표 요약(차트): 막대 목록 — 이름·막대(팀원 수 대비)·표 수. 1위 막대만 진하게(같은 색상 단계, 검증 통과) */
+:root{--bar-lead:#5A4FCF;--bar-rest:#A39DE3;--bar-track:#ECEAFD}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bar-lead:#9D94FF;--bar-rest:#5D579A;--bar-track:#2D2A4A}}
+:root[data-theme="dark"]{--bar-lead:#9D94FF;--bar-rest:#5D579A;--bar-track:#2D2A4A}
+.sheet .panel.wide{max-width:640px}
+.sum-tabs{display:inline-flex;flex:none;background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:2px}
+.sum-tabs button{height:30px;padding:0 12px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.sum-tabs button.on{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:4px 0 6px}
+@media (max-width:560px){.kpis{grid-template-columns:1fr 1fr}}
+.kpi{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:10px 12px;min-width:0}
+.kpi .k{font-size:12px;font-weight:700;color:var(--ink2)}
+.kpi .v{font-size:17px;font-weight:800;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kpi .s{font-size:12px;color:var(--ink2);font-weight:600}
+.kpi .meter{height:6px;border-radius:3px;background:var(--bar-track);margin-top:8px;overflow:hidden}
+.kpi .meter i{display:block;height:100%;background:var(--bar-lead);border-radius:0 3px 3px 0}
+.sum-sec{margin-top:16px}
+.sum-sec h4{margin:0 0 8px;font-size:13.5px;font-weight:800;display:flex;align-items:baseline;gap:6px}
+.sum-sec h4 small{font-size:12px;font-weight:600;color:var(--ink2)}
+.mlist2{display:flex;flex-direction:column;gap:2px}
+.mrow2{display:grid;grid-template-columns:minmax(72px,30%) 1fr auto;align-items:center;gap:10px;padding:6px 4px;border-radius:8px;cursor:default}
+.mrow2:hover,.mrow2:focus-visible{background:var(--surface2);outline:none}
+.mrow2 .nm{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow2 .nm small{font-weight:600;color:var(--ink2);margin-left:3px}
+.mrow2 .nm .sun,.mrow2 .nm .hol{color:var(--sun)}.mrow2 .nm .sat{color:var(--sat)}
+.mrow2 .track{height:12px;border-radius:4px;background:var(--bar-track);position:relative}
+.mrow2 .fill{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--bar-rest);min-width:0}
+.mrow2.lead .fill{background:var(--bar-lead)}
+.mrow2 .fig{font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:52px;text-align:right}
+.mrow2 .fig small{font-weight:600;color:var(--ink3)}
+.mrow2 .fig em{font-style:normal;font-size:11px;font-weight:800;color:var(--brand);margin-right:4px}
+.sum-note{font-size:12px;color:var(--ink2);margin-top:6px}
+.sum-table{width:100%;border-collapse:collapse;font-size:13.5px}
+.sum-table th{font-size:12px;color:var(--ink2);font-weight:700;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line)}
+.sum-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.sum-table td.n{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum-table td.who{color:var(--ink2)}
+.tip{position:fixed;z-index:90;max-width:260px;background:var(--ink);color:var(--bg);font-size:12.5px;font-weight:600;line-height:1.45;padding:8px 10px;border-radius:10px;pointer-events:none;box-shadow:var(--shadow)}
+.tip b{display:block;font-weight:800}
+.tip .gap{height:8px}
+.tip div{word-break:keep-all;overflow-wrap:anywhere} /* 이름이 '서예/진'처럼 쪼개지지 않게(너무 긴 한 단어만 끊김) */
+.morebtn{border:1.5px dashed color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:10px;padding:5px 10px;font-size:13px;font-weight:700;color:var(--brand)}
+.dchips{display:flex;flex-wrap:wrap;gap:6px}
+.dchip{border:1.5px solid color-mix(in srgb,var(--brand) 35%,var(--line));background:var(--brand-soft);color:var(--ink);border-radius:10px;padding:5px 10px;font-size:13.5px;font-weight:700}
+.dchip.sun,.dchip.hol{color:var(--sun)}.dchip.sat{color:var(--sat)}
+.dchip small{font-weight:600;color:var(--ink2);margin-left:2px}
+.meet .none{padding:10px 2px 4px;color:var(--ink2);font-size:14px}
+.meet h4{margin:14px 0 8px;font-size:13px;color:var(--ink2);font-weight:700}
+.oneout{display:flex;flex-wrap:wrap;gap:6px}
+.oneout button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:5px 10px;font-size:13px}
+.oneout b{font-weight:700}
+.oneout i{width:8px;height:8px;border-radius:50%;background:var(--k);flex:none}
+.oneout span{color:var(--ink2)}
+.oneout b.sun,.oneout b.hol{color:var(--sun)}.oneout b.sat{color:var(--sat)}
+
+/* 달 이동 바: 카드들 위 가운데, 스크롤해도 위에 붙어 있음(달력·모임 정하기·목록이 이 달을 따름) */
+.monthbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:-6px -16px 6px;padding:8px 16px;
+  background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .15s}
+.monthbar.stuck{border-bottom-color:var(--line)}
+/* 캡슐: ‹ 연월 › 를 하나의 조작부로 묶음(11-27 사용자가 시안 1번 고름) */
+.mb-c{grid-column:2;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 5px;box-shadow:var(--shadow)}
+.monthbar h2{font-size:19px;margin:0;padding:0 16px;font-weight:800;letter-spacing:-.01em;min-width:150px;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.monthbar h2 .yr{font-size:14px;font-weight:700;color:var(--ink2);margin-right:3px}
+/* 불러오는 중(body.loading, 150ms 넘게 걸릴 때만): 달 이름 오른쪽 작은 스피너 + 달력·보드·목록 흐리게·누르기 막음 */
+.spinner{display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid color-mix(in srgb,var(--brand) 22%,transparent);border-top-color:var(--brand);animation:spin .7s linear infinite;box-sizing:border-box}
+.spinner.big{width:34px;height:34px;border-width:3.5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:1.6s}}
+.monthbar h2{position:relative}
+.mspin{display:none;position:absolute;right:2px;top:50%;width:12px;height:12px;margin-top:-6px;border-width:2px}
+body.loading .mspin{display:block}
+.cal{position:relative}
+.cal-hint{display:flex;align-items:center;gap:6px;margin:-2px 4px 10px;font-size:12.5px;font-weight:600;color:var(--ink2);line-height:1.4;text-wrap:balance;word-break:keep-all}
+.cal-hint svg{width:15px;height:15px;stroke:var(--brand);flex:none}
+.cal > *,#board,#list{transition:opacity .15s}
+body.loading .cal > :not(.cal-spin),body.loading #board,body.loading #list{opacity:.45;pointer-events:none}
+.cal-spin{display:none;position:absolute;left:50%;top:50%;margin:-17px 0 0 -17px;z-index:2}
+body.loading .cal-spin{display:block}
+/* 처음 여는 중: 빠르면 안 보이게 0.2초 뒤 서서히 */
+.loadview{display:flex;flex-direction:column;align-items:center;gap:14px;padding:120px 16px 40px;color:var(--ink2);font-size:14px;font-weight:600;animation:fadeIn .25s .2s both;text-align:center}
+.loadview[hidden]{display:none}
+.loadview p{margin:0}
+.loadview .lv-err{display:none}
+.loadview.err .spinner,.loadview.err .lv-msg{display:none}
+.loadview.err .lv-err{display:block}
+.loadview.err button.lv-err{display:inline-flex}
+.monthbar .nav-btn{border-radius:50%;border:0;background:var(--brand-soft);transition:background .12s}
+.monthbar .nav-btn svg{stroke:var(--brand)}
+.monthbar .nav-btn:not(:disabled):hover{background:color-mix(in srgb,var(--brand) 22%,var(--brand-soft))}
+.monthbar .today-btn{grid-column:3;justify-self:end;border-radius:999px;background:var(--surface)}
+/* 위에 붙으면 왼쪽에 로고·팀 이름이 나타남. 떨어질 땐 전환 없이 바로 숨김 — 위로 올라오는 머리 로고와 둘이 겹쳐 보이지 않게(사용자 지적) */
+.mb-l{grid-column:1;grid-row:1;justify-self:start;display:flex;align-items:center;gap:9px;min-width:0;max-width:100%;text-align:left;color:var(--ink);
+  opacity:0;visibility:hidden;transform:translateY(-4px)}
+.monthbar.stuck .mb-l{opacity:1;visibility:visible;transform:none;transition:opacity .15s,transform .15s}
+.mb-l .logo{width:32px;height:32px;border-radius:10px}
+.mb-l .logo svg{width:22px;height:22px}
+.mb-brand{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.mb-brand b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mb-brand small{font-size:11.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cal{padding:14px 12px 12px}
+.nav-btn{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
+.nav-btn svg{width:16px;height:16px;stroke:var(--ink)}
+.today-btn{height:34px;padding:0 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--line);font-size:13px;font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;padding:0 6px 10px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:0}
+.legend .allok{color:var(--brand);font-weight:700}
+
+/* 달력 */
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:12px;font-weight:700;color:var(--ink2);padding:2px 0 4px}
+.dow.sun{color:var(--sun)}.dow.sat{color:var(--sat)}
+.day{position:relative;min-height:96px;border-radius:12px;background:var(--surface2);border:1px solid transparent;padding:6px 5px 5px;text-align:left;
+  display:flex;flex-direction:column;gap:3px;min-width:0;transition:border-color .12s,transform .08s}
+.day:hover{border-color:var(--brand)}
+.day:active{transform:scale(.97)}
+.day.allok{background:color-mix(in srgb,var(--brand) 9%,var(--surface2))}
+.day.out{opacity:.38}
+.day.past:not(.out){opacity:.62}
+.day .num{font-size:13px;font-weight:700;line-height:22px;height:22px;min-width:22px;display:inline-grid;place-items:center;border-radius:11px;padding:0 4px;align-self:flex-start}
+.day.sun .num,.day.hol .num{color:var(--sun)}
+.day.sat:not(.hol) .num{color:var(--sat)}
+.day.today .num{background:var(--brand);color:var(--brand-ink)}
+.day.flash{border-color:var(--brand);animation:todayPulse .8s ease-out 2}
+@keyframes todayPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--brand) 55%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+.day .hname{font-size:10.5px;color:var(--sun);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2;margin-top:-2px}
+.day .ok{position:absolute;top:6px;right:6px;width:16px;height:16px;border-radius:50%;background:var(--brand);display:grid;place-items:center}
+.day .ok svg{width:10px;height:10px;stroke:var(--brand-ink)}
+/* 한쪽(점심·저녁)만 다 되는 날, 칩의 시간대, 확정된 모임 띠 */
+.day.halfok{background:color-mix(in srgb,var(--brand) 4%,var(--surface2))}
+.day .part{position:absolute;top:6px;right:5px;font-size:10px;font-weight:800;line-height:16px;color:var(--brand);background:var(--brand-soft);border-radius:5px;padding:0 4px}
+.day .part b,.day .part i{font-style:normal;font-weight:800}
+.chip em{font-style:normal;font-weight:700;opacity:.7;margin-left:3px}
+.mtag{display:block;font-size:11px;font-weight:800;line-height:1.25;padding:2px 5px;border-radius:6px;color:var(--ink);background:color-mix(in srgb,var(--ok) 18%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 50%,var(--line));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.legend .halfl em{font-style:normal;font-size:10px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:4px;padding:0 3px;margin-right:4px}
+/* 날짜 창: 언제 안 되는지(종일·점심·저녁), 이 날 확정된 모임 */
+.slot-row{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.slot-row .lbl2{font-size:13px;font-weight:700;color:var(--ink2);flex:none}
+.seg3{flex:1;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface2);border:1px solid var(--line);border-radius:10px;padding:3px;gap:3px}
+.seg3 button{height:32px;border-radius:8px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.seg3 button.on{background:var(--surface);color:var(--brand);box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.slot-hint{margin:0 0 10px}
+.mline{margin:0 0 10px;padding:9px 12px;border-radius:12px;font-size:13.5px;background:color-mix(in srgb,var(--ok) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 45%,var(--line))}
+.mline b{font-weight:800;margin-right:8px}
+.chip{--k:var(--k-etc);display:block;font-size:11.5px;font-weight:600;line-height:1.25;padding:2px 5px;border-radius:6px;
+  background:color-mix(in srgb,var(--k) 22%,var(--surface));border-left:3px solid var(--k);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.mine{box-shadow:inset 0 0 0 1.5px var(--k)}
+.more{font-size:11px;color:var(--ink2);font-weight:700;padding-left:2px}
+
+/* 이번 달 목록 */
+.list{margin-top:14px;padding:16px 16px 8px}
+.list h3{margin:0 0 4px;font-size:16px;font-weight:800}
+.list .sub{font-size:12.5px;color:var(--ink2);margin-bottom:10px}
+.tally{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tally span{font-size:12.5px;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink2)}
+.tally b{color:var(--ink)}
+.lrow{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer;min-height:52px}
+.lrow .d{width:84px;flex:none;font-weight:700;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.lrow .d small{display:block;font-size:11.5px;color:var(--ink2);font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.lrow .d.sun,.lrow .d.hol{color:var(--sun)}.lrow .d.sat{color:var(--sat)}
+.lrow .who{display:flex;flex-wrap:wrap;gap:6px;min-width:0;flex:1}
+.pill{--k:var(--k-etc);display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:999px;
+  background:color-mix(in srgb,var(--k) 16%,var(--surface));max-width:100%}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--k);flex:none}
+.pill b{font-weight:700}
+/* 이름·종류는 한 줄로 묶고(폰에서 글자 단위로 쪼개지던 것), 메모는 칩 안 둘째 줄 — 리스카 긴 출장 메모(사용자 지적 11-27) */
+.pill b,.pill .pk{white-space:nowrap;flex:none}
+.pill em{font-style:normal;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.pill.has-note{flex-wrap:wrap;border-radius:12px;row-gap:2px;padding:6px 11px}
+.pill.has-note em{flex:1 1 100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;padding-left:14px;font-size:12.5px;line-height:1.4}
+.pill .pn{width:13px;height:13px;stroke:var(--ink2);flex:none;margin-left:-1px}
+.empty-msg{padding:18px 4px 14px;color:var(--ink2);font-size:14px;text-align:center}
+
+/* 공통 버튼·입력 */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 18px;border-radius:12px;font-weight:700;font-size:15px;white-space:nowrap;flex:none}
+.actions .btn,.btn.block{flex:1}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{background:var(--surface2);border:1px solid var(--line)}
+.btn.danger{background:color-mix(in srgb,var(--sun) 14%,var(--surface));color:var(--sun)}
+.btn.small{height:36px;padding:0 14px;font-size:13.5px;border-radius:10px}
+.btn .list-ic,.list-btn svg{width:15px;height:15px;stroke:currentColor}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.block{width:100%}
+.install-copy{margin-top:8px}
+/* 설정 창 맨 아래 버튼 줄(앱 설치 안내 → 팀 목록으로) */
+.sheet-foot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:4px}
+a.btn{text-decoration:none;color:var(--ink)}
+input[type=text],input[type=date],input[type=url]{width:100%;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);padding:0 12px;font-size:15px;outline:none;color:var(--ink)}
+input[type=text]:focus,input[type=date]:focus,input[type=url]:focus{border-color:var(--brand)}
+
+/* 시트(아래에서 올라오는 창) */
+.sheet{position:fixed;inset:0;background:rgba(20,18,40,.42);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .16s;z-index:50}
+.sheet.show{opacity:1;pointer-events:auto}
+.sheet .panel{background:var(--surface);width:100%;max-width:520px;max-height:88vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(24px);transition:transform .18s}
+.sheet.show .panel{transform:none}
+@media (min-width:640px){.sheet{align-items:center}.sheet .panel{border-radius:22px}}
+/* 창 스크롤막대: PC 기본 막대(화살표 달린 두꺼운 막대)가 둥근 모서리 밖으로 삐져나와 보여서
+   창 안쪽에 얇은 둥근 막대로(바탕 투명·화살표 없음·위아래는 모서리만큼 비움). 폰은 원래 겹쳐 뜨는 막대라 그대로
+   ※ 크롬·엣지는 scrollbar-color 를 주면 아래 ::-webkit-scrollbar 가 무시돼서, 그 둘은 파이어폭스에만 줌 */
+.sheet .panel::-webkit-scrollbar{width:12px}
+.sheet .panel::-webkit-scrollbar-button{display:none;height:0}
+.sheet .panel::-webkit-scrollbar-track{background:transparent;margin:20px 0}
+/* 머리가 위에 붙는 창(팀 설정)은 막대가 머리 옆까지 올라오지 않게 머리 높이만큼 비움(--ph-h 는 그릴 때 잼, 사용자 지적 11-27) */
+.sheet .panel:has(> .ph.sticky)::-webkit-scrollbar-track{margin-top:calc(var(--ph-h, 64px) + 4px)}
+/* 머리 밑줄은 내용 폭까지만 그려져 막대 자리(오른쪽 12px)에서 끊겨 보임 → 창 바탕(스크롤해도 안 움직임)에 같은 높이로 선을 깔아 끝까지 잇기 */
+.sheet .panel:has(> .ph.sticky){background-image:linear-gradient(var(--line),var(--line));background-repeat:repeat-x;background-size:8px 1px;background-position:0 calc(var(--ph-h, 64px) - 1px)} /* 100% 폭은 막대 자리를 빼고 재서 repeat-x 로 끝까지 */
+.sheet .panel::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--ink3) 45%,transparent);border-radius:6px;border:3px solid transparent;background-clip:padding-box}
+.sheet .panel::-webkit-scrollbar-thumb:hover{background-color:var(--ink3)}
+.sheet .panel::-webkit-scrollbar-corner{background:transparent}
+@supports not selector(::-webkit-scrollbar){.sheet .panel{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink3) 45%,transparent) transparent}}
+.panel .ph{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.panel .ph h3{margin:0;font-size:19px;font-weight:800}
+.panel .ph .hol{font-size:12.5px;color:var(--sun);font-weight:700}
+.panel .ph .sp{flex:1}
+/* 위에 붙는 창 머리(팀 설정): 스크롤해도 제목·팀 목록·닫기가 보임 */
+.panel .ph.sticky{position:sticky;top:-18px;z-index:3;background:var(--surface);margin:-18px -18px 14px;padding:18px 18px 12px;border-bottom:1px solid var(--line);align-items:center}
+.panel .ph .ph-sub{font-size:12.5px;color:var(--ink2);font-weight:600;margin-top:2px;max-width:46vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* 폰(바닥에서 올라오는 창): 머리를 조금 얇게 + 맨 위 가운데 손잡이(끌어 내려 닫기 — sheetDrag, 사용자 요청 11-27) */
+@media (max-width:639.98px){
+  .sheet .panel{padding-top:16px}
+  .panel > .ph:first-child:not(.sticky){position:relative;margin-bottom:10px} /* 붙는 머리는 sticky 그대로(그것도 위치 기준이 됨) */
+  .panel > .ph:first-child::before{content:"";position:absolute;left:50%;top:-11px;width:38px;height:4px;border-radius:2px;background:var(--line);transform:translateX(-50%);pointer-events:none}
+  .panel .ph h3{font-size:17px;line-height:1.25}
+  .panel .ph .close{width:30px;height:30px}
+  .panel .ph.sticky{top:-16px;margin:-16px -18px 12px;padding:16px 18px 8px}
+  .panel .ph.sticky::before{top:5px}
+}
+/* 첫 화면: 이 기기에서 들어간 팀 */
+.dteams{display:flex;flex-direction:column;gap:8px}
+.dteam{position:relative;border-radius:14px;overflow:hidden}
+.dteam:not(.show) .dt-del{visibility:hidden}
+.dt-main{position:relative;z-index:1;width:100%;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2);text-align:left;
+  transition:border-color .12s,transform .22s cubic-bezier(.2,.8,.2,1);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.dteam.open .dt-main{border-radius:14px 0 0 14px}
+.dt-main:hover{border-color:var(--brand)}
+.dt-ava{width:36px;height:36px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:15px;flex:none}
+.dt-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.dt-txt b{font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-txt small{font-size:12px;color:var(--ink2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dt-go{display:grid;flex:none}
+.dt-go svg{width:16px;height:16px;stroke:var(--ink3)}
+/* 줄 뒤에 숨은 휴지통(밀면 보임, 폭 = SW_W) */
+.dt-del{position:absolute;right:0;top:0;bottom:0;width:56px;display:grid;place-items:center;color:#fff;background:var(--sun)}
+.dt-del svg{width:20px;height:20px;stroke:currentColor}
+.close{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--surface2);flex:none}
+.close svg{width:15px;height:15px;stroke:var(--ink2)}
+.sec{margin-top:14px}
+.sec-t{font-size:12.5px;font-weight:700;color:var(--ink2);margin-bottom:8px}
+.offlist{display:flex;flex-direction:column;gap:6px}
+.offlist .pill{border-radius:12px;padding:8px 12px;font-size:14px}
+.offlist .pill.has-note em{-webkit-line-clamp:unset;display:block;font-size:13px}
+.okline{padding:10px 12px;border-radius:12px;background:var(--brand-soft);color:var(--brand);font-weight:700;font-size:14px}
+.mybox{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.mybox .who{font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.mybox .who .state{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--brand-soft);color:var(--brand)}
+.kinds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.kbtn{--k:var(--k-etc);display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13.5px;font-weight:600}
+.kbtn i{width:9px;height:9px;border-radius:50%;background:var(--k)}
+.kbtn.on{border-color:var(--k);background:color-mix(in srgb,var(--k) 18%,var(--surface))}
+.row2{display:flex;gap:8px;align-items:center}
+.row2 label{font-size:13px;color:var(--ink2);white-space:nowrap;min-width:58px}
+.row2 input{flex:1;min-width:0}
+.row2 .btn,.mrow .btn{flex:none;white-space:nowrap}
+.field{margin-bottom:10px}
+.check{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink2);margin:2px 0 12px}
+
+/* 끝나는 날 선택기(테마 맞춤 작은 달력) */
+.datebtn{flex:1;min-width:0;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface2);padding:0 12px;
+  display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700;text-align:left;transition:border-color .12s}
+.datebtn:hover,.datebtn.open{border-color:var(--brand)}
+.datebtn > svg:first-child{width:18px;height:18px;stroke:var(--brand);flex:none}
+.datebtn small{font-size:11.5px;font-weight:800;color:var(--brand);background:var(--brand-soft);border-radius:999px;padding:2px 8px}
+.datebtn .sp{flex:1}
+.datebtn .chev{width:15px;height:15px;stroke:var(--ink2);transform:rotate(90deg);transition:transform .15s;flex:none}
+.datebtn.open .chev{transform:rotate(-90deg)}
+.minical{margin:-2px 0 12px;padding:12px 10px 8px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line);box-shadow:var(--shadow)}
+.mc-h{display:flex;align-items:center;justify-content:space-between;padding:0 2px 8px}
+.mc-h b{font-size:15.5px;font-weight:800}
+.mc-nav{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line)}
+.mc-nav svg{width:14px;height:14px;stroke:var(--ink)}
+.mc-nav:disabled{opacity:.3;cursor:default}
+.mc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:2px}
+.mc-w{text-align:center;font-size:11.5px;font-weight:700;color:var(--ink2);padding:0 0 4px}
+.mc-w.sun{color:var(--sun)}.mc-w.sat{color:var(--sat)}
+.mc-d{height:38px;display:grid;place-items:center;font-size:14px;font-weight:600;color:var(--ink)}
+.mc-d span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;transition:background .1s}
+.mc-d.sun span,.mc-d.hol span{color:var(--sun)}.mc-d.sat span{color:var(--sat)}
+.mc-d.out{visibility:hidden}
+.mc-d.dis{opacity:.28}
+button.mc-d:hover span{background:var(--surface2)}
+.mc-d.today span{box-shadow:inset 0 0 0 1.5px var(--brand)}
+.mc-d.in{background:var(--brand-soft)}
+.mc-d.start{background:linear-gradient(90deg,transparent 50%,var(--brand-soft) 50%)}
+.mc-d.end{background:linear-gradient(90deg,var(--brand-soft) 50%,transparent 50%)}
+.mc-d.start span,.mc-d.end span,.mc-d.one span{background:var(--brand)!important;color:var(--brand-ink)!important;font-weight:800}
+.mc-d.skip span{opacity:.45;text-decoration:line-through}
+.mc-foot{display:flex;justify-content:space-between;padding:6px 2px 0}
+.mc-foot .linkbtn{padding:6px 4px;color:var(--brand);font-weight:700;text-decoration:none}
+.check input{width:18px;height:18px;accent-color:var(--brand)}
+/* 장소 올리기: '다른 모임에도 올리기' 라벨 옆 작은 전체 선택 */
+.pa-head{display:flex;align-items:center;gap:10px;margin-top:6px}
+.pa-head .lbl{margin:0}
+.pa-all{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink2);cursor:pointer;user-select:none}
+.pa-all input{width:15px;height:15px;margin:0;accent-color:var(--brand)}
+.hint{font-size:12.5px;color:var(--ink2);margin:-4px 0 10px}
+.actions{display:flex;gap:8px}
+.actions .btn{flex:1}
+.day-open{margin-top:14px}
+
+/* 팀원 시트 */
+.mlist{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.mrow{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface2)}
+.mrow.me{border-color:var(--brand);background:var(--brand-soft)}
+.mrow .ava{width:32px;height:32px;font-size:13px}
+.mrow .nm{flex:1;font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.mrow .nm small{font-weight:700;color:var(--brand);font-size:11.5px;margin-left:6px}
+.mrow input{height:36px}
+.mini{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none}
+.mini svg{width:16px;height:16px;stroke:var(--ink2)}
+.mini:hover{background:var(--surface)}
+
+/* 팀 시트 */
+.tbox{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.tname{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800}
+.tname span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pinbig{font-size:34px;font-weight:850;letter-spacing:.22em;font-variant-numeric:tabular-nums;text-align:center;margin:4px 0 12px;color:var(--brand)}
+.themes{display:flex;gap:6px}
+.themes button{flex:1;height:38px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-size:13.5px;font-weight:700;color:var(--ink2)}
+.themes button.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+/* 모임 만들기·고치기: 날짜 범위(몇째 주) 고르기 */
+.wpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}
+.wpk{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);text-align:left;line-height:1.25;transition:border-color .12s,background .12s}
+.wpk:hover:not(:disabled){border-color:var(--brand)}
+.wpk b{font-size:13.5px;font-weight:800;color:var(--ink)}
+.wpk small{font-size:11.5px;font-weight:600;color:var(--ink2)}
+.wpk em{font-style:normal;font-size:11.5px;font-weight:700;color:var(--brand)}
+.wpk.on{border-color:var(--brand);background:var(--brand-soft)}
+.wpk:disabled{opacity:.45;cursor:default}
+.themes.refresh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.themes.refresh button{height:auto;min-height:38px;padding:4px;line-height:1.2;word-break:keep-all}
+.refresh-foot{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;margin-top:8px}
+.refresh-foot .hint{margin:0;flex:1;min-width:180px}
+.refresh-foot .linkbtn{padding:4px 0;font-size:12.5px;font-weight:700;color:var(--brand)}
+/* 앱 알림 칸 */
+.push-row{display:flex;align-items:center;gap:10px}
+.push-st{flex:1;min-width:0;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.push-st.on{color:var(--ok)}
+.push-row .btn{flex:none}
+.linkbtn.push-test{display:inline-block;margin-top:8px;padding:2px 0;font-size:12.5px;font-weight:700;color:var(--brand)} /* .linkbtn(뒤에 정의) 여백을 이기게 */
+
+/* 토스트·꼬리말 */
+.toast{position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translate(-50%,-20px);background:var(--ink);color:var(--bg);
+  padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;opacity:0;transition:.2s;z-index:80;pointer-events:none;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* 저장 중 덮개: 창(50) 위·알림(80) 아래 */
+.busy-layer{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,18,40,.32);opacity:0;transition:opacity .15s;cursor:progress;touch-action:none}
+.busy-layer[hidden]{display:none}
+.busy-layer.show{opacity:1}
+.busy-box{display:flex;flex-direction:column;align-items:center;gap:12px;padding:20px 26px;border-radius:18px;background:var(--surface);color:var(--ink2);font-size:13.5px;font-weight:700;box-shadow:0 10px 36px rgba(0,0,0,.18)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .busy-layer{background:rgba(0,0,0,.5)}}
+:root[data-theme="dark"] .busy-layer{background:rgba(0,0,0,.5)}
+.foot{text-align:center;font-size:12px;color:var(--ink3);margin-top:22px}
+[hidden]{display:none!important}
+
+/* 종류별 색: .chip·.pill·.kbtn 기본값(--k-etc)보다 뒤에 둬야 이긴다 */
+.k-vac{--k:var(--k-vac)}.k-trip{--k:var(--k-trip)}.k-edu{--k:var(--k-edu)}.k-personal{--k:var(--k-personal)}.k-etc{--k:var(--k-etc)}
+
+@media (max-width:560px){
+  .wrap{padding:12px 12px 40px}
+  .cal{padding:12px 6px 8px}
+  .grid{gap:3px}
+  .day{min-height:74px;padding:4px 3px 3px;border-radius:9px;gap:2px}
+  .day .num{font-size:12px;height:20px;line-height:20px;min-width:20px}
+  .day .hname{display:none}
+  .day .ok{top:4px;right:3px;width:13px;height:13px}
+  .day .ok svg{width:8px;height:8px}
+  .chip{font-size:10px;padding:1px 3px;border-left-width:2px;border-radius:4px}
+  .chip em{margin-left:2px}
+  .day .part{top:4px;right:3px;width:13px;height:13px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:8.5px;line-height:1;background:var(--brand);color:var(--brand-ink)}
+  .day .part i{display:none}
+  .mtag{font-size:10px;padding:1px 3px;border-radius:4px}
+  .brand p{display:none}
+  .monthbar{margin:-4px -12px 6px;padding:6px 12px}
+  .monthbar h2{font-size:18px;min-width:128px;padding:0 10px}
+  .monthbar h2 .yr{font-size:13px}
+  .monthbar .nav-btn{width:32px;height:32px}
+  /* 폰에서 위에 붙으면 팀 이름 자리를 위해 부제를 빼고, 연월은 두 줄(연도 위·월 아래)로 작게 */
+  .mb-l{gap:7px}
+  .mb-l .logo{width:28px;height:28px;border-radius:9px}
+  .mb-l .logo svg{width:19px;height:19px}
+  .mb-brand b{font-size:13.5px}
+  .mb-brand small{display:none}
+  .monthbar.stuck h2{min-width:0;padding:0 9px;display:flex;flex-direction:column;align-items:center;font-size:15px;line-height:1.1}
+  .monthbar.stuck h2 .yr{font-size:11px;margin:0}
+  .monthbar.stuck .nav-btn{width:30px;height:30px}
+  .meet-h .seg{width:100%}
+  .meet-h .seg button{flex:1}
+}
+
+/* 로그인·등록, 내 정보, 팀원 목록 */
+.stack{display:flex;flex-direction:column;gap:8px}
+.stack .btn{width:100%}
+.lbl{font-size:12.5px;font-weight:700;color:var(--ink2);margin:2px 0 -2px}
+.small-hint{font-size:12px;color:var(--ink2);margin-top:-2px}
+.linkbtn{font-size:13px;color:var(--ink2);text-decoration:underline;text-underline-offset:3px;padding:8px}
+.tag{font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
+.tag.me{background:var(--brand-soft);color:var(--brand)}
+.tag.owner{background:color-mix(in srgb,var(--k-edu) 22%,var(--surface));color:color-mix(in srgb,var(--k-edu) 70%,var(--ink))}
+.tag.staff{background:color-mix(in srgb,var(--k-trip) 18%,var(--surface));color:color-mix(in srgb,var(--k-trip) 75%,var(--ink))}
+/* 팀원 창: 호스트만 보는 '스태프 지정/해제' 작은 버튼 */
+.staff-btn{flex:none;height:30px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-size:12px;font-weight:700;color:var(--ink2);white-space:nowrap}
+.staff-btn:hover{border-color:var(--brand);color:var(--brand)}
+.staff-btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.mrow .nm{cursor:default}
+.secret{font-size:20px;letter-spacing:.2em;color:var(--ink2)}
+.danger-link{color:var(--sun)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" aria-hidden="true" id="logo"></div>
+    <div class="brand"><h1 id="brandTitle" class="app">MOYEO</h1><p id="brandSub">다 같이 모이는 날 찾기</p></div>
+    <div class="sp"></div>
+    <button class="me-btn" id="meBtn" aria-label="내 정보" hidden></button>
+    <button class="icon-btn" id="teamBtn" aria-label="팀 설정"></button>
+  </header>
+
+  <!-- 여는 중(팀 불러오기): 늦을 때만 스피너가 서서히 보임, 실패하면 다시 시도 -->
+  <div class="loadview" id="loadView" role="status" aria-live="polite">
+    <span class="spinner big" aria-hidden="true"></span>
+    <p class="lv-msg">불러오는 중…</p>
+    <p class="lv-err">불러오지 못했어요. 인터넷 연결을 확인해 주세요.</p>
+    <button class="btn ghost small lv-err" data-act="retry-load">다시 시도</button>
+  </div>
+
+  <!-- 첫 화면: 팀 PIN 으로 들어가기 / 새 팀 만들기 -->
+  <main id="setupView" hidden>
+    <div class="hero"><div class="big" id="heroLogo"></div><h2>MOYEO</h2><p>팀원들이 안 되는 날을 적으면<br>다 같이 모일 수 있는 날을 찾아 줘요</p></div>
+    <div class="setup">
+      <!-- 이 기기에서 들어간 팀(누르면 바로 그 팀, 왼쪽으로 밀면 휴지통). 설명 문구는 사용자가 빼라 함(11-27) -->
+      <div class="card" id="myTeamsCard" hidden>
+        <h3 style="margin-bottom:12px">이 기기에서 들어간 팀</h3>
+        <div class="dteams" id="myTeams"></div>
+      </div>
+      <!-- 처음: 팀에 들어갈지, 새로 만들지 먼저 고름(WHOSCOFFEE 첫 화면 참고, 사용자 요청) -->
+      <div class="card choose" id="chooseCard">
+        <h3 id="chooseTitle">어떻게 시작할까요?</h3>
+        <div class="desc">받은 PIN 으로 들어가거나, 새 팀을 만들어요.</div>
+        <div class="choices">
+          <button class="choice primary" data-act="setup-mode" data-mode="join"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l4-4-4-4"/><path d="M14 12H4"/></svg></span>
+            <span class="ct"><b>팀 들어가기</b><small>받은 PIN 6자리로 입장</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <button class="choice" data-act="setup-mode" data-mode="create"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
+            <span class="ct"><b>새 팀 만들기</b><small>내가 호스트 · PIN 발급</small></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+      <div class="card" id="joinCard" hidden>
+        <button class="backbtn" data-act="setup-mode" data-mode=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>처음으로</button>
+        <h3 id="joinTitle">팀 들어가기</h3>
+        <div class="desc">팀에서 받은 PIN 6자리를 넣어 주세요.</div>
+        <div class="row2"><input type="text" id="pinIn" class="pin-in" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="PIN 6자리"><button class="btn primary" data-act="join">들어가기</button></div>
+      </div>
+      <div class="card" id="createCard" hidden>
+        <button class="backbtn" data-act="setup-mode" data-mode=""><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>처음으로</button>
+        <h3>새 팀 만들기</h3>
+        <div class="desc">팀을 만든 사람이 호스트가 돼요. 팀원들과 나눌 PIN 이 나와요.</div>
+        <div class="stack">
+          <div class="lbl">팀 이름</div>
+          <input type="text" id="teamNameIn" maxlength="30" placeholder="예: 개발2팀 송년회">
+          <div class="lbl">내 ID</div>
+          <input type="text" id="cCodeIn" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="4~20자, 나만 아는 ID">
+          <div class="lbl">내 이름</div>
+          <input type="text" id="cNickIn" maxlength="20" placeholder="팀원들에게 보일 이름">
+          <button class="btn primary" data-act="create">팀 만들기</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 팀 PIN 은 넣었고, 내 ID 로 들어가기 / 처음 등록 -->
+  <main id="loginView" hidden>
+    <div class="hero"><div class="big" id="loginLogo"></div><h2 id="loginTeam" style="letter-spacing:0"></h2><div class="login-pin" id="loginPin" hidden></div><p id="loginSub"></p></div>
+    <div class="setup">
+      <div class="card">
+        <h3>내 ID 로 들어가기</h3>
+        <div class="desc">이 팀에 등록할 때 정한 ID 를 넣어 주세요.</div>
+        <div class="row2"><input type="text" id="codeIn" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="내 ID"><button class="btn primary" data-act="login">들어가기</button></div>
+      </div>
+      <div class="card">
+        <h3>처음이에요</h3>
+        <div class="desc">ID 는 이 팀에서 나만 아는 열쇠예요(팀원에게 안 보여요). 이름은 팀원들에게 보여요.</div>
+        <div class="stack">
+          <div class="lbl">내 ID</div>
+          <input type="text" id="rCodeIn" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="4~20자, 띄어쓰기 없이">
+          <div class="lbl">내 이름</div>
+          <input type="text" id="rNameIn" maxlength="20" placeholder="예: 김하늘">
+          <button class="btn ghost" data-act="register">등록하고 들어가기</button>
+        </div>
+      </div>
+      <div style="text-align:center"><button class="linkbtn" data-act="team-list">팀 목록으로</button></div>
+    </div>
+  </main>
+
+  <!-- 팀 화면 -->
+  <main id="teamView" hidden>
+    <!-- 달 이동: 달력·모임 정하기·목록이 모두 이 달을 따름(스크롤해도 위에 붙어 있음) -->
+    <div class="monthbar" id="monthBar">
+      <!-- 위에 붙었을 때만 보이는 로고·팀 이름(누르면 맨 위로) -->
+      <button class="mb-l" id="mbBrand" aria-label="맨 위로"><span class="logo" id="mbLogo" aria-hidden="true"></span><span class="mb-brand"><b id="mbTeam"></b><small id="mbSub"></small></span></button>
+      <div class="mb-c">
+        <button class="nav-btn" id="prevBtn" aria-label="지난달"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <h2 id="monthTitle"></h2>
+        <button class="nav-btn" id="nextBtn" aria-label="다음달"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <button class="today-btn" id="todayBtn">오늘</button>
+    </div>
+    <div class="fwrap" id="fwrap">
+      <button class="fnav l" id="fnavL" aria-label="팀원 목록 왼쪽으로"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+      <div class="filters" id="filters"></div>
+      <button class="fnav r" id="fnavR" aria-label="팀원 목록 오른쪽으로"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    </div>
+    <!-- 팀원 칩과 달력 사이 안내(사용자 요청 11-27) -->
+    <p class="cal-hint"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>날짜를 누르면 그날 상세 내역을 확인하고 내 일정을 올릴 수 있어요.</span></p>
+    <section class="card cal">
+      <span class="spinner big cal-spin" aria-hidden="true"></span>
+      <div class="legend" id="legend"></div>
+      <div class="grid" id="grid"></div>
+    </section>
+    <!-- 순서: 달력(안 되는 날 적기) → 모임 정하기(다 같이 되는 날·투표) → 이번 달 안 되는 날 목록 -->
+    <section class="card board" id="board"></section>
+    <section class="card list" id="list"></section>
+    <div class="foot">날짜를 누르면 내 안 되는 날을 적거나 지울 수 있어요 · 남의 기록은 볼 수만 있어요</div>
+  </main>
+</div>
+
+<div class="sheet" id="daySheet"><div class="panel" id="dayPanel"></div></div>
+<div class="sheet" id="meSheet"><div class="panel" id="mePanel"></div></div>
+<div class="sheet" id="memSheet"><div class="panel" id="memPanel"></div></div>
+<div class="sheet" id="teamSheet"><div class="panel" id="teamPanel"></div></div>
+<div class="sheet" id="sumSheet"><div class="panel wide" id="sumPanel"></div></div>
+<!-- 장소 올리기 창 -->
+<div class="sheet" id="meetSheet"><div class="panel" id="meetPanel"></div></div>
+<div class="sheet" id="confSheet"><div class="panel" id="confPanel"></div></div>
+<div class="sheet" id="placeSheet"><div class="panel">
+  <div class="ph"><div><h3 id="placeTitle">장소 올리기</h3><div class="hint" style="margin:4px 0 0" id="placeHint">이 모임의 장소 후보로 올려요. 팀원 모두가 투표할 수 있어요.</div></div><div class="sp"></div>
+    <button class="close" data-act="close" data-sheet="placeSheet" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="stack">
+    <div class="lbl">장소 이름</div>
+    <input type="text" id="placeNameIn" maxlength="30" placeholder="예: 을지로 고깃집">
+    <div class="lbl">메모 (선택)</div>
+    <input type="text" id="placeMemoIn" maxlength="60" placeholder="위치, 1인 예산 등">
+    <div class="lbl">장소 링크 (선택)</div>
+    <input type="url" id="placeUrlIn" maxlength="500" inputmode="url" autocomplete="off" placeholder="지도·가게 페이지 주소 (예: naver.me/…)">
+    <div id="placeAlsoBox" hidden><div class="pa-head"><span class="lbl">다른 모임에도 올리기 (선택)</span><label class="pa-all"><input type="checkbox" id="placeAllIn">전체</label></div><div class="vchips" id="placeAlso" style="margin-top:8px"></div></div>
+    <div class="actions" style="margin-top:8px"><button class="btn danger" id="placeDelBtn" data-act="place-del-cur" hidden>장소 지우기</button><button class="btn ghost" id="placeCancelBtn" data-act="close" data-sheet="placeSheet">취소</button><button class="btn primary" id="placeSaveBtn" data-act="place-add">올리기</button></div>
+  </div>
+</div></div>
+<div class="sheet" id="askSheet"><div class="panel" id="askPanel"></div></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<div class="toast" id="toast"></div>
+<!-- 저장 중 덮개(busy): 화면 전체 반투명 + 가운데 스피너 -->
+<div class="busy-layer" id="busyLayer" hidden role="status" aria-live="polite"><div class="busy-box"><span class="spinner big" aria-hidden="true"></span><span>처리하는 중…</span></div></div>
+
+<script src="demo/sql-wasm.js"></script>
+<script src="demo/shim.js"></script>
+<script>
+'use strict';
+// ───────── 상수 ─────────
+const KINDS = [
+  { id: 'vac', label: '휴가' },
+  { id: 'trip', label: '출장·외근' },
+  { id: 'edu', label: '교육' },
+  { id: 'personal', label: '개인' },
+  { id: 'etc', label: '기타' },
+];
+const KIND_LABEL = Object.fromEntries(KINDS.map((k) => [k.id, k.label]));
+const DOW = ['일', '월', '화', '수', '목', '금', '토'];
+
+// 공휴일(우주항공청·한국천문연구원 월력 자료 기준, 대체·임시공휴일 포함). 2028년부터는 추가 필요.
+const HOL = {
+  '2026-01-01': '신정', '2026-02-16': '설날 연휴', '2026-02-17': '설날', '2026-02-18': '설날 연휴',
+  '2026-03-01': '삼일절', '2026-03-02': '대체공휴일', '2026-05-01': '노동절', '2026-05-05': '어린이날',
+  '2026-05-24': '부처님오신날', '2026-05-25': '대체공휴일', '2026-06-03': '지방선거', '2026-06-06': '현충일',
+  '2026-07-17': '제헌절', '2026-08-15': '광복절', '2026-08-17': '대체공휴일', '2026-09-24': '추석 연휴',
+  '2026-09-25': '추석', '2026-09-26': '추석 연휴', '2026-10-03': '개천절', '2026-10-05': '대체공휴일',
+  '2026-10-09': '한글날', '2026-12-25': '성탄절',
+  '2027-01-01': '신정', '2027-02-06': '설날 연휴', '2027-02-07': '설날', '2027-02-08': '설날 연휴',
+  '2027-02-09': '대체공휴일', '2027-03-01': '삼일절', '2027-05-01': '노동절', '2027-05-03': '대체공휴일',
+  '2027-05-05': '어린이날', '2027-05-13': '부처님오신날', '2027-06-06': '현충일', '2027-07-17': '제헌절',
+  '2027-07-19': '대체공휴일', '2027-08-15': '광복절', '2027-08-16': '대체공휴일', '2027-09-14': '추석 연휴',
+  '2027-09-15': '추석', '2027-09-16': '추석 연휴', '2027-10-03': '개천절', '2027-10-04': '대체공휴일',
+  '2027-10-09': '한글날', '2027-10-11': '대체공휴일', '2027-12-25': '성탄절', '2027-12-27': '대체공휴일',
+};
+
+const LOGO_SVG = '<svg viewBox="0 0 48 48" fill="none"><rect x="7" y="10" width="34" height="31" rx="6" fill="#fff"/>'
+  + '<rect x="7" y="16" width="34" height="3" fill="#D9D5FA"/>'
+  + '<rect x="14" y="5.5" width="4" height="9" rx="2" fill="#fff" stroke="#5A4FCF" stroke-width="1.6"/>'
+  + '<rect x="30" y="5.5" width="4" height="9" rx="2" fill="#fff" stroke="#5A4FCF" stroke-width="1.6"/>'
+  + '<rect x="12.5" y="23" width="6" height="5" rx="1.6" fill="#C9C4F7"/><rect x="21" y="23" width="6" height="5" rx="1.6" fill="#C9C4F7"/>'
+  + '<rect x="29.5" y="23" width="6" height="5" rx="1.6" fill="#C9C4F7"/><rect x="12.5" y="31" width="6" height="5" rx="1.6" fill="#C9C4F7"/>'
+  + '<rect x="21" y="31" width="6" height="5" rx="1.6" fill="#C9C4F7"/>'
+  + '<circle cx="32.5" cy="33.5" r="5.4" fill="#F2785C"/><path d="M29.9 33.6l1.9 1.9 3.4-3.6" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICON = {
+  x: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  check: '<svg viewBox="0 0 24 24" fill="none" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  pen: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',
+  calCheck: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M8 3v4M16 3v4M4 10h16"/><path d="M9 15l2 2 4-4"/></svg>', // 모임 확정하기
+  trash: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
+  crown: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.5l4.5 4 4-7 4 7 4.5-4-1.8 10H5.3z"/><path d="M6 21h12"/></svg>',
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+};
+
+// ───────── 날짜 도우미(문자열 'YYYY-MM-DD' 기준, UTC 로 계산해 시간대 영향 없음) ─────────
+const pad = (n) => String(n).padStart(2, '0');
+const ymd = (y, m, d) => `${y}-${pad(m)}-${pad(d)}`;
+const parseD = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+const fmtD = (dt) => dt.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = parseD(s); d.setUTCDate(d.getUTCDate() + n); return fmtD(d); };
+const dowOf = (s) => parseD(s).getUTCDay();
+const todayStr = () => { const d = new Date(); return ymd(d.getFullYear(), d.getMonth() + 1, d.getDate()); };
+const isWorkday = (s) => { const w = dowOf(s); return w !== 0 && w !== 6 && !HOL[s]; };
+const md = (s) => { const d = parseD(s); return `${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 (${DOW[d.getUTCDay()]})`; };
+const mdShort = (s) => { const d = parseD(s); return `${d.getUTCMonth() + 1}/${d.getUTCDate()}`; };
+const dayCls = (s) => { const w = dowOf(s); return HOL[s] ? 'hol' : w === 0 ? 'sun' : w === 6 ? 'sat' : ''; };
+
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = (id) => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { if (v === null || v === undefined) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+};
+
+// ───────── 상태 ─────────
+// 이 기기에 남기는 것: my_token(서버 세션 토큰), 화면 취향(기간·주말·종류·밝기), 팀별 필터. '나'는 서버가 토큰으로 판단한다.
+const now0 = new Date();
+const S = {
+  y: now0.getFullYear(), m: now0.getMonth() + 1,
+  token: store.get('my_token', null),
+  phase: 'loading',           // loading | setup(팀 PIN 전) | login(내 ID 전) | team
+  team: null, me: null, members: [], offdays: [], byDate: new Map(), votes: [], places: [], meetings: [],
+  sel: {},                    // 달('YYYY-MM') → 고른 모임 id(모임 탭)
+  login: null,                // { teamName, memberCount } — 로그인 화면용
+  filter: new Set(), loadedTeam: null,
+  range: null, loadSeq: 0, urlPin: null, flashUntil: 0,
+};
+const myId = () => (S.me ? S.me.id : null);
+const filterKey = () => 'my_filter_' + (S.team ? S.team.id : '');
+// 주말·공휴일 포함은 팀 공통 설정(호스트가 정함)
+// 모일 수 있는 날 기준(팀 공통): 0 평일 · 1 평일+주말 · 2 주말(공휴일은 주말로 침)
+const DAY_MODES = [
+  { seg: '평일', label: '평일만', hint: '평일에서만 다 같이 되는 날을 찾아요.' },
+  { seg: '평일 + 주말', label: '평일 + 주말', hint: '평일·주말 모두에서 다 같이 되는 날을 찾아요.' },
+  { seg: '주말', label: '주말만', hint: '주말에서만 다 같이 되는 날을 찾아요.' },
+];
+const dayMode = () => { const v = Number(S.team && S.team.countWeekend) || 0; return v >= 0 && v <= 2 ? v : 0; };
+// 예전 판의 흔적 정리: 기기에서 '나' 고르기, 기기별 주말 포함 설정
+try { Object.keys(localStorage).filter((k) => k.startsWith('my_me_') || k === 'my_wkend').forEach((k) => localStorage.removeItem(k)); } catch (e) {}
+
+// 초대 링크(?pin=123456)로 왔으면 PIN 을 기억하고 주소창에서는 지움
+(() => {
+  const q = new URLSearchParams(location.search);
+  const p = (q.get('pin') || '').replace(/\D/g, '');
+  if (p.length === 6) S.urlPin = p;
+  if (q.has('pin')) history.replaceState(null, '', location.pathname);
+  // /install?pin= 으로 설치한 뒤 앱을 처음 열면 그 PIN 을 이어받음(안드로이드는 브라우저와 저장소 공유, 하루 안에만)
+  const pp = store.get('pending_pin', null);
+  if (pp) {
+    store.set('pending_pin', null);
+    if (!S.urlPin && pp.pin && String(pp.pin).length === 6 && Date.now() - (pp.at || 0) < 86400000) S.urlPin = String(pp.pin);
+  }
+})();
+
+async function api(path, body) {
+  const headers = {};
+  if (S.token) headers['X-Token'] = S.token;
+  const opt = body ? { method: 'POST', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : { cache: 'no-store', headers };
+  let r;
+  try { r = await fetch(path, opt); }
+  catch (e) { throw new Error('서버에 연결하지 못했어요. 인터넷 연결을 확인해 주세요.'); } // 'Failed to fetch' 대신
+  const j = await r.json().catch(() => ({ error: '서버 응답을 읽지 못했어요.' }));
+  if (!r.ok || j.error) {
+    const e = new Error(j.error || '요청이 실패했어요.');
+    e.needTeam = !!j.needTeam;
+    e.needLogin = !!j.needLogin;
+    e.info = j;
+    throw e;
+  }
+  return j;
+}
+// 다른 기기에서 빠졌거나 로그아웃된 경우를 한곳에서 처리(세션이 없어진 팀은 이 기기 목록에서도 뺌)
+function handleAuthError(e) {
+  if (e.needTeam) { dropDeviceTeam(S.token); forgetTeam(); closeAllSheets(); render(); toast(e.message); return true; }
+  if (e.needLogin) { toLogin(e.info); rememberTeam(); closeAllSheets(); render(); return true; }
+  return false;
+}
+
+// ── 이 기기에서 들어간 팀 목록(my_teams): 팀마다 세션 토큰을 따로 기억해 두고 '팀 목록'에서 골라 들어감
+//    { token, teamId, name, pin, me(내 이름, 로그인 전이면 null), at(마지막으로 연 시각) }. my_token = 지금 연 팀
+const deviceTeams = () => store.get('my_teams', []).filter((x) => x && x.token);
+// 같은 팀이 여러 줄이면 한 줄로 합침(ID 를 안 넣은 채 PIN·초대 링크로 다시 들어올 때마다 줄이 늘던 버그, 11-27).
+// 남길 줄: 지금 연 세션 > ID 기억한 줄 > 이름 아는 줄 > 최근. 버린 줄의 ID·이름은 남긴 줄에 옮기고, 그 세션은 서버에서 지움
+function saveDeviceTeams(list) {
+  const pinTeam = new Map(list.filter((x) => x.teamId && x.pin).map((x) => [x.pin, x.teamId]));
+  const keyOf = (x) => x.teamId || pinTeam.get(x.pin) || (x.pin ? `pin:${x.pin}` : `tok:${x.token}`);
+  const score = (x) => (x.token === S.token ? 8 : 0) + (x.code ? 4 : 0) + (x.me ? 2 : 0);
+  const best = new Map();
+  for (const x of list) {
+    const k = keyOf(x);
+    const y = best.get(k);
+    if (!y) { best.set(k, x); continue; }
+    const xWins = score(x) > score(y) || (score(x) === score(y) && (x.at || 0) > (y.at || 0));
+    const [keep, lose] = xWins ? [x, y] : [y, x];
+    for (const f of ['teamId', 'name', 'pin', 'me', 'code']) if (!keep[f] && lose[f]) keep[f] = lose[f];
+    best.set(k, keep);
+    if (lose.token !== keep.token) leaveSession(lose.token);
+  }
+  store.set('my_teams', [...best.values()].sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 20));
+}
+// 목록에서 버린 세션을 서버에서도 지움(조용히, 실패해도 그만). apiWith 는 기다리는 동안 S.token 을 바꿔 두므로 여기선 안 씀
+function leaveSession(token) {
+  if (!token) return;
+  fetch('/api/team/leave', { method: 'POST', headers: { 'X-Token': token, 'Content-Type': 'application/json' }, body: '{}' }).catch(() => {});
+}
+// 이 기기 목록에서 그 팀 줄 찾기: 팀 번호로, 예전 줄처럼 팀 번호가 없으면 PIN 으로
+const findDeviceTeam = (team) => deviceTeams().findIndex((x) => (x.teamId && x.teamId === team.id) || (!x.teamId && team.pin && x.pin === team.pin));
+if (deviceTeams().length) saveDeviceTeams(deviceTeams()); // 앱을 열 때 예전에 늘어난 같은 팀 줄을 한 번 정리
+// 지금 연 팀 정보로 목록 갱신(팀 화면·로그인 화면을 그릴 때)
+function rememberTeam() {
+  if (!S.token) return;
+  const list = deviceTeams();
+  let e = list.find((x) => x.token === S.token);
+  if (!e) { e = { token: S.token }; list.push(e); }
+  if (S.phase === 'team' && S.team) Object.assign(e, { teamId: S.team.id, name: S.team.name, pin: S.team.pin, me: S.me ? S.me.name : null });
+  else if (S.phase === 'login' && S.login) Object.assign(e, { teamId: S.login.teamId || e.teamId, name: S.login.teamName || e.name, pin: S.login.teamPin || e.pin }); // me 는 마지막으로 들어간 사람(참고용)으로 둠
+  e.at = Date.now();
+  saveDeviceTeams(list);
+}
+function dropDeviceTeam(token) { if (token) saveDeviceTeams(deviceTeams().filter((x) => x.token !== token)); }
+// 다른 세션 토큰으로 API 부르기(목록에서 빼기·같은 팀 새 세션 정리)
+async function apiWith(token, path, body) {
+  const keep = S.token; S.token = token;
+  try { return await api(path, body); } finally { S.token = keep; }
+}
+// '팀 목록으로': 이 팀에서는 로그아웃(팀 PIN 세션은 남김)하고 첫 화면의 '이 기기에서 들어간 팀'으로.
+// 목록에서 팀을 다시 누르면 그 팀 PIN 을 보여 주고 내 ID 를 넣어야 들어감(사용자 요청 — 한 기기를 여럿이 쓸 수 있어서)
+async function goTeamList() {
+  rememberTeam();
+  forgetTeam();
+  closeAllSheets();
+  render();
+  scrollTo({ top: 0 });
+}
+// 목록에서 고르면 바로 그 팀으로(사용자 요청 11-27: 'ID 도 보여 주고 누르면 바로 들어가게').
+// 세션이 로그아웃돼 있으면 이 기기에 기억한 내 ID 로 다시 로그인, ID 를 모르면 '내 ID 로 들어가기' 화면
+async function openDeviceTeam(i) {
+  const e = deviceTeams()[i];
+  if (!e) return;
+  useToken(e.token);
+  S.phase = 'loading';
+  render(); // 첫 화면 대신 '불러오는 중'
+  await load();
+  if (S.phase === 'login' && e.code) {
+    try { await api('/api/me/login', { code: e.code }); await load(); }
+    catch (err) { if (!handleAuthError(err)) toast(err.message); }
+  }
+  if (S.phase === 'login' && $('codeIn')) { scrollTo({ top: 0 }); $('codeIn').focus(); }
+}
+// 이 기기 팀 목록에 내 ID 기억(로그인·등록·팀 만들기·ID 바꾸기 때) — 목록에 보여 주고 다시 들어갈 때 씀
+function rememberCode(code) {
+  const list = deviceTeams();
+  const e = list.find((x) => x.token === S.token);
+  if (!e) return;
+  e.code = String(code || '').trim().toLowerCase();
+  saveDeviceTeams(list);
+}
+async function removeDeviceTeam(i) {
+  const e = deviceTeams()[i];
+  if (!e) return;
+  // 밀어서 '빼기'까지 눌렀으니 확인 창은 생략. 팀과 기록은 그대로라 PIN·ID 로 다시 들어올 수 있음을 알려 줌
+  swOpen = null;
+  await busy(async () => {
+    try { await apiWith(e.token, '/api/team/leave', {}); } catch (err) {}
+    dropDeviceTeam(e.token);
+    render();
+    const back = [e.pin ? `PIN ${e.pin}` : '', e.code ? `ID ${e.code}` : ''].filter(Boolean).join(' · ');
+    toast(`'${e.name || '팀'}'을(를) 목록에서 뺐어요.${back ? ` 다시 들어올 땐 ${back}` : ''}`);
+  });
+}
+// 첫 화면: 처음엔 '팀 들어가기 / 새 팀 만들기' 고르기(S.setupMode 없음) → 고르면 그 입력 칸만. 팀 목록은 고르기 단계에서만 보임
+function renderSetup() {
+  const mode = S.setupMode || '';
+  const list = deviceTeams();
+  $('chooseCard').hidden = !!mode;
+  $('joinCard').hidden = mode !== 'join';
+  $('createCard').hidden = mode !== 'create';
+  $('chooseTitle').textContent = list.length ? '다른 팀으로 시작하기' : '어떻게 시작할까요?';
+  $('joinTitle').textContent = list.length ? '다른 팀 들어가기' : '팀 들어가기';
+  if (mode) { $('myTeamsCard').hidden = true; return; }
+  renderDeviceTeams();
+}
+function setSetupMode(mode) {
+  S.setupMode = mode || null;
+  render();
+  scrollTo({ top: 0 });
+  const f = mode === 'join' ? $('pinIn') : mode === 'create' ? $('teamNameIn') : null;
+  if (f) setTimeout(() => f.focus(), 30);
+}
+function renderDeviceTeams() {
+  const list = deviceTeams();
+  $('myTeamsCard').hidden = !list.length;
+  if (!list.length) return;
+  // 줄을 왼쪽으로 밀면 뒤에 숨은 '빼기' 버튼이 나옴(× 버튼 대신, 사용자 요청 11-27)
+  setHTML($('myTeams'), list.map((e, i) => `<div class="dteam">`
+    + `<button class="dt-del" data-act="team-forget" data-i="${i}" tabindex="-1" aria-label="${esc(e.name || '이 팀')} 목록에서 빼기">${TRASH_SVG}</button>`
+    + `<button class="dt-main" data-act="team-open" data-i="${i}"><span class="dt-ava">${initial(e.name || '?')}</span>`
+    + `<span class="dt-txt"><b>${esc(e.name || '이름 모를 팀')}</b><small>${[e.pin ? `PIN ${esc(e.pin)}` : '', e.code ? `ID ${esc(e.code)}` : ''].filter(Boolean).join(' · ') || '다시 들어가려면 PIN 이 필요해요'}</small></span>`
+    + `<span class="dt-go">${CHEV('r')}</span></button></div>`).join(''));
+}
+
+// ── 팀 목록 밀어서 빼기: 가로로 8px 넘게 밀면 그 줄만 따라 움직이고(세로 스크롤은 그대로), 반 넘게 밀면 열린 채로 멈춤.
+//    열린 줄을 누르거나 다른 곳을 누르면 닫힘. 끌기 뒤 클릭은 막아서 팀이 열리지 않게 함
+const SW_W = 56; // 휴지통 버튼 폭(사용자: '빼기' 글자는 너무 큼 → 아이콘·좁게)
+const TRASH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6"/><path d="M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+let swOpen = null;   // 열려 있는 .dteam
+let swDrag = null;   // { row, main, x, y, base, dx, on }
+let swEat = false;   // 끌기·닫기 직후 클릭 한 번 막기
+function swSet(row, x, anim) {
+  const main = row.querySelector('.dt-main');
+  main.style.transition = anim ? '' : 'none';
+  main.style.transform = x ? `translateX(${x}px)` : '';
+  row.classList.toggle('open', x <= -SW_W / 2);
+  row.querySelector('.dt-del').tabIndex = x ? 0 : -1;
+  // 닫혀 있을 땐 뒤의 빨간 버튼을 숨김(둥근 모서리로 비치지 않게) — 닫히는 애니메이션이 끝난 뒤에
+  if (x) row.classList.add('show');
+  else if (!anim) row.classList.remove('show');
+  else main.addEventListener('transitionend', () => { if (!main.style.transform) row.classList.remove('show'); }, { once: true });
+}
+function swClose(anim = true) { if (swOpen) { swSet(swOpen, 0, anim); swOpen = null; } }
+(() => {
+  const box = $('myTeams');
+  box.addEventListener('pointerdown', (e) => {
+    const main = e.target.closest('.dt-main');
+    if (!main || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    const row = main.parentElement;
+    if (swOpen && swOpen !== row) { swClose(); swEat = true; }
+    swDrag = { row, main, x: e.clientX, y: e.clientY, base: swOpen === row ? -SW_W : 0, dx: 0, on: false, id: e.pointerId };
+  });
+  addEventListener('pointermove', (e) => {
+    const d = swDrag;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if (!d.on) {
+      if (Math.abs(dy) > 8 && Math.abs(dy) > Math.abs(dx)) { swDrag = null; return; } // 세로 스크롤
+      if (Math.abs(dx) < 8) return;
+      d.on = true;
+      try { d.main.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    d.dx = dx;
+    let x = d.base + dx;
+    if (x > 0) x = 0;
+    if (x < -SW_W) x = -SW_W - (-SW_W - x) * 0.25; // 끝을 넘으면 살짝만 더 밀림
+    swSet(d.row, x, false);
+  });
+  const end = (e) => {
+    const d = swDrag;
+    if (!d || (e && e.pointerId !== d.id)) return;
+    swDrag = null;
+    if (d.on) {
+      const open = d.base + d.dx < -SW_W / 2;
+      swSet(d.row, open ? -SW_W : 0, true);
+      swOpen = open ? d.row : null;
+      swEat = true;
+    } else if (swOpen === d.row) { swClose(); swEat = true; } // 열린 줄을 누르면 닫기만
+  };
+  addEventListener('pointerup', end);
+  addEventListener('pointercancel', end);
+  box.addEventListener('click', (e) => {
+    if (swEat && e.target.closest('.dt-main')) { e.stopPropagation(); e.preventDefault(); }
+    swEat = false;
+  }, true);
+  // 목록 밖을 누르면 닫힘
+  document.addEventListener('pointerdown', (e) => { if (swOpen && !swOpen.contains(e.target)) swClose(); }, true);
+})();
+
+function gridRange() {
+  const first = ymd(S.y, S.m, 1);
+  const days = new Date(S.y, S.m, 0).getDate();
+  const lead = dowOf(first);
+  const weeks = Math.ceil((lead + days) / 7);
+  const start = addDays(first, -lead);
+  return { first, last: ymd(S.y, S.m, days), start, end: addDays(start, weeks * 7 - 1) };
+}
+
+function forgetTeam() {
+  S.token = null; store.set('my_token', null);
+  S.team = null; S.me = null; S.members = []; S.offdays = []; S.byDate = new Map(); S.filter = new Set(); S.loadedTeam = null; S.login = null;
+  S.phase = 'setup';
+}
+function toLogin(info) {
+  S.phase = 'login';
+  S.me = null; S.members = []; S.offdays = []; S.byDate = new Map();
+  S.login = { teamId: (info && info.team && info.team.id) || null, teamName: (info && info.team && info.team.name) || '', teamPin: (info && info.team && info.team.pin) || null, memberCount: (info && info.memberCount) || 0 };
+}
+
+// 화면에 필요한 기간: 보이는 달력 칸(모임 정하기도 그 달만 보므로 이걸로 충분)
+function fetchRange() {
+  const g = gridRange();
+  return { g, from: g.start, to: g.end };
+}
+
+// 불러오는 중 표시(달 바꾸기 등): 150ms 넘게 걸릴 때만 body.loading → 달 이름 옆 스피너 + 달력·보드·목록 흐리게(사용자 요청 11-27)
+let loadingT = null;
+function setLoading(on) {
+  clearTimeout(loadingT);
+  if (on) loadingT = setTimeout(() => document.body.classList.add('loading'), 150);
+  else document.body.classList.remove('loading');
+}
+// 처음 여는 중(phase loading)에 실패하면 빈 화면 대신 다시 시도 버튼
+function loadFailed() {
+  if (S.phase !== 'loading') return;
+  $('loadView').classList.add('err');
+}
+
+// spin = 스피너를 보일 불러오기(달 바꾸기). 30초마다 하는 조용한 새로고침은 안 보임
+async function load(retry = 0, spin = false) {
+  if (!S.token) { setLoading(false); S.phase = 'setup'; render(); return; }
+  clampMonth();
+  const { g, from, to } = fetchRange();
+  const seq = ++S.loadSeq;
+  if (spin) setLoading(true);
+  $('loadView').classList.remove('err');
+  try {
+    const j = await api(`/api/state?from=${from}&to=${to}`);
+    if (seq !== S.loadSeq) return; // 그 사이 달을 옮겼으면 버림(스피너는 나중 불러오기가 끔)
+    S.team = j.team;
+    // 호스트가 정한 기간이 바뀌어 지금 달이 기간 밖이거나 읽은 범위가 모자라면 다시 읽음
+    const before = curYm();
+    clampMonth();
+    const need = fetchRange();
+    if (retry < 2 && (curYm() !== before || need.from < from || need.to > to)) { load(retry + 1, spin); return; }
+    S.me = j.me;
+    S.members = j.members;
+    S.offdays = j.offdays;
+    S.votes = j.votes || [];
+    S.places = j.places || [];
+    S.meetings = j.meetings || [];
+    computePlaceOrder();
+    S.range = g;
+    S.phase = 'team';
+    S.lastLoad = Date.now(); // 자동 새로고침 주기 계산용
+    if (S.loadedTeam !== S.team.id) { S.loadedTeam = S.team.id; S.filter = new Set(store.get(filterKey(), [])); }
+    S.byDate = new Map();
+    for (const o of S.offdays) {
+      if (!S.byDate.has(o.date)) S.byDate.set(o.date, []);
+      S.byDate.get(o.date).push(o);
+    }
+    const ids = new Set(S.members.map((m) => m.id));
+    let changed = false;
+    for (const id of [...S.filter]) if (!ids.has(id)) { S.filter.delete(id); changed = true; }
+    if (changed) store.set(filterKey(), [...S.filter]);
+    render();
+    rememberTeam();
+    setLoading(false);
+    await checkInvite(S.team.pin, S.team.name);
+  } catch (e) {
+    if (seq !== S.loadSeq) return;
+    setLoading(false);
+    loadFailed();
+    if (handleAuthError(e)) {
+      if (S.phase === 'login') await checkInvite(S.login.teamPin, S.login.teamName);
+      return;
+    }
+    toast(e.message);
+  }
+}
+
+// 다른 팀 초대 링크로 들어온 경우: 이미 목록에 있는 팀이면 그 팀으로, 아니면 들어갈지 물음(지금 팀은 목록에 그대로)
+async function checkInvite(curPin, curName) {
+  if (!S.urlPin) return;
+  const p = S.urlPin; S.urlPin = null;
+  if (p === curPin) return;
+  const i = deviceTeams().findIndex((x) => x.pin === p);
+  if (i >= 0) { openDeviceTeam(i); return; }
+  const ok = await ask(`초대받은 다른 팀(PIN ${p})에 들어갈까요? 지금 팀 '${curName}'은 팀 목록에 그대로 남아요.`, '들어가기', false);
+  if (ok) joinTeam(p);
+}
+
+const memberOf = (id) => S.members.find((m) => m.id === id);
+const nameOf = (id) => (memberOf(id) || {}).name || '(알 수 없음)';
+const visible = (o) => S.filter.size === 0 || S.filter.has(o.memberId);
+const orderIdx = (id) => { const i = S.members.findIndex((m) => m.id === id); return i < 0 ? 999 : i; };
+const sortOffs = (arr) => arr.slice().sort((a, b) => (b.memberId === myId()) - (a.memberId === myId()) || orderIdx(a.memberId) - orderIdx(b.memberId));
+const initial = (name) => esc(String(name || '?').trim().charAt(0) || '?');
+const groupSize = () => (S.filter.size || S.members.length);
+const groupLabel = () => (S.filter.size ? `고른 ${S.filter.size}명` : `전체 ${S.members.length}명`);
+// ── 호스트가 정한 '기간 범위'(달 단위)
+const lastDayOf = (ym) => { const [y, m] = ym.split('-').map(Number); return ymd(y, m, new Date(y, m, 0).getDate()); };
+function per() {
+  const t = S.team;
+  if (!t || !t.viewFrom) return null;
+  const to = t.viewTo || t.viewFrom;
+  return { from: t.viewFrom, to, start: t.viewFrom + '-01', end: lastDayOf(to) };
+}
+const curYm = () => `${S.y}-${pad(S.m)}`;
+const ymText = (ym) => { const [y, m] = ym.split('-').map(Number); return (y === new Date().getFullYear() ? '' : `${y}년 `) + `${m}월`; };
+// 기간 범위 글: 해가 넘어가면 양쪽 다 연도('2026년 12월 ~ 2027년 11월', 사용자 지적 11-27), 같은 해면 예전처럼
+const ymFull = (ym) => `${Number(ym.slice(0, 4))}년 ${Number(ym.slice(5))}월`;
+const perLabel = (p) => (p.from === p.to ? ymText(p.from)
+  : p.from.slice(0, 4) !== p.to.slice(0, 4) ? `${ymFull(p.from)} ~ ${ymFull(p.to)}` : `${ymText(p.from)} ~ ${ymText(p.to)}`);
+const inPeriod = (s) => { const p = per(); return !p || (s >= p.start && s <= p.end); };
+// 지금 보는 달이 기간 밖이면 기간 안으로 옮김
+function clampMonth() {
+  const p = per();
+  if (!p) return;
+  const c = curYm();
+  const t = c < p.from ? p.from : c > p.to ? p.to : null;
+  if (t) { S.y = Number(t.slice(0, 4)); S.m = Number(t.slice(5)); S.range = null; }
+}
+// '모일 수 있는 날' 후보인가(팀 기준: 평일 / 평일+주말 / 주말)
+const countsDay = (s) => { const md0 = dayMode(); return (md0 === 1 || (md0 === 0 ? isWorkday(s) : !isWorkday(s))) && inPeriod(s); };
+const inviteUrl = () => `${location.origin}/?pin=${S.team.pin}`;
+
+// ───────── 그리기 ─────────
+function setHTML(el, html) { if (el.__h !== html) { el.innerHTML = html; el.__h = html; } }
+
+function render() {
+  $('loadView').hidden = S.phase !== 'loading';
+  $('setupView').hidden = S.phase !== 'setup';
+  $('loginView').hidden = S.phase !== 'login';
+  $('teamView').hidden = S.phase !== 'team';
+  $('meBtn').hidden = S.phase !== 'team';
+  renderTop();
+  if (S.phase === 'setup') {
+    // 초대 링크로 왔는데 이미 목록에 있는 팀이면 바로 그 팀으로, 아니면 '팀 들어가기'에 PIN 을 채워 둠
+    if (S.urlPin) { const i = deviceTeams().findIndex((x) => x.pin === S.urlPin); if (i >= 0) { S.urlPin = null; openDeviceTeam(i); return; } }
+    if (S.urlPin && !$('pinIn').value) { $('pinIn').value = S.urlPin; S.setupMode = 'join'; }
+    renderSetup();
+    return;
+  }
+  if (S.phase === 'login') { renderLogin(); return; }
+  if (S.phase !== 'team') return;
+  renderFilters();
+  renderBoard();
+  renderCalendar();
+  renderList();
+}
+
+function renderTop() {
+  const title = $('brandTitle');
+  const teamName = S.phase === 'team' && S.team ? S.team.name : S.phase === 'login' && S.login ? S.login.teamName : '';
+  if (teamName) {
+    title.textContent = teamName; title.classList.remove('app');
+    $('brandSub').textContent = 'MOYEO · 다 같이 모이는 날 찾기';
+    document.title = `${teamName} — MOYEO`;
+  } else {
+    title.textContent = 'MOYEO'; title.classList.add('app');
+    $('brandSub').textContent = '다 같이 모이는 날 찾기';
+    document.title = 'MOYEO — 다 같이 모이는 날';
+  }
+  $('mbTeam').textContent = title.textContent; // 위에 붙은 달 이동 바 왼쪽에도 같은 이름·부제
+  $('mbSub').textContent = $('brandSub').textContent;
+  if (S.me) setHTML($('meBtn'), `<span class="ava">${initial(S.me.name)}</span><span class="nm">${esc(S.me.name)}</span>`);
+  setHTML($('teamBtn'), ICON.gear);
+}
+
+function renderLogin() {
+  $('loginTeam').textContent = S.login.teamName || '팀';
+  // 어느 팀(PIN)으로 들어가는지 보여 줌 — 팀 목록에서 골라 왔을 때 헷갈리지 않게
+  $('loginPin').hidden = !S.login.teamPin;
+  $('loginPin').textContent = S.login.teamPin ? `PIN ${S.login.teamPin}` : '';
+  $('loginSub').textContent = S.login.memberCount ? `팀원 ${S.login.memberCount}명이 등록돼 있어요` : '아직 등록한 팀원이 없어요 · 처음 등록하는 사람이 호스트가 돼요';
+}
+
+function renderFilters() {
+  let h = `<button class="fchip ${S.filter.size === 0 ? 'on' : ''}" data-act="filter-all">전체 ${S.members.length}명</button>`;
+  for (const m of S.members) {
+    h += `<button class="fchip ${S.filter.has(m.id) ? 'on' : ''}" data-act="filter" data-id="${esc(m.id)}">${esc(m.name)}${m.id === myId() ? '<span class="me-tag">(나)</span>' : ''}</button>`;
+  }
+  h += `<button class="fchip add" data-act="members">팀원 · 초대</button>`;
+  setHTML($('filters'), h);
+  updateFilterEdges();
+}
+
+// ───────── 모임 정하기 보드: 한 달에 모임 여러 개(탭) — 모임마다 ①날짜 ②시간대 ③장소 투표, 만든 사람·호스트·스태프가 확정 ─────────
+// 날짜 후보 = 달 이동 바의 그 달(주말·공휴일은 팀 설정대로)에서 점심이나 저녁 중 한쪽이라도 전원이 되는 날. 위쪽 팀원 필터는 안 따름
+// 기간 범위는 넘길 수 있는 달만 묶고, 모임 정하기·투표는 늘 달별(11-27 사용자 요청)
+const SUN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>';
+const MOON_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>';
+const TIME_LABEL = { lunch: '점심', dinner: '저녁' };
+const SLOT_LABEL = { all: '종일', lunch: '점심', dinner: '저녁' };
+// 안 되는 날 기록 하나가 그 시간대 모임을 막는지(종일이면 점심·저녁 둘 다)
+const blocks = (o, t) => !o.slot || o.slot === 'all' || o.slot === t;
+// 그날 기록 목록으로 점심·저녁 각각 전원이 되는지
+const freeOf = (offs) => ({ lunch: !offs.some((o) => blocks(o, 'lunch')), dinner: !offs.some((o) => blocks(o, 'dinner')) });
+const availOf = (s) => freeOf(S.byDate.get(s) || []);
+const onlyLabel = (f) => (f.lunch && f.dinner ? '' : f.lunch ? '점심만' : f.dinner ? '저녁만' : '');
+const slotTag = (o) => (o.slot && o.slot !== 'all' ? SLOT_LABEL[o.slot] : '');
+// 보드 범위: 달력에서 보는 달(오늘 이전 날은 뺌)
+function boardRange() {
+  const t = todayStr();
+  const from = ymd(S.y, S.m, 1);
+  const to = lastDayOf(curYm());
+  const start = from > t ? from : t;
+  return start <= to ? { start, end: to } : { start: t, end: t, over: true };
+}
+// 연도는 위쪽 달 이동 바에 나오니 보드·목록 제목엔 월만(사용자 요청)
+const mText = (ym) => `${Number(ym.slice(5))}월`;
+const scopeLabel = () => mText(curYm());
+// 이 달 모임들(만든 순)과 지금 고른 모임(탭)
+// 확정 안 된 모임을 앞으로(같은 쪽끼리는 만든 순서 그대로, 사용자 요청 12-01) — 첫 화면 기본 선택도 미확정 모임
+const monthMeetings = () => S.meetings.filter((x) => x.ym === curYm()).sort((a, b) => (a.confDate ? 1 : 0) - (b.confDate ? 1 : 0));
+function curMeeting() {
+  const ms = monthMeetings();
+  if (!ms.length) return null;
+  return ms.find((x) => x.id === S.sel[curYm()]) || ms[0];
+}
+// 호스트(1명) 또는 스태프(여러 명) = 모든 모임·장소 관리(11-30). 팀 설정·스태프 지정·호스트 넘기기·팀원 빼기는 호스트(S.me.isOwner)만
+const canManage = () => !!(S.me && (S.me.isOwner || S.me.isStaff));
+const canEditMeet = (mt) => !!(mt && S.me && (canManage() || mt.createdBy === S.me.id));
+const meetPlaces = (mt) => (mt ? S.places.filter((p) => p.meetingId === mt.id) : []);
+const placeName = (id) => (S.places.find((x) => x.id === id) || {}).name || '';
+// ── 몇째 주(일요일 시작 달력 줄, 1~6) — 서버 weekOfMonth 와 같은 계산. 모임마다 날짜 투표 범위를 주 단위로 정함(사용자 요청 11-27)
+const weekOf = (s) => Math.floor((Number(s.slice(8)) - 1 + dowOf(`${s.slice(0, 8)}01`)) / 7) + 1;
+const mtWeeks = (mt) => (mt && mt.weeks ? String(mt.weeks).split(',').map(Number).filter(Boolean) : []);
+// 그 달의 주 목록 [{ n, start, end }](달 안쪽 날짜만)
+function monthWeeks(ym) {
+  const out = [];
+  for (let s = `${ym}-01`, last = lastDayOf(ym); s <= last; s = addDays(s, 1)) {
+    const n = weekOf(s);
+    if (!out[n - 1]) out[n - 1] = { n, start: s, end: s }; else out[n - 1].end = s;
+  }
+  return out;
+}
+const weekSpan = (w) => `${mdShort(w.start)}~${Number(w.end.slice(8))}`; // 12/1~5
+// [2,3] → '2~3주', [1,3] → '1·3주'
+const weeksLabel = (ws) => (ws.length > 1 && ws.every((n, i) => !i || n === ws[i - 1] + 1) ? `${ws[0]}~${ws[ws.length - 1]}주` : `${ws.join('·')}주`);
+// 날짜 제목 줄용: 이어진 주면 날짜도 '2~3주 (12/6~19)', 떨어진 주면 '1·3주'
+function weeksSpanLabel(ws) {
+  const mw = monthWeeks(curYm());
+  const a = mw[ws[0] - 1], b = mw[ws[ws.length - 1] - 1];
+  const joined = ws.every((n, i) => !i || n === ws[i - 1] + 1);
+  return joined && a && b ? `${weeksLabel(ws)} (${mdShort(a.start)}~${Number(b.end.slice(8))})` : weeksLabel(ws);
+}
+// 투표할 수 있는 날짜(다 같이 되는 날). mt 에 주 범위가 있으면 그 주만
+function voteDates(mt) {
+  const r = boardRange();
+  const ws = mtWeeks(mt);
+  const out = [];
+  if (r.over) return out;
+  for (let s = r.start; s <= r.end; s = addDays(s, 1)) {
+    if (!countsDay(s)) continue;
+    if (ws.length && !ws.includes(weekOf(s))) continue;
+    const f = availOf(s);
+    if (f.lunch || f.dinner) out.push(s);
+  }
+  return out;
+}
+// 고른 모임의 표만 셈
+function voteTally(mt) {
+  const T = { date: new Map(), time: new Map(), place: new Map() };
+  if (!mt) return T;
+  for (const v of S.votes) {
+    if (v.meetingId !== mt.id || !T[v.kind]) continue;
+    if (!T[v.kind].has(v.choice)) T[v.kind].set(v.choice, []);
+    T[v.kind].get(v.choice).push(v.memberId);
+  }
+  return T;
+}
+// 이 모임 투표 상태(사용자 요청 11-30): 날짜·시간대·장소를 다 골라야 '완료', 하나라도 골랐으면 '일부만'(남은 항목), 없으면 '미투표'.
+// 고를 수 없는 항목은 빼고 셈 — 날짜는 지금 후보가 있을 때만, 장소는 올라온 장소가 있을 때만. 날짜 표는 지금 후보 날짜에 낸 것만 셈
+function voteStatus(mt, dSet) {
+  const R = { done: new Set(), part: new Map(), none: new Set() };
+  if (!mt) return R;
+  const pIds = new Set(meetPlaces(mt).map((p) => p.id));
+  const need = [['date', '날짜', dSet.size > 0], ['time', '시간대', true], ['place', '장소', pIds.size > 0]].filter((x) => x[2]);
+  const has = new Map(); // memberId → 고른 항목 종류
+  for (const v of S.votes) {
+    if (v.meetingId !== mt.id) continue;
+    if (v.kind === 'date' && !dSet.has(v.choice)) continue;
+    if (v.kind === 'place' && !pIds.has(v.choice)) continue;
+    if (!has.has(v.memberId)) has.set(v.memberId, new Set());
+    has.get(v.memberId).add(v.kind);
+  }
+  for (const m of S.members) {
+    const k = has.get(m.id);
+    if (!k) { R.none.add(m.id); continue; }
+    const miss = need.filter(([kind]) => !k.has(kind)).map(([, label]) => label);
+    if (miss.length) R.part.set(m.id, miss); else R.done.add(m.id);
+  }
+  return R;
+}
+// 장소 순서: 새로 불러오거나 탭을 바꿀 때 표 많은 순으로 정해 두고, 누르는 동안은 그대로(줄이 튀지 않게)
+function computePlaceOrder() {
+  const pc = voteTally(curMeeting()).place;
+  S.placeOrder = S.places.map((pl, i) => [pl.id, (pc.get(pl.id) || []).length, i]).sort((x, y) => y[1] - x[1] || x[2] - y[2]).map((x) => x[0]);
+}
+function placeOrder(mt) {
+  const list = meetPlaces(mt);
+  const ids = new Set(list.map((p) => p.id));
+  const ord = (S.placeOrder || []).filter((id) => ids.has(id));
+  for (const p of list) if (!ord.includes(p.id)) ord.push(p.id);
+  return ord.map((id) => list.find((p) => p.id === id));
+}
+// 지금 가장 유력한 조합: 날짜 1위 → 그 날 되는 시간대 중 표 많은 쪽(한쪽만 되면 그쪽) → 장소 1위
+function leadOf(T, dates, places) {
+  const cnt = (k, c) => (T[k].get(c) || []).length;
+  const top = (k, cs) => {
+    const mx = cs.reduce((m, c) => Math.max(m, cnt(k, c)), 0);
+    if (!mx) return null;
+    const L = cs.filter((c) => cnt(k, c) === mx);
+    return { c: L[0], ties: L.length - 1, n: mx };
+  };
+  const ld = top('date', dates);
+  let times = ['lunch', 'dinner'];
+  if (ld) { const f = availOf(ld.c); times = times.filter((t) => f[t]); }
+  const lt = top('time', times) || (ld && times.length === 1 ? { c: times[0], ties: 0, n: 0 } : null);
+  const lp = top('place', places.map((x) => x.id));
+  return { ld, lt, lp, top };
+}
+
+// 후보가 많으면 일부만 보여 주고 '더 보기'로 펼침(vote = 날짜, place = 장소)
+const M2 = { vote: false, place: false };
+const moreBtn = (k, hidden, unit = '일') => (hidden > 0
+  ? `<button class="morebtn" data-act="meet-more" data-k="${k}">${M2[k] ? '접기' : `+${hidden}${unit} 더 보기`}</button>`
+  : '');
+// 날짜 칸 속: 날짜 숫자(요일은 위 머리 줄) + 아래 작은 줄(표 수 · 한쪽만 되면 '점'·'저')
+const dayCell = (s, n = 0) => {
+  const ol = onlyLabel(availOf(s));
+  const sub = [n ? `${n}표` : '', ol ? ol[0] : ''].filter(Boolean).join('·');
+  return `<span class="${dayCls(s)}">${Number(s.slice(8))}</span><em class="wm">${sub}</em>`;
+};
+// 날짜 투표 = 그냥 작은 달력(요일 칸 7개 고정, 사용자 요청 11-27 — 주 이름 줄은 빼고 범위는 '날짜' 제목 줄에).
+// 맨 위 일~토 머리, 오늘이 든 주부터 그 달 끝 주까지(모임에 주 범위가 있으면 그 주만). 후보가 아닌 날은 흐린 점선 칸, 그 달 밖은 빈칸
+function weekRows(dates, chip, mt = null) {
+  const ym = curYm();
+  const r = boardRange();
+  const pick = mtWeeks(mt);
+  const set = new Set(dates);
+  const from = r.over ? 99 : weekOf(r.start);
+  const weeks = monthWeeks(ym).filter((w) => w.n >= from && (!pick.length || pick.includes(w.n)));
+  let h = `<div class="wgrid whead">${DOW.map((d, i) => `<div class="wdh ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('')}</div>`;
+  for (const w of weeks) {
+    const sun = addDays(w.start, -dowOf(w.start));
+    let cells = '';
+    for (let i = 0; i < 7; i++) {
+      const s = addDays(sun, i);
+      if (set.has(s)) cells += chip(s);
+      else cells += s.slice(0, 7) === ym ? `<span class="wx" aria-hidden="true">${Number(s.slice(8))}</span>` : '<span class="wx out" aria-hidden="true"></span>';
+    }
+    h += `<div class="wgrid">${cells}</div>`;
+  }
+  return `<div class="wcal">${h}</div>`;
+}
+
+// 옆으로 넘기는 줄(모임 탭): 잘린 쪽 끝 흐리게(can-l/can-r) + 마우스 휠(세로→가로)·끌기(5px 넘으면, 놓을 때 클릭 막음). 터치는 기본 밀기
+function initHScroll(wrap, el) {
+  const edges = () => {
+    const max = el.scrollWidth - el.clientWidth;
+    wrap.classList.toggle('can-l', el.scrollLeft > 2);
+    wrap.classList.toggle('can-r', el.scrollLeft < max - 2);
+  };
+  edges();
+  if (el.__hs) return;
+  el.__hs = edges;
+  el.addEventListener('scroll', edges, { passive: true });
+  el.addEventListener('wheel', (e) => {
+    if (el.scrollWidth <= el.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    e.preventDefault();
+    el.scrollBy({ left: e.deltaY, behavior: 'instant' });
+  }, { passive: false });
+  let drag = null, moved = false;
+  el.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse' && e.button === 0) { drag = { x: e.clientX, left: el.scrollLeft }; moved = false; } });
+  addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const dx = e.clientX - drag.x;
+    if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('dragging'); }
+    if (moved) el.scrollLeft = drag.left - dx;
+  });
+  addEventListener('pointerup', () => { if (drag) { drag = null; setTimeout(() => el.classList.remove('dragging'), 0); } });
+  el.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+}
+addEventListener('resize', () => { const el = $('mtabs'); if (el && el.__hs) el.__hs(); });
+// 보드 다시 그리기: 모임 탭 줄 스크롤 위치는 그대로 두고(표를 눌러도 탭 줄이 처음으로 튀지 않게) 넘기기 기능을 붙임
+function setBoard(h) {
+  const prev = $('mtabs') ? $('mtabs').scrollLeft : 0;
+  setHTML($('board'), h);
+  const el = $('mtabs');
+  if (el) { el.scrollLeft = prev; initHScroll($('mtWrap'), el); }
+}
+// 고른 모임 탭이 잘려 있으면 보이게 옆으로 넘김(페이지 세로 스크롤은 건드리지 않음)
+function revealTab() {
+  const el = $('mtabs'), t = el && el.querySelector('.mtab.on');
+  if (!t) return;
+  const l = t.offsetLeft - el.offsetLeft, r = l + t.offsetWidth;
+  if (l < el.scrollLeft + 24) el.scrollTo({ left: Math.max(0, l - 24), behavior: 'smooth' });
+  else if (r > el.scrollLeft + el.clientWidth - 24) el.scrollTo({ left: r - el.clientWidth + 24, behavior: 'smooth' });
+}
+
+function renderBoard() {
+  const me = myId();
+  const total = S.members.length || 1;
+  const owner = canManage(); // 호스트·스태프(남이 올린 장소 고치기)
+  const p = per();
+  const r = boardRange();
+  const ms = monthMeetings();
+  const mt = curMeeting();
+  const mws = mtWeeks(mt); // 이 모임 날짜 범위(빈 배열 = 그 달 전체)
+  const dates = voteDates(mt);
+  const dSet = new Set(dates);
+  const T = voteTally(mt);
+  const who = (k, c) => T[k].get(c) || [];
+  const cnt = (k, c) => who(k, c).length;
+  const conf = !!(mt && mt.confDate);
+  // 위쪽 칩에서 나 아닌 팀원을 고른 동안은 보기 전용(내 표시는 안 그림 — 그 사람이 고른 것처럼 보이지 않게). 확정된 모임도 투표는 닫힘
+  const roFilter = [...S.filter].some((id) => id !== me);
+  const ro = roFilter || conf;
+  const mine = (k, c) => !roFilter && who(k, c).includes(me);
+  const dtip = (label, k, c, extra = '') => esc(`${label} · ${cnt(k, c)}표\n${extra}${cnt(k, c) ? who(k, c).map(nameOf).join(', ') : '아직 아무도 안 골랐어요'}`);
+  const press = (on) => `aria-pressed="${on}"`;
+  const places = placeOrder(mt);
+  const vs = voteStatus(mt, dSet);
+  const voters = vs.done.size; // 막대·숫자는 '다 고른 사람'
+  const { ld, lt, lp, top } = leadOf(T, dates, places);
+  const ltAll = top('time', ['lunch', 'dinner']);
+
+  // 머리: 제목만(투표 참여는 유력 카드 아래쪽 막대, 요약은 투표하기 줄 오른쪽)
+  let h = `<div class="bd-h"><h2>${esc(`${scopeLabel()} 모임 정하기`)}</h2></div>`;
+
+  // 모임 탭: 상태는 색 배지 하나로(12-01 B안) — 확정 = 초록 '확정', 한 명이라도 고른 게 있으면 노란 '진행중 다 고른 수/팀원 수',
+  // 아무도 안 골랐으면 배지 없이 수만. 넘치면 팀원 칩 줄처럼 옆으로 넘기고 잘린 쪽 끝은 흐리게(#mtWrap)
+  if (ms.length || !r.over) {
+    h += '<div class="mtwrap" id="mtWrap"><div class="mtabs" id="mtabs" role="tablist">' + ms.map((x) => {
+      const on = !!mt && x.id === mt.id;
+      let tag;
+      if (x.confDate) tag = '<em class="mbd ok">확정</em>';
+      else {
+        const st = x === mt ? vs : voteStatus(x, new Set(voteDates(x)));
+        const cnt = `${st.done.size}/${S.members.length}`;
+        tag = st.done.size + st.part.size ? `<em class="mbd prog">진행중 ${cnt}</em>` : `<small>${cnt}</small>`;
+      }
+      return `<button class="mtab ${on ? 'on' : ''}" role="tab" aria-selected="${on}" data-act="meet-sel" data-id="${esc(x.id)}">`
+        + `<span>${esc(x.title)}</span>${tag}</button>`;
+    }).join('') + (r.over ? '' : '<button class="mtab add" data-act="meet-new">+ 새 모임</button>') + '</div></div>';
+  }
+
+  // 맨 위: 지금 유력한 조합(또는 확정 내용) + 그 달 정보
+  const tl = (x, fmt, none) => (x ? fmt(x.c) + (x.ties ? ` 외 ${x.ties}` : '') : none);
+  let lead;
+  let leadCls = '';
+  if (r.over && p && curYm() >= p.to && !conf) lead = `<small>기간 범위(${esc(perLabel(p))})가 지났어요</small><b>${S.me && S.me.isOwner ? '팀 설정에서 기간 범위를 새로 정해 주세요' : '호스트가 기간 범위를 바꿀 수 있어요'}</b>`;
+  else if (conf) { leadCls = 'done'; lead = `<small>확정됐어요</small><b>${esc([md(mt.confDate), TIME_LABEL[mt.confTime] || '', mt.confPlace ? placeName(mt.confPlace) : '장소 미정'].join(' · '))}</b>`; }
+  else if (r.over) lead = `<small>${esc(scopeLabel())}은 지난 달이에요</small><b>다음 달로 넘겨서 모임을 정해 보세요</b>`;
+  else if (!mt) lead = '<small>이 달엔 아직 모임이 없어요</small><b>‘+ 새 모임’으로 모임을 만들어 보세요</b>';
+  else if (!ld && !ltAll && !lp) lead = '<small>아직 투표 전이에요</small><b>날짜 · 시간대 · 장소를 골라 주세요</b>';
+  else lead = `<small>지금 가장 유력해요</small><b>${[tl(ld, md, '날짜 미정'), tl(lt, (c) => TIME_LABEL[c], '시간대 미정'), tl(lp, placeName, '장소 미정')].map(esc).join(' · ')}</b>`;
+  const first = dates[0];
+  const firstOl = first ? onlyLabel(availOf(first)) : '';
+  // 모임이 있으면 카드 아래쪽에 투표 막대: 진한 칸 = 다 고른 사람, 옅은 칸 = 일부만 고른 사람.
+  // 마우스를 올리면 완료 / 일부만(남은 항목) / 미투표 이름(팀원 순서, 사용자 요청 11-30)
+  const voteTip = () => {
+    const pick = (ids) => S.members.filter((m) => ids.has(m.id)).map((m) => m.name);
+    const done = pick(vs.done), none = pick(vs.none);
+    const part = S.members.filter((m) => vs.part.has(m.id)).map((m) => `${m.name}(${vs.part.get(m.id).join('·')} 남음)`);
+    return `투표 완료 ${voters}/${S.members.length}명\n완료 ${done.length}명 · ${done.length ? done.join(', ') : '아직 없음'}`
+      + (part.length ? `\n\n일부만 ${part.length}명 · ${part.join(', ')}` : '')
+      + `\n\n미투표 ${none.length}명 · ${none.length ? none.join(', ') : '없음'}`;
+  };
+  const vote = mt ? `<div class="bd-vote" data-tip="${esc(voteTip())}"><span>투표 완료 ${voters}/${S.members.length}명</span><span class="tr" aria-hidden="true">`
+    + `<i style="width:${Math.round(voters / total * 100)}%"></i><i class="pt" style="width:${Math.round(vs.part.size / total * 100)}%"></i></span></div>` : '';
+  h += `<div class="bd-top"><div class="bd-lead ${leadCls}">${lead}${vote}</div><div class="bd-side">`
+    + `<div>가장 빠른 날 <b>${first ? md(first) + (firstOl ? ' · ' + firstOl : '') + (first === todayStr() ? ' · 오늘' : '') : '없음'}</b></div>`
+    + `<div>다 같이 되는 일수 <b>${dates.length}일</b></div>` // '되는 날 12일'은 12일(날짜)로 읽혀서 '일수'(사용자 요청)
+    + `<div>${esc(mText(curYm()))} ${mws.length ? weeksLabel(mws) : '한 달'} · ${DAY_MODES[dayMode()].label}</div></div></div>`;
+
+  // 모임 정보 줄: 만든 사람 · (만든 사람·호스트·스태프만) 모임 정보 수정(요약처럼 아이콘 + 글자) / 모임 확정하기 / 확정 풀기.
+  // 버튼은 한 묶음(.bd-acts)이라 폰에서 좁으면 둘이 같이 다음 줄 오른쪽으로 감(사용자 요청 11-27)
+  if (mt) {
+    const edit = canEditMeet(mt);
+    const acts = (edit ? `<button class="pill-btn" data-act="meet-edit">${ICON.pen}모임 정보 수정</button>` : '')
+      + (edit && conf ? '<button class="pill-btn" data-act="meet-unconf">확정 풀기</button>' : '')
+      + (edit && !conf && !r.over ? `<button class="pill-btn brand" data-act="meet-conf">${ICON.calCheck}모임 확정하기</button>` : '');
+    h += `<div class="bd-meta"><span>${mt.createdBy ? `${esc(nameOf(mt.createdBy))}님이 만든 모임` : '이전 투표를 옮긴 모임'}${conf && mt.confBy ? ` · ${esc(nameOf(mt.confBy))}님이 확정` : ''}</span>`
+      + (acts ? `<span class="bd-acts">${acts}</span>` : '') + '</div>';
+  }
+
+  // 모임이 없으면: 다 같이 되는 날만 참고로 보여 주고 만들기 버튼
+  if (!mt) {
+    if (dates.length) {
+      h += `<div class="bd-vt"><div class="vt-t"><b>다 같이 되는 날</b><span>모임을 만들면 이 날들에 투표할 수 있어요</span></div></div><div class="wplain">`
+        + weekRows(dates, (s) => `<button class="vchip" data-act="day" data-date="${s}" title="${md(s)}">${dayCell(s)}</button>`, mt) + '</div>';
+    }
+    if (!r.over) h += '<button class="vempty big" data-act="meet-new">+ 새 모임 만들기</button>';
+    setBoard(h);
+    return;
+  }
+
+  // 보기 전용(ro)이면 누르기·장소 올리기/지우기도 막음
+  const va = ro ? 'aria-disabled="true"' : 'data-act="vote"';
+  // 투표 제목 줄: 왼쪽 제목·설명(좁으면 설명이 아래로 꺾임), 오른쪽 끝에 요약 버튼
+  h += '<div class="bd-vt"><div class="vt-t">'
+    + (conf ? '<b>투표 결과</b><span>확정된 모임이라 투표가 닫혔어요</span>'
+      : roFilter ? '<b>투표 현황</b>'
+        : '<b>투표하기</b><span>여러 개 골라도 돼요 · 다시 누르면 취소</span>')
+    + `</div><button class="pill-btn" data-act="vote-sum" aria-label="투표 요약 보기">${CHART_SVG}요약</button></div>`;
+  h += `<div class="bd-cols ${ro ? 'bd-ro' : ''}">`;
+  // ① 날짜: 다 같이 되는 날(모임 주 범위 안) = 작은 달력 칸(한쪽만 되면 '점'·'저'). 주 범위는 제목 줄에 '2~3주 (12/6~19)'
+  h += `<div class="bd-col"><div class="bd-ch"><span class="num">1</span><b>날짜</b><span>${mws.length ? `${weeksSpanLabel(mws)} · ` : ''}다 되는 일수 ${dates.length}일</span></div>`;
+  if (!dates.length) {
+    h += `<div class="none">${r.over ? '지난 달이에요.' : `다 같이 되는 날이 없어요.${mws.length ? ` 날짜 범위(${weeksLabel(mws)})를 넓혀 보거나` : ''} 안 되는 날이 바뀌면 여기에 나와요.`}</div>`;
+  } else {
+    const dMax = ld ? ld.n : 0;
+    h += weekRows(dates, (s) => {
+      const n = cnt('date', s);
+      const on = mine('date', s);
+      const ol = onlyLabel(availOf(s));
+      return `<button class="vchip ${on ? 'on' : ''} ${n && n === dMax ? 'lead' : ''} ${conf && s === mt.confDate ? 'conf' : ''}" ${press(on)} ${va} data-k="date" data-c="${s}" aria-label="${md(s)}" data-tip="${dtip(md(s), 'date', s, ol ? `${ol} 돼요\n` : '')}">`
+        + `${dayCell(s, n)}</button>`;
+    }, mt);
+  }
+  h += '</div>';
+
+  // ② 시간대
+  h += `<div class="bd-col"><div class="bd-ch"><span class="num">2</span><b>시간대</b></div><div class="vseg">` + [['lunch', SUN_SVG], ['dinner', MOON_SVG]].map(([c, ic]) => {
+    const n = cnt('time', c);
+    const on = mine('time', c);
+    const isLead = conf ? mt.confTime === c : ltAll && n === ltAll.n;
+    return `<button class="vseg-b ${on ? 'on' : ''} ${conf && mt.confTime === c ? 'conf' : ''}" ${press(on)} ${va} data-k="time" data-c="${c}" data-tip="${dtip(TIME_LABEL[c], 'time', c)}">`
+      + `${ic}<span>${TIME_LABEL[c]}</span><em>${isLead ? `<i>${conf ? '확정' : '1위'}</i>` : ''}${n}표</em></button>`;
+  }).join('') + '</div></div>';
+
+  // ③ 장소(이 모임 것만): 표 많은 순 5곳 + 더 보기, 제목 옆 + 로 올리기
+  h += `<div class="bd-col"><div class="bd-ch"><span class="num">3</span><b>장소</b>${places.length ? `<span>${places.length}곳</span>` : ''}<span class="sp"></span>`
+    + (ro ? '' : `<button class="vadd" data-act="place-open">${PLUS_SVG}장소 추가</button>`) + '</div>'; // '+'만 두지 말고 글자까지(사용자 요청 11-27)
+  if (!places.length) {
+    h += ro ? '<div class="none">올라온 장소가 없어요.</div>' : '<button class="vempty" data-act="place-open">+ 가고 싶은 장소를 올려 주세요</button>';
+  } else {
+    const MAXP = 5;
+    h += '<div class="vplaces">' + (M2.place ? places : places.slice(0, MAXP)).map((pl) => {
+      const n = cnt('place', pl.id);
+      const on = mine('place', pl.id);
+      const isLead = conf ? mt.confPlace === pl.id : lp && n === lp.n;
+      const canEdit = !ro && (pl.createdBy === me || owner); // 고치기는 올린 사람·호스트·스태프(사용자 요청 11-30) — 고치기 창 안에 '장소 지우기'도 있음
+      const canDel = false; // 지우기는 고치기 창 안으로 옮김(올린 사람·호스트·스태프 모두 ✎ 로 들어감)
+      // 링크가 있으면 이름·메모 바로 뒤 ↗ 아이콘 — 누르면 새 탭(투표는 안 눌림, 사용자 요청 11-30).
+      // 투표 칸이 <button> 이라 안에 <a> 를 못 넣어서 아이콘에 따로 동작(open-url)을 붙임
+      const link = pl.url ? `<span class="vp-link" role="link" tabindex="0" data-act="open-url" data-url="${esc(pl.url)}" aria-label="${esc(pl.name)} 링크 새 탭으로 열기" data-tip="${esc(`링크 열기 · 새 탭\n${pl.url}`)}">${EXT_SVG}</span>` : '';
+      return `<div class="vplace ${on ? 'on' : ''} ${conf && mt.confPlace === pl.id ? 'conf' : ''}">`
+        + `<button class="vp-main" ${press(on)} ${va} data-k="place" data-c="${esc(pl.id)}" data-tip="${esc(`${pl.name} · ${n}표\n${n ? who('place', pl.id).map(nameOf).join(', ') : '아직 아무도 안 골랐어요'}\n\n장소 제안자 : ${nameOf(pl.createdBy)}`)}">`
+        + `<span class="vp-name"><b>${esc(pl.name)}</b>${pl.memo ? `<em>${esc(pl.memo)}</em>` : ''}${link}</span>`
+        + `<span class="vp-n">${isLead ? `<i>${conf ? '확정' : '1위'}</i>` : ''}${n}표</span><i class="vp-bar" style="width:${Math.round(n / total * 100)}%"></i></button>`
+        + (canEdit ? `<button class="vp-del vp-edit" data-act="place-edit" data-id="${esc(pl.id)}" aria-label="${esc(pl.name)} 고치기" data-tip="장소 수정">${ICON.pen}</button>` : '')
+        + (canDel ? `<button class="vp-del" data-act="place-del" data-id="${esc(pl.id)}" aria-label="${esc(pl.name)} 지우기">${ICON.x}</button>` : '')
+        + '</div>';
+    }).join('') + '</div>' + moreBtn('place', places.length - MAXP, '곳');
+  }
+  h += '</div></div>';
+  setBoard(h);
+}
+
+// ── 모임 만들기·이름 바꾸기·지우기 창
+const MS = { mode: 'new', id: null, weeks: new Set() };
+function openMeet(mode) {
+  const mt = curMeeting();
+  MS.mode = mode;
+  MS.id = mode === 'edit' && mt ? mt.id : null;
+  MS.weeks = new Set(mode === 'edit' ? mtWeeks(mt) : []);
+  renderMeetSheet();
+  openSheet('meetSheet');
+  setTimeout(() => $('meetTitleIn') && $('meetTitleIn').focus(), 50);
+}
+function renderMeetSheet() {
+  const mt = MS.id ? S.meetings.find((x) => x.id === MS.id) : null;
+  const edit = MS.mode === 'edit' && !!mt;
+  let h = `<div class="ph"><div><h3>${edit ? '모임 정보 수정' : `${esc(scopeLabel())} 새 모임`}</h3><div class="hint" style="margin:4px 0 0">${edit ? '이름이나 날짜 범위를 바꾸거나 모임을 지울 수 있어요.' : '모임마다 날짜·시간대·장소를 따로 투표해요.'}</div></div><div class="sp"></div>${closeBtn('meetSheet')}</div>`;
+  h += '<div class="stack"><div class="lbl">모임 이름</div><input type="text" id="meetTitleIn" maxlength="20" placeholder="예: 송년회, 팀 점심">'
+    + '<div class="lbl" style="margin-top:6px">날짜 범위 (선택)</div><div class="wpick" id="meetWeeks"></div><div class="hint" id="meetWeeksHint" style="margin:0"></div>'
+    + '<div class="actions" style="margin-top:8px">'
+    + (edit ? '<button class="btn danger" data-act="meet-del">모임 지우기</button>' : '<button class="btn ghost" data-act="close" data-sheet="meetSheet">취소</button>')
+    + `<button class="btn primary" data-act="meet-save">${edit ? '저장' : '만들기'}</button></div></div>`;
+  $('meetPanel').innerHTML = h;
+  $('meetTitleIn').value = edit ? mt.title : '';
+  renderMeetWeeks();
+}
+// 날짜 범위(몇째 주) 고르기: 여러 주를 골라도 되고, 안 고르면 그 달 전체. 주마다 다 같이 되는 일수를 보여 줌.
+// 이름 칸은 그대로 두려고 이 부분만 다시 그림
+function renderMeetWeeks() {
+  const mt = MS.id ? S.meetings.find((x) => x.id === MS.id) : null;
+  const ym = mt ? mt.ym : curYm();
+  const all = voteDates(null); // 그 달 전체 후보(주 범위 없이)
+  const t = todayStr();
+  $('meetWeeks').innerHTML = monthWeeks(ym).map((w) => {
+    const on = MS.weeks.has(w.n);
+    const n = all.filter((s) => weekOf(s) === w.n).length;
+    const past = w.end < t;
+    return `<button type="button" class="wpk ${on ? 'on' : ''}" aria-pressed="${on}" data-act="meet-week" data-n="${w.n}" ${past && !on ? 'disabled' : ''}>`
+      + `<b>${w.n}주</b><small>${weekSpan(w)}</small><em>${past ? '지남' : `${n}일`}</em></button>`;
+  }).join('');
+  const ws = [...MS.weeks].sort((a, b) => a - b);
+  $('meetWeeksHint').textContent = ws.length
+    ? `${mText(ym)} ${weeksLabel(ws)} 안에서만 날짜를 투표해요. 숫자는 지금 다 같이 되는 일수예요.`
+    : `안 고르면 ${mText(ym)} 전체에서 날짜를 투표해요. 숫자는 지금 다 같이 되는 일수예요.`;
+}
+async function saveMeet() {
+  const title = $('meetTitleIn').value.trim();
+  if (!title) return $('meetTitleIn').focus();
+  const weeks = [...MS.weeks].sort((a, b) => a - b);
+  await busy(async () => {
+    if (MS.mode === 'edit' && MS.id) {
+      await api('/api/meeting/rename', { id: MS.id, title, weeks });
+      toast('모임 정보를 수정했어요.');
+    } else {
+      const j = await api('/api/meeting/add', { ym: curYm(), title, weeks });
+      S.sel[curYm()] = j.meeting.id;
+      M2.vote = M2.place = false;
+      toast(`'${title}' 모임을 만들었어요.`);
+    }
+    closeSheet('meetSheet');
+    await load();
+  });
+}
+async function deleteMeet() {
+  const mt = S.meetings.find((x) => x.id === MS.id);
+  if (!mt) return;
+  const ok = await ask(`'${mt.title}' 모임을 지울까요? 이 모임의 표와 장소 후보도 같이 지워지고 되돌릴 수 없어요.`, '지우기');
+  if (!ok) return;
+  await busy(async () => {
+    await api('/api/meeting/delete', { id: mt.id });
+    delete S.sel[mt.ym];
+    closeSheet('meetSheet');
+    toast('모임을 지웠어요.');
+    await load();
+  });
+}
+
+// ── 확정 창: 지금 유력한 조합으로 미리 골라 두고, 날짜·시간대·장소를 바꿔 확정(그 날 안 되는 시간대는 못 고름)
+const CF = { date: null, time: null, place: null };
+function fixConfTime() {
+  if (!CF.date) return;
+  const f = availOf(CF.date);
+  if (CF.time && !f[CF.time]) CF.time = null;
+  if (!CF.time && f.lunch !== f.dinner) CF.time = f.lunch ? 'lunch' : 'dinner';
+}
+function openConfirm() {
+  const mt = curMeeting();
+  if (!mt) return;
+  const dates = voteDates(mt);
+  const { ld, lt, lp } = leadOf(voteTally(mt), dates, placeOrder(mt));
+  CF.date = ld ? ld.c : dates[0] || null;
+  CF.time = lt ? lt.c : null;
+  CF.place = lp ? lp.c : null;
+  fixConfTime();
+  renderConfirm();
+  openSheet('confSheet');
+}
+function renderConfirm() {
+  const mt = curMeeting();
+  if (!mt) return;
+  const T = voteTally(mt);
+  const n = (k, c) => (T[k].get(c) || []).length;
+  const dates = voteDates(mt);
+  const places = placeOrder(mt);
+  const f = CF.date ? availOf(CF.date) : { lunch: true, dinner: true };
+  let h = `<div class="ph"><div><h3>${esc(mt.title)} 확정하기</h3><div class="hint" style="margin:4px 0 0">확정하면 투표가 닫히고 달력 그 날에 모임이 표시돼요. 나중에 풀 수도 있어요.</div></div><div class="sp"></div>${closeBtn('confSheet')}</div>`;
+  h += '<div class="cf-sec"><div class="lbl">날짜</div>';
+  h += dates.length
+    ? weekRows(dates, (s) => `<button class="vchip ${CF.date === s ? 'on' : ''}" data-act="cf-date" data-c="${s}" title="${md(s)}">${dayCell(s, n('date', s))}</button>`, mt)
+    : '<div class="none">다 같이 되는 날이 없어요.</div>';
+  h += '</div><div class="cf-sec"><div class="lbl">시간대</div><div class="vseg">' + [['lunch', SUN_SVG], ['dinner', MOON_SVG]].map(([t, ic]) => {
+    const ok = f[t];
+    return `<button class="vseg-b ${CF.time === t ? 'on' : ''}" ${ok ? `data-act="cf-time" data-c="${t}"` : 'disabled'}>${ic}<span>${TIME_LABEL[t]}</span><em>${ok ? `${n('time', t)}표` : '이 날 안 돼요'}</em></button>`;
+  }).join('') + '</div></div>';
+  h += '<div class="cf-sec"><div class="lbl">장소</div><div class="vchips">'
+    + places.map((pl) => `<button class="vchip ${CF.place === pl.id ? 'on' : ''}" data-act="cf-place" data-c="${esc(pl.id)}"><span>${esc(pl.name)}</span>${n('place', pl.id) ? `<b>${n('place', pl.id)}</b>` : ''}</button>`).join('')
+    + `<button class="vchip ${!CF.place ? 'on' : ''}" data-act="cf-place" data-c=""><span>장소 미정</span></button></div></div>`;
+  h += `<div class="actions" style="margin-top:16px"><button class="btn ghost" data-act="close" data-sheet="confSheet">취소</button><button class="btn primary" data-act="cf-save" ${CF.date && CF.time ? '' : 'disabled'}>확정하기</button></div>`;
+  $('confPanel').innerHTML = h;
+}
+async function saveConfirm() {
+  const mt = curMeeting();
+  if (!mt || !CF.date || !CF.time) return;
+  await busy(async () => {
+    await api('/api/meeting/confirm', { id: mt.id, date: CF.date, time: CF.time, place: CF.place || '' });
+    closeSheet('confSheet');
+    toast(`'${mt.title}'을(를) 확정했어요.`);
+    await load();
+  });
+}
+async function unconfirmMeet() {
+  const mt = curMeeting();
+  if (!mt) return;
+  const ok = await ask(`'${mt.title}' 확정을 풀까요? 다시 투표할 수 있게 돼요.`, '확정 풀기', false);
+  if (!ok) return;
+  await busy(async () => { await api('/api/meeting/unconfirm', { id: mt.id }); toast('확정을 풀었어요.'); await load(); });
+}
+
+// ── 투표 요약(차트/표). 형태: 팀원 수 대비 막대 목록(meter list), 표 많은 순, 1위만 진한 색
+const PLUS_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const CHART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M4 20h16"/><path d="M7.5 16v-5M12 16V6M16.5 16v-8"/></svg>';
+const EXT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></svg>';
+const NOTE_SVG = '<svg class="pn" viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="메모 있음"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 9h6M9 13h6M9 17h3"/></svg>';
+const SUM = { view: 'chart' };
+function sumData() {
+  const mt = curMeeting();
+  const T = voteTally(mt);
+  const dates = voteDates(mt);
+  const dSet = new Set(dates);
+  const withVotes = (k, items) => items.map((it) => { const who = T[k].get(it.key) || []; return { ...it, who, n: who.length }; });
+  const dRows = withVotes('date', dates.map((s) => ({ key: s, label: `${mdShort(s)} (${DOW[dowOf(s)]})`, cls: dayCls(s) })))
+    .filter((r) => r.n > 0).sort((a, b) => b.n - a.n || (a.key < b.key ? -1 : 1));
+  const tRows = withVotes('time', [{ key: 'lunch', label: '점심' }, { key: 'dinner', label: '저녁' }]).sort((a, b) => b.n - a.n);
+  const pRows = withVotes('place', meetPlaces(mt).map((p) => ({ key: p.id, label: p.name, sub: p.memo }))).sort((a, b) => b.n - a.n);
+  const vs = voteStatus(mt, dSet); // 완료 = 날짜·시간대·장소 다 고름(보드 막대와 같은 기준)
+  return { mt, dRows, tRows, pRows, vs, dateCands: dates.length };
+}
+const maxN = (rows) => rows.reduce((m, r) => Math.max(m, r.n), 0);
+function meterRows(rows, total) {
+  const mx = maxN(rows);
+  return '<div class="mlist2" role="list">' + rows.map((r) => {
+    const lead = r.n > 0 && r.n === mx;
+    const pct = total ? Math.round(r.n / total * 100) : 0;
+    const names = r.who.map(nameOf).join(', ');
+    return `<div class="mrow2 ${lead ? 'lead' : ''}" role="listitem" tabindex="0" data-tip="${esc(`${r.label} · ${r.n}표\n${names || '아직 아무도 안 골랐어요'}`)}" aria-label="${esc(`${r.label}, ${r.n}표, 팀원 ${total}명 중${names ? ', ' + names : ''}`)}">`
+      + `<span class="nm"><span class="${r.cls || ''}">${esc(r.label)}</span>${r.sub ? `<small>${esc(r.sub)}</small>` : ''}</span>`
+      + `<span class="track"><span class="fill" style="width:${pct}%"></span></span>`
+      + `<span class="fig">${lead ? '<em>1위</em>' : ''}${r.n}<small>/${total}</small></span></div>`;
+  }).join('') + '</div>';
+}
+function tableRows(rows) {
+  return '<table class="sum-table"><thead><tr><th>항목</th><th>표</th><th>고른 사람</th></tr></thead><tbody>'
+    + rows.map((r) => `<tr><td><span class="${r.cls || ''}">${esc(r.label)}</span>${r.sub ? `<div class="hint" style="margin:2px 0 0">${esc(r.sub)}</div>` : ''}</td>`
+      + `<td class="n">${r.n}</td><td class="who">${esc(r.who.map(nameOf).join(', ') || '-')}</td></tr>`).join('')
+    + '</tbody></table>';
+}
+function renderSummary() {
+  hideTip(); // 다시 그리면 가리키던 막대가 사라지니 말풍선도 닫음
+  const { mt, dRows, tRows, pRows, vs, dateCands } = sumData();
+  const total = S.members.length;
+  const leadOf = (rows) => {
+    const mx = maxN(rows);
+    if (!mx) return { v: '아직 없음', s: '표가 없어요' };
+    const L = rows.filter((r) => r.n === mx);
+    return { v: L[0].label + (L.length > 1 ? ` 외 ${L.length - 1}` : ''), s: `${mx}표${L.length > 1 ? ' · 동점' : ''}` };
+  };
+  const table = SUM.view === 'table';
+  // 모임 이름이 이미 '12월 …'로 시작하면 달 이름을 또 붙이지 않음('12월 12월 모임' 방지)
+  const sumTitle = mt && mt.title.startsWith(scopeLabel()) ? mt.title : `${scopeLabel()} ${mt ? mt.title : ''}`;
+  let h = `<div class="ph"><div><h3>${esc(sumTitle)} 투표 요약</h3><div class="hint" style="margin:4px 0 0">팀원 ${total}명 중 ${vs.done.size}명 투표 완료${vs.part.size ? ` · 일부만 ${vs.part.size}명` : ''} · 막대는 팀원 수 대비</div></div><div class="sp"></div>`
+    + `<div class="sum-tabs" role="tablist">${[['chart', '차트'], ['table', '표']].map(([v, l]) => `<button role="tab" aria-selected="${SUM.view === v}" class="${SUM.view === v ? 'on' : ''}" data-act="sum-view" data-v="${v}">${l}</button>`).join('')}</div>`
+    + `${closeBtn('sumSheet')}</div>`;
+  // 날짜·시간대·장소 1위 → 맨 오른쪽에 투표 참여 인원(사용자 요청 11-27)
+  h += '<div class="kpis">'
+    + [['날짜 1위', leadOf(dRows)], ['시간대 1위', leadOf(tRows)], ['장소 1위', leadOf(pRows)]]
+      .map(([k, x]) => `<div class="kpi"><div class="k">${k}</div><div class="v" title="${esc(x.v)}">${esc(x.v)}</div><div class="s">${x.s}</div></div>`).join('')
+    + `<div class="kpi"><div class="k">투표 참여 인원</div><div class="v">${vs.done.size}<span class="s"> / ${total}명 완료</span></div><div class="meter"><i style="width:${total ? Math.round(vs.done.size / total * 100) : 0}%"></i></div>`
+    + `<div class="s" style="margin-top:4px">${[vs.part.size ? `일부만 ${vs.part.size}명` : '', vs.none.size ? `미투표 ${vs.none.size}명` : ''].filter(Boolean).join(' · ') || '모두 완료'}</div></div>`
+    + '</div>';
+  const sec = (title, sub, rows, empty) => `<div class="sum-sec"><h4>${title}${sub ? `<small>${sub}</small>` : ''}</h4>`
+    + (rows.length ? (table ? tableRows(rows) : meterRows(rows, total)) : `<div class="sum-note">${empty}</div>`) + '</div>';
+  const DMAX = 10;
+  const dShown = table ? dRows : dRows.slice(0, DMAX);
+  h += sec('날짜', `후보 ${dateCands}일 중 표 받은 ${dRows.length}일${!table && dRows.length > DMAX ? ` · 상위 ${DMAX}일` : ''}`, dShown, '아직 날짜에 표가 없어요.');
+  h += sec('시간대', '', tRows, '');
+  h += sec('장소', pRows.length ? `후보 ${pRows.length}곳` : '', pRows, '아직 올라온 장소가 없어요.');
+  $('sumPanel').innerHTML = h;
+}
+
+// 막대에 마우스를 올리거나(키보드 초점) 누가 골랐는지 보여 주는 말풍선
+const tipEl = $('tip');
+function showTip(el, x, y) {
+  const [head, ...rest] = (el.dataset.tip || '').split('\n');
+  tipEl.textContent = '';
+  const b = document.createElement('b'); b.textContent = head; tipEl.appendChild(b);
+  for (const line of rest) { const d = document.createElement('div'); if (line) d.textContent = line; else d.className = 'gap'; tipEl.appendChild(d); } // 빈 줄 = 한 칸 띄우기
+  tipEl.hidden = false;
+  placeTip(x, y);
+}
+function placeTip(x, y) {
+  const w = tipEl.offsetWidth, hgt = tipEl.offsetHeight;
+  tipEl.style.left = Math.min(innerWidth - w - 8, Math.max(8, x + 14)) + 'px';
+  tipEl.style.top = (y + 18 + hgt > innerHeight ? y - hgt - 12 : y + 18) + 'px';
+}
+function hideTip() { tipEl.hidden = true; }
+document.addEventListener('mouseover', (e) => { const r = e.target.closest && e.target.closest('[data-tip]'); if (r) showTip(r, e.clientX, e.clientY); });
+document.addEventListener('mousemove', (e) => { if (!tipEl.hidden) { if (e.target.closest && e.target.closest('[data-tip]')) placeTip(e.clientX, e.clientY); else hideTip(); } });
+document.addEventListener('mouseout', (e) => { const r = e.target.closest && e.target.closest('[data-tip]'); if (r && !r.contains(e.relatedTarget)) hideTip(); });
+// 키보드(Tab)로 옮겼을 때만 칸 모서리에 말풍선 — 마우스로 누를 때도 포커스가 가서 말풍선이 마우스 자리 ↔ 칸 모서리로
+// 왔다 갔다 하던 것(사용자 지적 11-30). 마우스 포커스는 :focus-visible 이 아니라 걸러짐
+let kbdTip = false; // 지금 말풍선이 키보드 포커스로 뜬 것인지(그때만 포커스가 빠지면 닫음 — 마우스 말풍선은 마우스 이벤트가 닫음)
+document.addEventListener('focusin', (e) => {
+  const r = e.target.closest && e.target.closest('[data-tip]');
+  if (!r || !(e.target.matches && e.target.matches(':focus-visible'))) return;
+  const b = r.getBoundingClientRect();
+  showTip(r, b.left + 20, b.bottom - 6);
+  kbdTip = true;
+});
+document.addEventListener('focusout', () => { if (kbdTip) { kbdTip = false; hideTip(); } });
+document.addEventListener('mouseover', () => { kbdTip = false; }, true); // 마우스로 다시 가리키면 마우스 말풍선
+
+// 누르면 바로 화면에 반영하고 서버에 보냄(실패하면 다시 읽어 되돌림)
+async function toggleVote(kind, choice) {
+  const mt = curMeeting();
+  if (!mt) return;
+  const me = myId();
+  const i = S.votes.findIndex((v) => v.meetingId === mt.id && v.memberId === me && v.kind === kind && v.choice === choice);
+  const on = i < 0;
+  if (on) S.votes.push({ meetingId: mt.id, memberId: me, kind, choice }); else S.votes.splice(i, 1);
+  renderBoard();
+  hideTip(); // 누른 뒤엔 바뀐 표 수가 보이게 말풍선을 닫음
+  try { await api('/api/vote', { meetingId: mt.id, kind, choice, on }); }
+  catch (e) { if (!handleAuthError(e)) toast(e.message); load(); }
+}
+async function addPlace() {
+  const name = $('placeNameIn').value.trim();
+  const memo = $('placeMemoIn').value.trim();
+  const url = $('placeUrlIn').value.trim(); // 장소 링크(선택) — 서버가 http/https 만 받고 'naver.me/…' 는 https:// 를 붙임
+  if (!name) return $('placeNameIn').focus();
+  if (PS.id) { // 고치기(올린 사람만): 이름·메모·링크
+    const id = PS.id;
+    await busy(async () => {
+      await api('/api/place/update', { id, name, memo, url });
+      closeSheet('placeSheet');
+      toast('장소 정보를 고쳤어요.');
+      await load();
+    });
+    return;
+  }
+  const mt = curMeeting();
+  if (!mt) return;
+  const also = alsoMeetings(mt).filter((x) => PA.has(x.id)).map((x) => x.id);
+  await busy(async () => {
+    const j = await api('/api/place/add', { meetingId: mt.id, alsoIds: also, name, memo, url });
+    $('placeNameIn').value = ''; $('placeMemoIn').value = ''; $('placeUrlIn').value = '';
+    closeSheet('placeSheet');
+    const n = (j.added || []).length || 1;
+    const sk = (j.skipped || []).map((x) => `'${x.title}'(${x.why})`).join(', ');
+    toast(`'${name}'을(를) ${n > 1 ? `모임 ${n}곳에 ` : ''}장소 후보로 올렸어요.${sk ? ` ${sk}엔 못 올렸어요.` : ''}`);
+    await load();
+  });
+}
+// 같은 달 다른 모임(확정돼 투표가 닫힌 모임은 빼고) — 장소를 같이 올릴 수 있는 곳
+const alsoMeetings = (mt) => monthMeetings().filter((x) => x.id !== mt.id && !x.confDate);
+const PA = new Set(); // 장소 올리기 창에서 같이 고른 모임
+function renderPlaceAlso() {
+  const mt = curMeeting();
+  const list = mt ? alsoMeetings(mt) : [];
+  $('placeAlsoBox').hidden = !list.length;
+  $('placeAlso').innerHTML = list.map((x) => `<button type="button" class="vchip ${PA.has(x.id) ? 'on' : ''}" aria-pressed="${PA.has(x.id)}" data-act="place-also" data-id="${esc(x.id)}"><span>${esc(x.title)}</span></button>`).join('');
+  // 전체 선택: 다 고르면 체크, 일부만 고르면 반쯤(—) 표시
+  const n = list.filter((x) => PA.has(x.id)).length;
+  $('placeAllIn').checked = !!list.length && n === list.length;
+  $('placeAllIn').indeterminate = n > 0 && n < list.length;
+}
+$('placeAllIn').addEventListener('change', (e) => {
+  const mt = curMeeting();
+  PA.clear();
+  if (e.target.checked && mt) for (const x of alsoMeetings(mt)) PA.add(x.id);
+  renderPlaceAlso();
+});
+// 장소 창은 올리기·고치기 둘 다(PS.id 가 있으면 고치기): 고치기면 제목 '장소 수정', 저장 + 장소 지우기, 다른 모임 칸은 숨김
+const PS = { id: null };
+function setPlaceMode(pl) {
+  PS.id = pl ? pl.id : null;
+  $('placeTitle').textContent = pl ? '장소 수정' : '장소 올리기';
+  $('placeSaveBtn').textContent = pl ? '저장' : '올리기';
+  $('placeCancelBtn').hidden = !!pl;
+  $('placeDelBtn').hidden = !pl;
+}
+function openPlaceEdit(id) {
+  const pl = S.places.find((x) => x.id === id);
+  if (!pl) return;
+  setPlaceMode(pl);
+  $('placeNameIn').value = pl.name; $('placeMemoIn').value = pl.memo || ''; $('placeUrlIn').value = pl.url || '';
+  $('placeHint').textContent = '이름·메모·링크를 고쳐요. 이 장소에 들어온 표는 그대로 남아요.';
+  $('placeAlsoBox').hidden = true;
+  openSheet('placeSheet');
+  setTimeout(() => $('placeNameIn').focus(), 50);
+}
+function openPlace() {
+  const mt = curMeeting();
+  setPlaceMode(null);
+  $('placeNameIn').value = ''; $('placeMemoIn').value = ''; $('placeUrlIn').value = '';
+  $('placeHint').textContent = `${mt ? `'${mt.title}' ` : '이 모임의 '}장소 후보로 올려요. 팀원 모두가 투표할 수 있어요.`;
+  PA.clear();
+  renderPlaceAlso();
+  openSheet('placeSheet');
+  setTimeout(() => $('placeNameIn').focus(), 50);
+}
+async function deletePlace(id) {
+  const p = S.places.find((x) => x.id === id);
+  if (!p) return;
+  const ok = await ask(`'${p.name}'을(를) 장소 후보에서 지울까요? 이 장소에 들어온 표도 같이 지워져요.`, '지우기');
+  if (!ok) return;
+  await busy(async () => { await api('/api/place/delete', { id }); toast('장소 후보를 지웠어요.'); await load(); });
+}
+
+function renderCalendar() {
+  setHTML($('monthTitle'), `<span class="yr">${S.y}년</span>${S.m}월<i class="spinner mspin" aria-hidden="true"></i>`);
+  const p = per(); // 기간이 있으면 그 밖으로는 못 넘김
+  $('prevBtn').disabled = !!p && curYm() <= p.from;
+  $('nextBtn').disabled = !!p && curYm() >= p.to;
+  const single = !!p && p.from === p.to; // 한 달뿐이면 넘길 곳이 없으니 화살표 숨김
+  $('prevBtn').hidden = single;
+  $('nextBtn').hidden = single;
+  $('todayBtn').hidden = !inPeriod(todayStr()); // 오늘이 범위 밖이면 '오늘'로 갈 수 없음
+  const okLabel = `${groupLabel()} 다 되는 날`;
+  setHTML($('legend'), KINDS.map((k) => `<span><i style="background:var(--k-${k.id})"></i>${k.label}</span>`).join('')
+    + `<span class="allok">✓ ${okLabel}</span><span class="halfl"><em>점심만</em>한쪽만 다 됨</span>`);
+
+  const r = S.range || gridRange();
+  const today = todayStr();
+  let h = DOW.map((d, i) => `<div class="dow ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
+  const narrow = window.matchMedia('(max-width:560px)').matches;
+  const maxChips = narrow ? 3 : 4;
+  for (let s = r.start; s <= r.end; s = addDays(s, 1)) {
+    const w = dowOf(s);
+    const d = parseD(s).getUTCDate();
+    const offs = sortOffs((S.byDate.get(s) || []).filter(visible));
+    const cls = ['day'];
+    if (s < r.first || s > r.last || !inPeriod(s)) cls.push('out');
+    if (s < today) cls.push('past');
+    if (s === today) cls.push('today');
+    if (s === today && Date.now() < S.flashUntil) cls.push('flash'); // '오늘' 버튼을 누른 직후 깜빡임
+    if (w === 0) cls.push('sun');
+    if (w === 6) cls.push('sat');
+    if (HOL[s]) cls.push('hol');
+    // 점심·저녁 둘 다 되면 ✓, 한쪽만 되면 '점심만'·'저녁만' 작은 표(고른 팀원 기준)
+    const f = freeOf(offs);
+    const okDay = S.members.length > 0 && countsDay(s) && s >= today;
+    const allOk = okDay && f.lunch && f.dinner;
+    const half = okDay && !allOk ? onlyLabel(f) : '';
+    if (allOk) cls.push('allok'); else if (half) cls.push('halfok');
+    // 확정된 모임은 그 날에 이름 띠
+    let chips = S.meetings.filter((x) => x.confDate === s).map((x) => `<span class="mtag">${esc(x.title)}</span>`).join('');
+    const show = offs.length > maxChips ? offs.slice(0, maxChips - 1) : offs;
+    for (const o of show) chips += `<span class="chip k-${esc(o.kind)} ${o.memberId === myId() ? 'mine' : ''}">${esc(nameOf(o.memberId))}${slotTag(o) ? `<em>${slotTag(o)}</em>` : ''}</span>`;
+    if (offs.length > show.length) chips += `<span class="more">+${offs.length - show.length}명</span>`;
+    const label = `${md(s)}${HOL[s] ? ' ' + HOL[s] : ''}, ${allOk ? '다 같이 되는 날' : half ? `${half} 다 같이 되는 날` : '안 되는 사람 ' + offs.length + '명'}`;
+    h += `<button class="${cls.join(' ')}" data-act="day" data-date="${s}" aria-label="${esc(label)}">`
+      + `<span class="num">${d}</span>`
+      + (HOL[s] ? `<span class="hname">${esc(HOL[s])}</span>` : '')
+      + (allOk ? `<span class="ok" title="${esc(okLabel)}">${ICON.check}</span>` : '')
+      + (half ? `<span class="part" title="${half} 다 같이 돼요"><b>${half.slice(0, 1)}</b><i>${half.slice(1)}</i></span>` : '') // 폰에선 '점'·'저' 한 글자 동그라미
+      + chips + `</button>`;
+  }
+  setHTML($('grid'), h);
+}
+
+function renderList() {
+  const r = S.range || gridRange();
+  const rows = [];
+  const tally = new Map();
+  for (const [date, arr] of [...S.byDate.entries()].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    if (date < r.first || date > r.last) continue;
+    const offs = sortOffs(arr.filter(visible));
+    if (!offs.length) continue;
+    rows.push([date, offs]);
+    for (const o of offs) tally.set(o.memberId, (tally.get(o.memberId) || 0) + 1);
+  }
+  const total = rows.reduce((n, [, o]) => n + o.length, 0);
+  let h = `<h3>${esc(mText(curYm()))} 안 되는 날</h3>`;
+  if (!rows.length) {
+    h += `<div class="empty-msg">이 달엔 적힌 날이 없어요. 날짜를 눌러 내 안 되는 날을 적어 보세요.</div>`;
+  } else {
+    h += `<div class="sub">${rows.length}일 · ${total}건</div><div class="tally">`;
+    const tl = [...tally.entries()].sort((a, b) => orderIdx(a[0]) - orderIdx(b[0]));
+    h += tl.map(([id, n]) => `<span>${esc(nameOf(id))} <b>${n}일</b></span>`).join('') + '</div>';
+    for (const [date, offs] of rows) {
+      h += `<div class="lrow" data-act="day" data-date="${date}"><div class="d ${dayCls(date)}">${mdShort(date)} (${DOW[dowOf(date)]})${HOL[date] ? `<small>${esc(HOL[date])}</small>` : ''}</div><div class="who">`;
+      // 칩은 모두 한 줄 높이(사용자 요청 11-27 A안 — 메모 칸만 커져 들쑥날쑥하던 것). 메모는 아이콘 + 말풍선, 날짜를 누르면 그날 창에 전부
+      h += offs.map((o) => {
+        const pk = `${KIND_LABEL[o.kind] || '기타'}${slotTag(o) ? ` · ${slotTag(o)}` : ''}`;
+        return `<span class="pill k-${esc(o.kind)}"${o.note ? ` data-tip="${esc(`${nameOf(o.memberId)} · ${pk}\n${o.note}`)}"` : ''}><i></i><b>${esc(nameOf(o.memberId))}</b><span class="pk">${esc(pk)}</span>${o.note ? NOTE_SVG : ''}</span>`;
+      }).join('');
+      h += '</div></div>';
+    }
+  }
+  setHTML($('list'), h);
+}
+
+// ───────── 시트(창) ─────────
+function openSheet(id) { $(id).classList.add('show'); document.body.classList.add('modal-open'); syncHeadH($(id).querySelector('.panel')); }
+// 붙는 머리 높이를 창에 적어 둠 → 스크롤막대가 그 아래부터(.panel:has(> .ph.sticky) 의 track margin)
+function syncHeadH(panel) {
+  const ph = panel && panel.querySelector(':scope > .ph.sticky');
+  if (ph) panel.style.setProperty('--ph-h', `${ph.offsetHeight}px`);
+}
+addEventListener('resize', () => document.querySelectorAll('.sheet.show > .panel').forEach(syncHeadH));
+function closeSheet(id) {
+  $(id).classList.remove('show');
+  if (typeof hideTip === 'function') hideTip();
+  if (!document.querySelector('.sheet.show')) document.body.classList.remove('modal-open');
+}
+function closeAllSheets() { document.querySelectorAll('.sheet.show').forEach((el) => { if (el.id !== 'askSheet') closeSheet(el.id); }); }
+function anySheetOpen() { return !!document.querySelector('.sheet.show'); }
+const closeBtn = (id) => `<button class="close" data-act="close" data-sheet="${id}" aria-label="닫기">${ICON.x}</button>`;
+
+// ── 폰에서 창 끌어 내려 닫기(인스타 댓글창처럼, 사용자 요청 11-27). 바닥에서 올라오는 창(폭 640 미만)만.
+//    머리(손잡이·제목)를 잡거나, 내용이 맨 위까지 스크롤된 상태에서 아래로 끌면 창이 손가락을 따라 내려가고 뒤 덮개도 옅어짐.
+//    놓을 때 창 높이의 절반 넘게 내렸거나 아래로 빠르게 튕겼으면 스르륵 내려가며 닫힘, 아니면 제자리로. 묻는 창(askSheet)은 제외
+(() => {
+  const bottomSheet = () => matchMedia('(max-width:639.98px)').matches;
+  let g = null; // { panel, sheet, x0, y0, dy, on, head, ly, lt, v }
+  const reset = (s) => { s.panel.style.transition = ''; s.panel.style.transform = ''; s.sheet.style.backgroundColor = ''; };
+  document.addEventListener('touchstart', (e) => {
+    g = null;
+    if (!bottomSheet() || e.touches.length !== 1) return;
+    const panel = e.target.closest && e.target.closest('.sheet.show > .panel');
+    if (!panel || panel.parentElement.id === 'askSheet') return;
+    if (e.target.closest('input, textarea, select')) return; // 글자 칸에서 시작한 끌기는 그대로(커서·선택)
+    const t = e.touches[0];
+    g = { panel, sheet: panel.parentElement, x0: t.clientX, y0: t.clientY, dy: 0, on: false, head: !!e.target.closest('.panel > .ph'), ly: t.clientY, lt: e.timeStamp, v: 0 };
+  }, { passive: true });
+  document.addEventListener('touchmove', (e) => {
+    if (!g) return;
+    const t = e.touches[0];
+    const dx = t.clientX - g.x0, dy = t.clientY - g.y0;
+    if (!g.on) {
+      if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+      // 위로 끌거나 옆으로 끌거나, 내용 중간쯤 스크롤된 상태면 끌기가 아니라 보통 스크롤
+      if (dy <= 0 || Math.abs(dx) > Math.abs(dy) || (!g.head && g.panel.scrollTop > 0)) { g = null; return; }
+      g.on = true;
+      g.panel.style.transition = 'none';
+    }
+    e.preventDefault(); // 끄는 동안은 창 스크롤·당겨서 새로고침 막기
+    g.dy = Math.max(0, dy);
+    if (e.timeStamp > g.lt) { g.v = (t.clientY - g.ly) / (e.timeStamp - g.lt); g.ly = t.clientY; g.lt = e.timeStamp; }
+    g.panel.style.transform = `translateY(${g.dy}px)`;
+    const fade = Math.max(0, 1 - g.dy / (g.panel.offsetHeight || 1));
+    g.sheet.style.backgroundColor = `rgba(20,18,40,${(0.42 * fade).toFixed(3)})`;
+  }, { passive: false });
+  const end = () => {
+    const s = g; g = null;
+    if (!s || !s.on) return;
+    const h = s.panel.offsetHeight || 1;
+    if (s.dy > h / 2 || (s.v > 0.8 && s.dy > 40)) {
+      // 스르륵 내려가며 닫기 → 닫힌 뒤 인라인 스타일 지움(다음에 열 때 원래 위치에서)
+      s.panel.style.transition = 'transform .22s ease-in';
+      s.panel.style.transform = `translateY(${h + 24}px)`;
+      s.sheet.style.backgroundColor = 'rgba(20,18,40,0)';
+      setTimeout(() => { closeSheet(s.sheet.id); setTimeout(() => reset(s), 200); }, 200);
+    } else {
+      s.panel.style.transition = 'transform .2s ease-out';
+      s.panel.style.transform = '';
+      s.sheet.style.backgroundColor = '';
+      setTimeout(() => { if (!g || g.panel !== s.panel) s.panel.style.transition = ''; }, 220);
+    }
+  };
+  document.addEventListener('touchend', end);
+  document.addEventListener('touchcancel', end);
+})();
+
+// 날짜 시트
+// D.end = 끝나는 날, D.pick = 날짜 선택기 열림, D.py/D.pm = 선택기에 보이는 달
+// D.slot = 언제 안 되는지(all 종일 · lunch 점심 · dinner 저녁)
+// D.form = '내 일정 등록'을 눌러 폼을 펼쳤는지(처음엔 목록 + 버튼만)
+const D = { date: null, kind: 'vac', slot: 'all', end: null, pick: false, py: 0, pm: 0, form: false };
+function openDay(date) {
+  D.date = date;
+  D.end = date;
+  D.pick = false;
+  D.py = Number(date.slice(0, 4)); D.pm = Number(date.slice(5, 7));
+  const mine = (S.byDate.get(date) || []).find((o) => o.memberId === myId());
+  D.kind = mine ? mine.kind : store.get('my_kind', 'vac');
+  D.slot = mine ? (mine.slot || 'all') : 'all';
+  D.form = false;
+  renderDay(true);
+  openSheet('daySheet');
+}
+// '내 일정 등록' → 폼 펼치기(메모는 내 기록으로 채움)
+function openDayForm() {
+  D.form = true;
+  renderDay(true);
+  const n = $('noteIn');
+  if (n && !n.value) setTimeout(() => n.focus({ preventScroll: true }), 30);
+  const sec = document.querySelector('#dayPanel .mybox');
+  if (sec) sec.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+// 끝나는 날 고르기: 테마에 맞춘 작은 달력(시작일~고른 날을 띠로, 빼는 주말·공휴일은 줄을 그어 보여 줌)
+const CAL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>';
+const CHEV = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${d === 'l' ? 'M15 18l-6-6 6-6' : 'M9 6l6 6-6 6'}"/></svg>`;
+function renderMiniCal() {
+  const start = D.date;
+  const end = D.end || start;
+  const skip = $('skipIn') ? $('skipIn').checked : true;
+  const first = ymd(D.py, D.pm, 1);
+  const days = new Date(D.py, D.pm, 0).getDate();
+  const lead = dowOf(first);
+  const sYm = start.slice(0, 7);
+  const ymNow = `${D.py}-${pad(D.pm)}`;
+  const maxD = new Date(Number(start.slice(0, 4)), Number(start.slice(5, 7)) - 1 + 12, 1);
+  const maxYm = `${maxD.getFullYear()}-${pad(maxD.getMonth() + 1)}`;
+  const today = todayStr();
+  let h = `<div class="minical"><div class="mc-h"><button class="mc-nav" data-act="mc-move" data-n="-1" ${ymNow <= sYm ? 'disabled' : ''} aria-label="지난달">${CHEV('l')}</button>`
+    + `<b>${D.py}년 ${D.pm}월</b><button class="mc-nav" data-act="mc-move" data-n="1" ${ymNow >= maxYm ? 'disabled' : ''} aria-label="다음달">${CHEV('r')}</button></div><div class="mc-grid">`;
+  h += DOW.map((d, i) => `<div class="mc-w ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${d}</div>`).join('');
+  for (let i = 0; i < lead; i++) h += '<div class="mc-d out"></div>';
+  for (let d = 1; d <= days; d++) {
+    const s = ymd(D.py, D.pm, d);
+    const w = dowOf(s);
+    const cls = ['mc-d', HOL[s] ? 'hol' : w === 0 ? 'sun' : w === 6 ? 'sat' : ''];
+    if (s < start) cls.push('dis');
+    if (s === today) cls.push('today');
+    if (end > start && s >= start && s <= end) {
+      cls.push(s === start ? 'start' : s === end ? 'end' : 'in');
+      if (skip && s !== start && !isWorkday(s)) cls.push('skip');
+    } else if (s === start) cls.push('one');
+    const label = `${md(s)}${HOL[s] ? ' ' + HOL[s] : ''}`;
+    h += s < start
+      ? `<div class="${cls.join(' ')}"><span>${d}</span></div>`
+      : `<button class="${cls.join(' ')}" data-act="mc-pick" data-date="${s}" aria-label="${esc(label)}까지"><span>${d}</span></button>`;
+  }
+  h += `</div><div class="mc-foot"><button class="linkbtn" data-act="mc-oneday">그날 하루만</button><button class="linkbtn" data-act="mc-close">닫기</button></div></div>`;
+  return h;
+}
+
+function renderDay(fresh) {
+  const date = D.date;
+  const offs = sortOffs(S.byDate.get(date) || []);
+  const me = S.me;
+  const mine = offs.find((o) => o.memberId === me.id);
+  let h = `<div class="ph"><div><h3>${md(date)}</h3>${HOL[date] ? `<div class="hol">${esc(HOL[date])}</div>` : ''}</div><div class="sp"></div>${closeBtn('daySheet')}</div>`;
+  // 이 날 확정된 모임
+  h += S.meetings.filter((x) => x.confDate === date).map((x) => `<div class="mline"><b>${esc(x.title)}</b>${TIME_LABEL[x.confTime] || ''} · ${esc(x.confPlace ? placeName(x.confPlace) : '장소 미정')}</div>`).join('');
+
+  h += `<div class="sec"><div class="sec-t">이 날 안 되는 사람 · ${offs.length}명</div>`;
+  if (offs.length) {
+    h += '<div class="offlist">' + offs.map((o) => `<span class="pill k-${esc(o.kind)}${o.note ? ' has-note' : ''}"><i></i><b>${esc(nameOf(o.memberId))}${o.memberId === me.id ? ' (나)' : ''}</b><span class="pk">${esc(KIND_LABEL[o.kind] || '기타')}${slotTag(o) ? ` · ${slotTag(o)}` : ''}</span>${o.note ? `<em>${esc(o.note)}</em>` : ''}</span>`).join('') + '</div>';
+    const f = freeOf(offs);
+    if (f.lunch !== f.dinner) h += `<div class="okline" style="margin-top:8px">✓ ${f.lunch ? '점심' : '저녁'}은 전체 ${S.members.length}명 다 돼요</div>`;
+  } else {
+    h += `<div class="okline">✓ 전체 ${S.members.length}명 다 되는 날이에요</div>`;
+  }
+  h += '</div>';
+  // 처음엔 '내 일정 등록'(그날 이미 내 일정이 있으면 '내 일정 수정' — 한 사람은 하루에 한 건이라 덮어씀, 사용자 요청 11-27) 버튼만 → 누르면 아래 폼(D.form)
+  if (!D.form) {
+    h += `<div class="actions day-open"><button class="btn primary wide" data-act="day-form">${mine ? '내 일정 수정' : '내 일정 등록'}</button></div>`;
+    $('dayPanel').innerHTML = h;
+    return;
+  }
+  h += '<div class="sec">';
+  h += `<div class="mybox"><div class="who"><span class="ava" style="width:26px;height:26px;font-size:12px">${initial(me.name)}</span>${esc(me.name)}`
+    + `${mine ? '<span class="state">안 되는 날</span>' : ''}</div>`;
+  h += '<div class="kinds">' + KINDS.map((k) => `<button class="kbtn k-${k.id} ${D.kind === k.id ? 'on' : ''}" data-act="kind" data-kind="${k.id}"><i></i>${k.label}</button>`).join('') + '</div>';
+  // 언제 안 되는지: 반차·반반차·외근이면 모임에 빠지는 쪽(점심·저녁)만
+  h += '<div class="slot-row"><span class="lbl2">언제 안 돼요?</span><div class="seg3" role="group" aria-label="언제 안 되는지">'
+    + ['all', 'lunch', 'dinner'].map((t) => `<button class="${D.slot === t ? 'on' : ''}" data-act="slot" data-slot="${t}" aria-pressed="${D.slot === t}">${SLOT_LABEL[t]}</button>`).join('')
+    + '</div></div><div class="hint slot-hint">반차·반반차·외근이면 모임에 빠지는 쪽만 골라요</div>';
+  h += `<div class="field"><input type="text" id="noteIn" maxlength="60" placeholder="메모 (선택) · 예: 오후 반차, 부산 출장"></div>`;
+  const end = D.end || date;
+  h += `<div class="field row2"><label>끝나는 날</label><button class="datebtn ${D.pick ? 'open' : ''}" data-act="pick-toggle" aria-expanded="${D.pick}">`
+    + `${CAL_ICON}<span>${md(end)}</span>${end === date ? '<small>하루</small>' : ''}<span class="sp"></span>${CHEV('r').replace('<svg', '<svg class="chev"')}</button></div>`;
+  const keepSkip = !fresh && $('skipIn') ? $('skipIn').checked : null;
+  if (D.pick) h += '<div id="miniCalSlot"></div>';
+  h += `<label class="check" id="skipRow" hidden><input type="checkbox" id="skipIn" ${keepSkip === false ? '' : 'checked'}>주말·공휴일은 빼기</label>`;
+  h += `<div class="hint" id="rangeHint"></div>`;
+  h += `<div class="actions">`
+    + (mine ? `<button class="btn danger" data-act="clear">되는 날로 바꾸기</button>` : '')
+    + `<button class="btn primary" data-act="save">${mine ? '수정하기' : '안 되는 날로 적기'}</button></div></div></div>`;
+  const keepNote = !fresh && $('noteIn') ? $('noteIn').value : null;
+  $('dayPanel').innerHTML = h;
+  $('noteIn').value = keepNote !== null ? keepNote : (mine ? mine.note : '');
+  if (D.pick) $('miniCalSlot').outerHTML = renderMiniCal(); // skipIn 값이 정해진 뒤에 그려야 줄 긋기가 맞음
+  updateRangeHint();
+}
+
+function rangeDates(forSave) {
+  const start = D.date;
+  let end = D.end || start;
+  if (end < start) end = start;
+  const skip = $('skipIn') && $('skipIn').checked;
+  const out = [];
+  for (let s = start; s <= end && out.length < 400; s = addDays(s, 1)) {
+    if (forSave && skip && s !== start && !isWorkday(s)) continue;
+    out.push(s);
+  }
+  return { start, end, dates: out };
+}
+
+function updateRangeHint() {
+  if (!$('rangeHint')) return;
+  const { start, end, dates } = rangeDates(true);
+  const multi = end > start;
+  $('skipRow').hidden = !multi;
+  const hint = $('rangeHint');
+  hint.hidden = !multi;
+  if (!multi) return;
+  hint.textContent = dates.length > 92
+    ? `기간이 너무 길어요(${dates.length}일). 한 번에 92일까지 적을 수 있어요.`
+    : `${mdShort(start)} ~ ${mdShort(end)} 중 ${dates.length}일을 적어요.`;
+}
+
+async function saveDay() {
+  const { dates } = rangeDates(true);
+  if (dates.length > 92) return toast('한 번에 92일까지 적을 수 있어요.');
+  const note = $('noteIn').value.trim();
+  store.set('my_kind', D.kind);
+  await busy(async () => {
+    await api('/api/off/set', { dates, kind: D.kind, note, slot: D.slot });
+    closeSheet('daySheet');
+    const when = D.slot === 'all' ? '' : ` ${SLOT_LABEL[D.slot]}`;
+    toast(dates.length > 1 ? `${dates.length}일${when}을 안 되는 날로 적었어요.` : `${md(dates[0])}${when}을 적었어요.`);
+    await load();
+  });
+}
+
+async function clearDay() {
+  const { start, end, dates } = rangeDates(false);
+  // 기간을 골랐으면 그 기간의 내 기록을 모두 지운다(주말 빼기와 상관없이)
+  const mineIn = S.offdays.filter((o) => o.memberId === myId() && o.date >= start && o.date <= end).length;
+  const target = end > start ? dates : [start];
+  if (target.length > 92) return toast('한 번에 92일까지 지울 수 있어요.');
+  if (end > start && mineIn > 1) {
+    const ok = await ask(`${mdShort(start)} ~ ${mdShort(end)} 기간의 내 기록을 지울까요?`, '지우기');
+    if (!ok) return;
+  }
+  await busy(async () => {
+    await api('/api/off/clear', { dates: target });
+    closeSheet('daySheet');
+    toast(target.length > 1 ? '기간의 기록을 지웠어요.' : '되는 날로 바꿨어요.');
+    await load();
+  });
+}
+
+// 내 정보 시트(이름·ID 바꾸기, 로그아웃, 탈퇴)
+const E = { edit: null }; // 'name' | 'code' | null
+function openMe() { E.edit = null; renderMe(); openSheet('meSheet'); }
+function renderMe() {
+  const me = S.me;
+  const alone = S.members.length <= 1;
+  let h = `<div class="ph"><div><h3>내 정보</h3></div><div class="sp"></div>${closeBtn('meSheet')}</div>`;
+  h += '<div class="tbox"><div class="sec-t">이름 · 팀원들에게 보여요</div>';
+  h += E.edit === 'name'
+    ? `<div class="row2"><input type="text" id="meNameIn" maxlength="20" value="${esc(me.name)}"><button class="btn primary small" data-act="me-name-save">저장</button><button class="btn ghost small" data-act="me-cancel">취소</button></div>`
+    : `<div class="tname"><span>${esc(me.name)}${roleTag(me)}</span><button class="mini" data-act="me-name" aria-label="이름 바꾸기">${ICON.pen}</button></div>`;
+  h += '</div><div class="tbox"><div class="sec-t">내 ID · 나만 알아요</div>';
+  h += E.edit === 'code'
+    ? `<div class="row2"><input type="text" id="meCodeIn" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="새 ID (4~20자)"><button class="btn primary small" data-act="me-code-save">저장</button><button class="btn ghost small" data-act="me-cancel">취소</button></div>`
+    : `<div class="tname"><span class="secret">••••••</span><button class="btn ghost small" data-act="me-code">ID 바꾸기</button></div>`;
+  h += `<div class="hint" style="margin:10px 0 0">ID 는 바꿔 저장만 되고 아무도(호스트도) 볼 수 없어요. 잊으면 호스트에게 빼 달라고 한 뒤 다시 등록해야 해요.</div></div>`;
+  // 스태프면 스스로 내려놓기(호스트가 다시 정할 수 있음)
+  if (me.isStaff) h += '<div class="tbox"><div class="sec-t">스태프</div><div class="hint" style="margin:0 0 8px">남이 만든 모임과 남이 올린 장소까지 고치고 확정할 수 있어요. 팀 설정·스태프 지정·팀원 빼기는 호스트만 해요.</div><button class="btn ghost small" data-act="unstaff">스태프 내려놓기</button></div>';
+  h += `<div class="actions" style="margin-top:4px"><button class="btn ghost" data-act="logout">로그아웃</button></div>`;
+  if (!me.isOwner || alone) h += `<div style="text-align:center;margin-top:10px"><button class="linkbtn danger-link" data-act="withdraw">팀에서 탈퇴하기</button></div>`;
+  else h += `<div class="hint" style="text-align:center;margin:12px 0 0">호스트는 탈퇴하기 전에 다른 팀원에게 호스트를 넘겨야 해요.<br><button class="linkbtn" data-act="members">팀원 목록에서 호스트 넘기기</button></div>`;
+  $('mePanel').innerHTML = h;
+  const f = $('meNameIn') || $('meCodeIn');
+  if (f) { f.focus(); if (f.select) f.select(); }
+}
+
+async function saveMyName() {
+  const name = $('meNameIn').value.trim();
+  if (!name) return;
+  await busy(async () => { await api('/api/me/rename', { name }); E.edit = null; await load(); renderMe(); toast('이름을 바꿨어요.'); });
+}
+async function saveMyCode() {
+  const code = $('meCodeIn').value.trim();
+  if (!code) return;
+  await busy(async () => { await api('/api/me/code', { code }); rememberCode(code); E.edit = null; renderMe(); toast('ID 를 바꿨어요. 다음부터 새 ID 로 들어와요.'); });
+}
+async function logout() {
+  await busy(async () => { await api('/api/me/logout', {}); closeSheet('meSheet'); S.me = null; await load(); toast('로그아웃했어요.'); });
+}
+async function withdraw() {
+  const ok = await ask(`팀에서 탈퇴할까요? 내가 적은 안 되는 날이 모두 지워지고 되돌릴 수 없어요.`, '탈퇴하기');
+  if (!ok) return;
+  await busy(async () => { await api('/api/me/withdraw', {}); closeSheet('meSheet'); S.me = null; await load(); toast('탈퇴했어요.'); });
+}
+
+// 팀원 시트(목록, 호스트는 스태프 지정·호스트 넘기기·빼기, 초대)
+// 호스트(1명, 예전 '방장') · 스태프(여러 명) 태그
+const roleTag = (m) => (m.isOwner ? '<span class="tag owner">호스트</span>' : m.isStaff ? '<span class="tag staff">스태프</span>' : '');
+function openMembers() { renderMembers(); openSheet('memSheet'); }
+function renderMembers() {
+  const host = S.me && S.me.isOwner;
+  let h = `<div class="ph"><div><h3>팀원 ${S.members.length}명</h3><div class="hint" style="margin:4px 0 0">새 팀원은 초대 링크로 들어와 직접 등록해요.</div></div><div class="sp"></div>${closeBtn('memSheet')}</div>`;
+  h += '<div class="mlist">';
+  for (const m of S.members) {
+    const isMe = m.id === myId();
+    h += `<div class="mrow ${isMe ? 'me' : ''}"><span class="ava">${initial(m.name)}</span>`
+      + `<span class="nm">${esc(m.name)}${isMe ? '<span class="tag me">나</span>' : ''}${roleTag(m)}</span>`
+      + (host && !isMe ? `<button class="staff-btn ${m.isStaff ? 'on' : ''}" data-act="staff-toggle" data-id="${esc(m.id)}" aria-pressed="${!!m.isStaff}">${m.isStaff ? '스태프 해제' : '스태프 지정'}</button>`
+        + `<button class="mini" data-act="transfer" data-id="${esc(m.id)}" aria-label="${esc(m.name)}에게 호스트 넘기기" title="호스트 넘기기">${ICON.crown}</button>`
+        + `<button class="mini" data-act="del-member" data-id="${esc(m.id)}" aria-label="${esc(m.name)} 빼기" title="팀에서 빼기">${ICON.trash}</button>` : '')
+      + '</div>';
+  }
+  h += '</div>';
+  h += `<div class="actions"><button class="btn ghost small" data-act="copy-pin">PIN 복사</button><button class="btn primary small" data-act="copy-link">초대 링크 복사</button></div>`;
+  if (host) h += `<div class="hint" style="margin:12px 0 0">스태프는 모든 모임·장소를 같이 관리해요(여러 명 가능, 팀 설정은 호스트만). 왕관은 그 사람에게 호스트를 넘기고(나는 스태프가 돼요), 휴지통은 팀을 떠난 사람이나 ID 를 잊은 사람을 빼요(그 사람 기록도 지워져요).</div>`;
+  $('memPanel').innerHTML = h;
+}
+
+async function transferOwner(id) {
+  const m = memberOf(id);
+  if (!m) return;
+  const ok = await ask(`'${m.name}'에게 호스트를 넘길까요? 넘기면 나는 스태프가 돼요. 모임·장소 관리는 그대로 할 수 있지만 팀 설정·스태프 지정·팀원 빼기는 못 해요.`, '넘기기', false);
+  if (!ok) return;
+  await busy(async () => {
+    await api('/api/team/transfer', { id });
+    toast(`'${m.name}'님이 이제 호스트예요.`);
+    await load();
+    renderMembers();
+  });
+}
+async function toggleStaff(id) {
+  const m = memberOf(id);
+  if (!m) return;
+  const on = !m.isStaff;
+  await busy(async () => {
+    await api('/api/member/staff', { id, on });
+    toast(on ? `'${m.name}'님을 스태프로 정했어요.` : `'${m.name}'님을 스태프에서 뺐어요.`);
+    await load();
+    renderMembers();
+  });
+}
+async function unstaff() {
+  const ok = await ask('스태프를 내려놓을까요? 남의 모임·장소 관리를 더는 할 수 없어요. 호스트가 다시 정할 수 있어요.', '내려놓기', false);
+  if (!ok) return;
+  await busy(async () => { await api('/api/me/unstaff', {}); await load(); renderMe(); toast('스태프를 내려놓았어요.'); });
+}
+
+async function removeMember(id) {
+  const m = memberOf(id);
+  if (!m) return;
+  const ok = await ask(`'${m.name}'을(를) 팀에서 뺄까요? 이 사람이 적은 안 되는 날도 모두 지워지고 되돌릴 수 없어요.`, '빼기');
+  if (!ok) return;
+  await busy(async () => {
+    await api('/api/member/remove', { id });
+    toast(`'${m.name}'을(를) 뺐어요.`);
+    await load();
+    renderMembers();
+  });
+}
+
+// 팀 시트(팀 이름·PIN·초대 링크·화면 밝기, 머리에 '팀 목록')
+const LIST_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2"/><circle cx="4.5" cy="12" r="1.2"/><circle cx="4.5" cy="18" r="1.2"/></svg>';
+const DL_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+const T = { editing: false };
+function openTeam() { T.editing = false; renderTeam(); openSheet('teamSheet'); }
+function renderTeam() {
+  const theme = store.get('my_theme', 'auto');
+  const inTeam = S.phase === 'team' && S.team;
+  // 머리는 위에 붙어 있음(스크롤해도 제목·닫기 버튼이 보이게). '팀 목록'은 맨 아래(예전 '이 기기에서 팀 나가기' 자리 — 사용자 요청)
+  const canList = S.phase === 'team' || S.phase === 'login';
+  let h = `<div class="ph sticky"><div><h3>${inTeam ? '팀 설정' : '설정'}</h3>${inTeam ? `<div class="ph-sub">${esc(S.team.name)}</div>` : ''}</div><div class="sp"></div>`
+    + `${closeBtn('teamSheet')}</div>`;
+  if (inTeam) {
+    const owner = !!(S.me && S.me.isOwner); // 팀 이름·기간 범위·날짜 기준은 호스트만(스태프는 모임·장소만, 사용자 요청 11-30)
+    h += '<div class="tbox"><div class="sec-t">팀 이름</div>';
+    h += T.editing
+      ? `<div class="row2"><input type="text" id="teamRenameIn" maxlength="30" value="${esc(S.team.name)}"><button class="btn primary small" data-act="team-rename-save">저장</button><button class="btn ghost small" data-act="team-rename-cancel">취소</button></div>`
+      : `<div class="tname"><span>${esc(S.team.name)}</span>${owner ? `<button class="mini" data-act="team-rename" aria-label="팀 이름 바꾸기">${ICON.pen}</button>` : ''}</div>`;
+    if (!owner) h += `<div class="hint" style="margin:8px 0 0">팀 이름은 호스트만 바꿀 수 있어요.</div>`;
+    h += '</div>';
+    h += renderPeriodBox(owner);
+    h += renderWeekendBox(owner);
+    h += `<div class="tbox"><div class="sec-t">팀 PIN · 팀원에게 보내 주세요</div><div class="pinbig">${esc(S.team.pin)}</div>`
+      + `<div class="actions"><button class="btn ghost small" data-act="copy-pin">PIN 복사</button><button class="btn primary small" data-act="copy-link">초대 링크 복사</button></div>`
+      + `<button class="btn ghost small block install-copy" data-act="copy-install">앱 설치 링크 복사 (PIN 포함)</button>`
+      + `<div class="hint" style="margin:10px 0 0">초대 링크를 열면 PIN 이 미리 채워져요. 들어온 사람은 자기 ID 를 정해 등록해야 기록할 수 있어요.</div></div>`;
+  }
+  h += `<div class="tbox"><div class="sec-t">화면 밝기</div><div class="themes">`
+    + [['auto', '시스템'], ['light', '밝게'], ['dark', '어둡게']].map(([k, l]) => `<button class="${theme === k ? 'on' : ''}" data-act="theme" data-theme="${k}">${l}</button>`).join('')
+    + '</div></div>';
+  if (inTeam) h += renderRefreshBox() + '<div class="tbox" id="pushBox"><div class="sec-t">앱 알림 · 이 기기만</div><div class="hint" style="margin:0">체험판에서는 앱 알림을 쓸 수 없어요. 실제 서비스(Live)에서 켤 수 있어요.</div></div>';
+  // 맨 아래: '앱 설치 안내'(이미 앱으로 열었으면 안 보임) → 그 아래 '팀 목록으로'(사용자 요청 11-27)
+  const asApp = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  let foot = '';
+  if (false) foot += `<a class="btn ghost small list-btn" href="/install${inTeam ? `?pin=${esc(S.team.pin)}` : ''}">${DL_SVG}앱 설치 안내</a>`;
+  if (canList) foot += `<button class="btn ghost small list-btn" data-act="team-list">${LIST_SVG}팀 목록으로</button>`;
+  if (foot) h += `<div class="sheet-foot">${foot}</div>`;
+  $('teamPanel').innerHTML = h;
+  syncHeadH($('teamPanel'));
+  if (T.editing && $('teamRenameIn')) { $('teamRenameIn').focus(); $('teamRenameIn').select(); }
+}
+
+// ── 앱 알림(웹 푸시, 사용자 요청 11-30): 새 모임·모임 확정 때 서버가 보냄. 앱으로 설치해 연 경우에만 켤 수 있음
+//    (아이폰은 홈 화면 앱 + iOS 16.4 이상). 켜면 이 기기 구독을 이 기기 세션에 묶어 서버에 저장, 끄면 서버에서만 지움
+//    (브라우저 구독은 남겨 둠 — 같은 기기의 다른 팀 알림이 같이 꺼지지 않게)
+const asApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const pushSupported = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const b64u = (s) => { const b = atob(s.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - (s.length % 4)) % 4)); return Uint8Array.from(b, (c) => c.charCodeAt(0)); };
+async function pushSub() {
+  const reg = await navigator.serviceWorker.getRegistration();
+  return reg ? reg.pushManager.getSubscription() : null;
+}
+async function renderPushBox() {
+  const box = $('pushBox');
+  if (!box) return;
+  let h = '<div class="sec-t">앱 알림 · 이 기기만</div>';
+  if (!asApp()) {
+    h += '<div class="hint" style="margin:0">앱으로 설치해서 열면 새 모임·모임 확정 알림을 받을 수 있어요. 설치는 아래 \'앱 설치 안내\'에서 할 수 있어요.</div>';
+  } else if (!pushSupported()) {
+    h += '<div class="hint" style="margin:0">이 기기는 앱 알림을 지원하지 않아요. 아이폰은 iOS 16.4 이상에서 홈 화면에 추가한 앱으로 열어야 해요.</div>';
+  } else if (Notification.permission === 'denied') {
+    h += '<div class="hint" style="margin:0">알림이 막혀 있어요. 폰(브라우저) 설정에서 MOYEO 알림을 허용한 뒤 다시 열어 주세요.</div>';
+  } else {
+    let on = false;
+    try { const sub = await pushSub(); if (sub) on = (await api('/api/push/status', { endpoint: sub.endpoint })).on; } catch (e) {}
+    h += `<div class="push-row"><span class="push-st ${on ? 'on' : ''}">${on ? '켜짐 · 새 모임·모임 확정 때 알려 드려요' : '꺼짐'}</span>`
+      + `<button class="btn small ${on ? 'ghost' : 'primary'}" data-act="push-toggle" data-on="${on ? 1 : 0}">${on ? '끄기' : '알림 켜기'}</button></div>`
+      + (on ? '<button class="linkbtn push-test" data-act="push-test">시험 알림 보내기</button>' : '');
+  }
+  if ($('pushBox')) $('pushBox').innerHTML = h; // 그 사이 창이 다시 그려졌어도 지금 칸에
+}
+async function pushOn() {
+  await busy(async () => {
+    const perm = await Notification.requestPermission(); // 누른 직후라야 물어봄(먼저 부름)
+    if (perm !== 'granted') { toast('알림이 허용되지 않았어요.'); return; }
+    const st = await api('/api/push/status', { endpoint: '' });
+    if (!st.ready || !st.key) throw new Error('서버에 알림 설정이 아직 없어요.');
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    // 예전 키로 만든 구독이면 새로(키가 다르면 subscribe 가 실패함)
+    if (sub && sub.options && sub.options.applicationServerKey) {
+      const old = new Uint8Array(sub.options.applicationServerKey);
+      const now = b64u(st.key);
+      if (old.length !== now.length || old.some((x, i) => x !== now[i])) { await sub.unsubscribe(); sub = null; }
+    }
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(st.key) });
+    await api('/api/push/subscribe', sub.toJSON());
+    toast('알림을 켰어요. 새 모임·모임 확정 때 알려 드릴게요.');
+  });
+  renderPushBox();
+}
+async function pushOff() {
+  await busy(async () => {
+    const sub = await pushSub();
+    if (sub) await api('/api/push/unsubscribe', { endpoint: sub.endpoint });
+    toast('이 기기 알림을 껐어요.');
+  });
+  renderPushBox();
+}
+async function pushTest() {
+  await busy(async () => {
+    const sub = await pushSub();
+    if (!sub) throw new Error('이 기기는 알림이 꺼져 있어요.');
+    await api('/api/push/test', { endpoint: sub.endpoint });
+    toast('시험 알림을 보냈어요. 곧 알림이 와요.');
+  });
+}
+
+// 자동 새로고침 주기(이 기기만, 사용자 요청 11-27): 다른 팀원이 바꾼 걸 다시 불러오는 간격. 길게 하면 DB 읽기가 줄어듦
+function renderRefreshBox() {
+  const cur = refreshOpt();
+  const last = S.lastLoad ? new Date(S.lastLoad) : null;
+  return '<div class="tbox"><div class="sec-t">자동 새로고침 · 이 기기만</div><div class="themes refresh" role="group" aria-label="자동 새로고침 주기">'
+    + REFRESH.map((o) => `<button class="${o.k === cur.k ? 'on' : ''}" data-act="refresh-every" data-k="${o.k}" aria-pressed="${o.k === cur.k}">${o.label}</button>`).join('')
+    + `</div><div class="refresh-foot"><span class="hint">다른 팀원이 바꾼 내용을 ${cur.ms ? `${cur.label}마다` : '하루 한 번 낮 12시에'} 다시 불러와요.${last ? ` 마지막 ${pad(last.getHours())}:${pad(last.getMinutes())}` : ''}</span>`
+    + '<button class="linkbtn" data-act="refresh-now">지금 불러오기</button></div></div>';
+}
+
+// 기간 범위: 호스트는 시작~끝 달을 고르고, 팀원은 그 범위만 본다
+function monthOptions(sel, extra) {
+  const d = new Date();
+  const list = [];
+  for (let i = -6; i <= 24; i++) {
+    const x = new Date(d.getFullYear(), d.getMonth() + i, 1);
+    list.push(`${x.getFullYear()}-${pad(x.getMonth() + 1)}`);
+  }
+  for (const e of extra) if (e && !list.includes(e)) list.push(e);
+  list.sort();
+  return list.map((ym) => `<option value="${ym}" ${ym === sel ? 'selected' : ''}>${ym.slice(0, 4)}년 ${Number(ym.slice(5))}월</option>`).join('');
+}
+function renderPeriodBox(owner) {
+  const p = per();
+  let h = '<div class="tbox" id="periodBox"><div class="sec-t">기간 범위 · 팀원 모두 이 달들만 넘겨 봐요(모임은 달마다 정해요)</div>';
+  h += `<div class="tname" style="font-size:15.5px"><span>${p ? esc(perLabel(p)) : '정하지 않음 · 어느 달이든 넘겨 볼 수 있어요'}</span></div>`;
+  if (owner) {
+    const cur = `${new Date().getFullYear()}-${pad(new Date().getMonth() + 1)}`;
+    const f = p ? p.from : cur;
+    const t = p ? p.to : cur;
+    h += `<div class="row2" style="margin-top:10px"><select id="perFrom" class="sel">${monthOptions(f, [f, t])}</select><span style="color:var(--ink2)">~</span><select id="perTo" class="sel">${monthOptions(t, [f, t])}</select></div>`
+      + `<div class="actions" style="margin-top:10px">${p ? '<button class="btn ghost small" data-act="period-clear">범위 없애기</button>' : ''}<button class="btn primary small" data-act="period-save">${p ? '범위 바꾸기' : '이 범위로 정하기'}</button></div>`
+      + `<div class="hint" style="margin:10px 0 0">정하면 팀원 모두의 달력이 이 범위로 맞춰지고, 다 같이 되는 날도 이 안에서 찾아요. 한 달만 하려면 같은 달을 두 번 고르세요(최대 12개월).</div>`;
+  } else {
+    h += `<div class="hint" style="margin:8px 0 0">기간 범위는 호스트만 정할 수 있어요.</div>`;
+  }
+  return h + '</div>';
+}
+// 모일 수 있는 날 기준(팀 공통): 호스트는 평일 / 평일 + 주말 / 주말 세그먼트(사용자 요청 11-27), 팀원은 지금 기준만 본다
+function renderWeekendBox(owner) {
+  const mode = dayMode();
+  let h = '<div class="tbox"><div class="sec-t">모일 수 있는 날 기준</div>';
+  if (owner) {
+    h += '<div class="seg3 daymode" role="group" aria-label="모일 수 있는 날 기준">'
+      + DAY_MODES.map((d, i) => `<button class="${mode === i ? 'on' : ''}" data-act="team-daymode" data-mode="${i}" aria-pressed="${mode === i}">${d.seg}</button>`).join('')
+      + `</div><div class="hint" style="margin:8px 0 0">${DAY_MODES[mode].hint} 공휴일은 주말로 쳐요.</div>`;
+  } else {
+    h += `<div class="tname" style="font-size:15.5px"><span>${DAY_MODES[mode].label}</span></div>`
+      + `<div class="hint" style="margin:8px 0 0">모일 수 있는 날 기준은 호스트만 정할 수 있어요.</div>`;
+  }
+  return h + '</div>';
+}
+async function saveDayMode(mode) {
+  if (mode === dayMode()) return;
+  await busy(async () => {
+    const j = await api('/api/team/weekend', { mode });
+    S.team.countWeekend = j.countWeekend;
+    render();
+    renderTeam();
+    toast(`모일 수 있는 날 기준을 '${DAY_MODES[dayMode()].seg}'(으)로 바꿨어요.`);
+  });
+  if ($('teamSheet').classList.contains('show')) renderTeam(); // 실패하면 서버 값으로 되돌림
+}
+
+async function savePeriod(clear) {
+  const from = clear ? null : $('perFrom').value;
+  const to = clear ? null : $('perTo').value;
+  if (!clear && from > to) return toast('시작 달이 끝 달보다 늦어요.');
+  await busy(async () => {
+    const j = await api('/api/team/period', { from, to });
+    S.team.viewFrom = j.viewFrom; S.team.viewTo = j.viewTo;
+    S.range = null;
+    if (j.viewFrom) { S.y = Number(j.viewFrom.slice(0, 4)); S.m = Number(j.viewFrom.slice(5)); } // 기간 첫 달로
+    else { const d = new Date(); S.y = d.getFullYear(); S.m = d.getMonth() + 1; }
+    await load();
+    renderTeam();
+    toast(j.viewFrom ? `기간 범위를 ${perLabel(per())}로 정했어요.` : '기간 범위를 없앴어요. 이제 어느 달이든 넘겨 볼 수 있어요.');
+  });
+}
+
+async function renameTeam() {
+  const name = $('teamRenameIn').value.trim();
+  if (!name) return;
+  await busy(async () => { await api('/api/team/rename', { name }); T.editing = false; await load(); renderTeam(); });
+}
+
+async function copyText(text, msg) {
+  try { await navigator.clipboard.writeText(text); toast(msg); }
+  catch (e) { window.prompt('복사해서 보내 주세요', text); }
+}
+
+// ───────── 팀 만들기·들어가기, 로그인·등록 ─────────
+function useToken(token) { S.token = token; store.set('my_token', token); S.loadedTeam = null; S.setupMode = null; }
+function clearInputs(ids) { ids.forEach((id) => { if ($(id)) $(id).value = ''; }); }
+
+async function createTeam() {
+  const name = $('teamNameIn').value.trim();
+  const code = $('cCodeIn').value.trim();
+  const nick = $('cNickIn').value.trim();
+  if (!name) return $('teamNameIn').focus();
+  if (!code) return $('cCodeIn').focus();
+  if (!nick) return $('cNickIn').focus();
+  await busy(async () => {
+    if (S.token) rememberTeam();
+    const j = await apiWith(null, '/api/team/create', { name, code, nick });
+    useToken(j.token);
+    clearInputs(['teamNameIn', 'cCodeIn', 'cNickIn', 'pinIn']);
+    toast(`'${j.team.name}' 팀을 만들었어요. 팀원들에게 PIN 을 보내 주세요.`);
+    await load();
+    rememberCode(code);
+    openTeam(); // PIN 바로 보여 주기
+  });
+}
+async function joinTeam(pinArg) {
+  const pin = (pinArg || $('pinIn').value).replace(/\D/g, '');
+  if (pin.length !== 6) { toast('PIN 은 숫자 6자리예요.'); return $('pinIn').focus(); }
+  S.urlPin = null; // 초대 PIN 은 이걸로 처리 끝
+  await busy(async () => {
+    if (S.token) rememberTeam(); // 지금 팀은 팀 목록에 그대로 둠
+    const j = await apiWith(null, '/api/team/join', { pin });
+    // 이 기기에서 이미 들어간 팀이면(ID 안 넣고 나온 팀 포함) 새 세션은 버리고 그 팀으로
+    const i = findDeviceTeam(j.team);
+    if (i >= 0) {
+      try { await apiWith(j.token, '/api/team/leave', {}); } catch (e) {}
+      clearInputs(['pinIn']);
+      await openDeviceTeam(i);
+      return;
+    }
+    useToken(j.token);
+    clearInputs(['pinIn']);
+    await load(); // → 내 ID 화면
+  });
+}
+async function login() {
+  const code = $('codeIn').value.trim();
+  if (!code) return $('codeIn').focus();
+  await busy(async () => {
+    const j = await api('/api/me/login', { code });
+    rememberCode(code);
+    clearInputs(['codeIn', 'rCodeIn', 'rNameIn']);
+    toast(`${j.me.name}님, 반가워요.`);
+    await load();
+  });
+}
+async function register() {
+  const code = $('rCodeIn').value.trim();
+  const name = $('rNameIn').value.trim();
+  if (!code) return $('rCodeIn').focus();
+  if (!name) return $('rNameIn').focus();
+  await busy(async () => {
+    const j = await api('/api/me/register', { code, name });
+    rememberCode(code);
+    clearInputs(['codeIn', 'rCodeIn', 'rNameIn']);
+    toast(j.me.isOwner ? `${j.me.name}님이 이 팀의 호스트가 됐어요.` : `${j.me.name}님, 등록됐어요. 날짜를 눌러 안 되는 날을 적어 보세요.`);
+    await load();
+  });
+}
+
+// 확인창
+let askResolve = null;
+function ask(msg, okLabel, danger = true) {
+  hideBusyNow(); // 저장 중에 묻는 창이 뜨면(초대 링크 등) 덮개가 가리지 않게
+  $('askPanel').innerHTML = `<div style="font-size:16px;font-weight:700;margin:4px 0 18px;line-height:1.5">${esc(msg)}</div>`
+    + `<div class="actions"><button class="btn ghost" data-act="ask-no">취소</button><button class="btn ${danger ? 'danger' : 'primary'}" data-act="ask-yes">${esc(okLabel || '확인')}</button></div>`;
+  openSheet('askSheet');
+  return new Promise((res) => { askResolve = res; });
+}
+function answer(v) { closeSheet('askSheet'); if (askResolve) { const r = askResolve; askResolve = null; r(v); } }
+
+// 서버에 저장하는 동안 화면 전체를 반투명하게 덮고 스피너(사용자 요청 11-27).
+// 0.12초 안에 끝나면 안 보이고(깜빡임 방지), 한 번 보이면 0.3초는 유지
+let busyT = null, busyAt = 0;
+function showBusy(on) {
+  const el = $('busyLayer');
+  clearTimeout(busyT);
+  if (on) {
+    busyT = setTimeout(() => { el.hidden = false; busyAt = Date.now(); requestAnimationFrame(() => el.classList.add('show')); }, 120);
+    return;
+  }
+  const left = el.hidden ? 0 : Math.max(0, 300 - (Date.now() - busyAt));
+  busyT = setTimeout(hideBusyNow, left);
+}
+function hideBusyNow() { clearTimeout(busyT); $('busyLayer').classList.remove('show'); $('busyLayer').hidden = true; }
+
+// 진행 중 중복 클릭 막기 + 저장 중 덮개 + 로그인 풀림 처리
+let busyNow = false;
+async function busy(fn) {
+  if (busyNow) return;
+  busyNow = true;
+  const sel = '.panel .btn, .setup .btn';
+  document.querySelectorAll(sel).forEach((b) => (b.disabled = true));
+  showBusy(true);
+  try { await fn(); } catch (e) { if (!handleAuthError(e)) toast(e.message); } finally {
+    busyNow = false;
+    document.querySelectorAll(sel).forEach((b) => (b.disabled = false));
+    showBusy(false);
+  }
+}
+
+let toastT = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ───────── 테마 ─────────
+function applyTheme() {
+  const t = store.get('my_theme', 'auto');
+  if (t === 'auto') document.documentElement.removeAttribute('data-theme');
+  else document.documentElement.setAttribute('data-theme', t);
+  const dark = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+  document.querySelector('meta[name=theme-color]').setAttribute('content', dark ? '#15141F' : '#F4F3FB'); // 알림바 = 바탕색
+}
+
+// ───────── 이벤트 ─────────
+// 장소 링크 아이콘(span role=link)은 키보드 Enter 로도 열리게
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && e.target.dataset && e.target.dataset.act === 'open-url') { e.preventDefault(); e.target.click(); }
+});
+document.addEventListener('click', (e) => {
+  const el = e.target.closest('[data-act]');
+  if (!el) {
+    if (e.target.classList && e.target.classList.contains('sheet')) { // 어두운 배경 누르면 닫기
+      if (e.target.id === 'askSheet') answer(false); else closeSheet(e.target.id);
+    }
+    return;
+  }
+  const act = el.dataset.act;
+  const id = el.dataset.id;
+  switch (act) {
+    case 'day': openDay(el.dataset.date); break;
+    case 'close': closeSheet(el.dataset.sheet); break;
+    case 'kind': D.kind = el.dataset.kind; renderDay(false); break;
+    case 'slot': D.slot = el.dataset.slot; renderDay(false); break;
+    case 'day-form': openDayForm(); break;
+    case 'retry-load': load(); break;
+    case 'save': saveDay(); break;
+    case 'clear': clearDay(); break;
+    case 'members': closeSheet('meSheet'); openMembers(); break;
+    case 'del-member': removeMember(id); break;
+    case 'transfer': transferOwner(id); break;
+    case 'staff-toggle': toggleStaff(id); break;
+    case 'unstaff': unstaff(); break;
+    case 'me-name': E.edit = 'name'; renderMe(); break;
+    case 'me-code': E.edit = 'code'; renderMe(); break;
+    case 'me-cancel': E.edit = null; renderMe(); break;
+    case 'me-name-save': saveMyName(); break;
+    case 'me-code-save': saveMyCode(); break;
+    case 'logout': logout(); break;
+    case 'withdraw': withdraw(); break;
+    case 'filter-all': S.filter.clear(); store.set(filterKey(), []); render(); break;
+    case 'filter':
+      if (S.filter.has(id)) S.filter.delete(id); else S.filter.add(id);
+      store.set(filterKey(), [...S.filter]); render(); break;
+    case 'team-daymode': saveDayMode(Number(el.dataset.mode)); break;
+    case 'meet-more': M2[el.dataset.k] = !M2[el.dataset.k]; renderBoard(); break;
+    case 'meet-sel': S.sel[curYm()] = el.dataset.id; M2.vote = M2.place = false; computePlaceOrder(); renderBoard(); revealTab(); break;
+    case 'meet-new': openMeet('new'); break;
+    case 'meet-edit': openMeet('edit'); break;
+    case 'meet-save': saveMeet(); break;
+    case 'meet-week': { const n = Number(el.dataset.n); if (MS.weeks.has(n)) MS.weeks.delete(n); else MS.weeks.add(n); renderMeetWeeks(); break; }
+    case 'meet-del': deleteMeet(); break;
+    case 'meet-conf': openConfirm(); break;
+    case 'meet-unconf': unconfirmMeet(); break;
+    case 'cf-date': CF.date = el.dataset.c; fixConfTime(); renderConfirm(); break;
+    case 'cf-time': CF.time = el.dataset.c; renderConfirm(); break;
+    case 'cf-place': CF.place = el.dataset.c || null; renderConfirm(); break;
+    case 'cf-save': saveConfirm(); break;
+    case 'vote': toggleVote(el.dataset.k, el.dataset.c); break;
+    case 'place-add': addPlace(); break;
+    case 'place-open': openPlace(); break;
+    case 'place-also': { const id = el.dataset.id; if (PA.has(id)) PA.delete(id); else PA.add(id); renderPlaceAlso(); break; }
+    case 'place-del': deletePlace(el.dataset.id); break;
+    case 'place-edit': openPlaceEdit(el.dataset.id); break;
+    case 'open-url': { const w = window.open(el.dataset.url, '_blank', 'noopener,noreferrer'); if (w) w.opener = null; break; } // 장소 링크 새 탭(투표는 안 눌림)
+    case 'place-del-cur': { const id = PS.id; deletePlace(id).then(() => { if (!S.places.some((x) => x.id === id)) closeSheet('placeSheet'); }); break; }
+    case 'vote-sum': SUM.view = 'chart'; renderSummary(); openSheet('sumSheet'); break;
+    case 'sum-view': SUM.view = el.dataset.v; renderSummary(); break;
+    case 'join': joinTeam(); break;
+    case 'create': createTeam(); break;
+    case 'login': login(); break;
+    case 'register': register(); break;
+    case 'team-rename': T.editing = true; renderTeam(); break;
+    case 'team-rename-cancel': T.editing = false; renderTeam(); break;
+    case 'team-rename-save': renameTeam(); break;
+    case 'copy-pin': copyText(S.team.pin, 'PIN 을 복사했어요.'); break;
+    case 'copy-link': copyText(inviteUrl(), '초대 링크를 복사했어요.'); break;
+    case 'copy-install': copyText(`${location.origin}/install?pin=${S.team.pin}`, '앱 설치 링크를 복사했어요. 팀원에게 보내 주세요.'); break;
+    case 'theme': store.set('my_theme', el.dataset.theme); applyTheme(); renderTeam(); break;
+    case 'refresh-every': store.set('refresh_every', el.dataset.k); renderTeam(); toast(`자동 새로고침을 '${refreshOpt().label}'(으)로 바꿨어요.`); break;
+    case 'refresh-now': load(0, true).then(() => { if ($('teamSheet').classList.contains('show')) renderTeam(); }); break;
+    case 'push-toggle': if (el.dataset.on === '1') pushOff(); else pushOn(); break;
+    case 'push-test': pushTest(); break;
+    case 'period-save': savePeriod(false); break;
+    case 'period-clear': savePeriod(true); break;
+    case 'team-list': S.setupMode = null; goTeamList(); break;
+    case 'setup-mode': setSetupMode(el.dataset.mode); break;
+    case 'team-open': openDeviceTeam(Number(el.dataset.i)); break;
+    case 'team-forget': removeDeviceTeam(Number(el.dataset.i)); break;
+    case 'ask-yes': answer(true); break;
+    case 'ask-no': answer(false); break;
+    // 끝나는 날 선택기
+    case 'pick-toggle':
+      D.pick = !D.pick;
+      if (D.pick) { const e2 = D.end || D.date; D.py = Number(e2.slice(0, 4)); D.pm = Number(e2.slice(5, 7)); }
+      renderDay(false); break;
+    case 'mc-move': {
+      const n = Number(el.dataset.n);
+      let m = D.pm + n, y = D.py;
+      if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; }
+      D.py = y; D.pm = m; renderDay(false); break;
+    }
+    case 'mc-pick': D.end = el.dataset.date; D.pick = false; renderDay(false); break;
+    case 'mc-oneday': D.end = D.date; D.pick = false; renderDay(false); break;
+    case 'mc-close': D.pick = false; renderDay(false); break;
+  }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'pinIn') e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
+});
+document.addEventListener('change', (e) => {
+  if (e.target.id === 'skipIn') { if (D.pick) renderDay(false); else updateRangeHint(); } // 열려 있으면 줄 긋기도 다시
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    if ($('askSheet').classList.contains('show')) return answer(false);
+    for (const id of ['placeSheet', 'sumSheet', 'teamSheet', 'meSheet', 'memSheet', 'daySheet']) if ($(id).classList.contains('show')) return closeSheet(id);
+  }
+  if (e.key !== 'Enter' || e.isComposing) return;
+  const actions = {
+    noteIn: saveDay, pinIn: () => joinTeam(), codeIn: login, rNameIn: register,
+    placeNameIn: addPlace, placeMemoIn: addPlace, meetTitleIn: saveMeet,
+    cNickIn: createTeam, teamRenameIn: renameTeam, meNameIn: saveMyName, meCodeIn: saveMyCode,
+  };
+  const fn = actions[e.target.id];
+  if (fn) fn();
+});
+
+function moveMonth(n) {
+  let m = S.m + n, y = S.y;
+  if (m < 1) { m = 12; y--; }
+  if (m > 12) { m = 1; y++; }
+  const p = per();
+  const ym = `${y}-${pad(m)}`;
+  if (p && n !== 0 && (ym < p.from || ym > p.to)) return; // 호스트가 정한 기간 밖으로는 안 넘김
+  S.y = y; S.m = m; S.range = null;
+  clampMonth();
+  renderCalendar(); renderList();
+  load(0, true); // 새 달 기록을 받는 동안 스피너
+}
+// ── 팀원 칩 줄 넘기기: 터치는 기본 밀기, 마우스는 끌기·휠·화살표. 끌다 놓으면 칩이 눌리지 않게 막음
+const fl = $('filters');
+function updateFilterEdges() {
+  const max = fl.scrollWidth - fl.clientWidth;
+  $('fwrap').classList.toggle('can-l', fl.scrollLeft > 2);
+  $('fwrap').classList.toggle('can-r', fl.scrollLeft < max - 2);
+}
+fl.addEventListener('scroll', updateFilterEdges, { passive: true });
+addEventListener('resize', updateFilterEdges);
+fl.addEventListener('wheel', (e) => {
+  if (fl.scrollWidth <= fl.clientWidth || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+  e.preventDefault();
+  fl.scrollBy({ left: e.deltaY, behavior: 'instant' });
+}, { passive: false });
+let fDrag = null, fMoved = false;
+fl.addEventListener('pointerdown', (e) => {
+  if (e.pointerType !== 'mouse' || e.button !== 0) return;
+  fDrag = { x: e.clientX, left: fl.scrollLeft };
+  fMoved = false;
+});
+addEventListener('pointermove', (e) => {
+  if (!fDrag) return;
+  const dx = e.clientX - fDrag.x;
+  if (!fMoved && Math.abs(dx) > 5) { fMoved = true; fl.classList.add('dragging'); }
+  if (fMoved) fl.scrollLeft = fDrag.left - dx;
+});
+addEventListener('pointerup', () => {
+  if (!fDrag) return;
+  fDrag = null;
+  setTimeout(() => fl.classList.remove('dragging'), 0);
+});
+fl.addEventListener('click', (e) => { if (fMoved) { e.stopPropagation(); e.preventDefault(); fMoved = false; } }, true);
+const fNudge = (dir) => {
+  const left = fl.scrollLeft + dir * fl.clientWidth * 0.7;
+  fl.scrollTo({ left, behavior: document.hidden ? 'instant' : 'smooth' });
+};
+$('fnavL').onclick = () => fNudge(-1);
+$('fnavR').onclick = () => fNudge(1);
+
+$('prevBtn').onclick = () => moveMonth(-1);
+$('nextBtn').onclick = () => moveMonth(1);
+// 달 이동 바가 위에 붙으면 아래 선을 그어 카드와 구분
+const markStuck = () => $('monthBar').classList.toggle('stuck', scrollY > 0 && $('monthBar').getBoundingClientRect().top <= 0.5);
+addEventListener('scroll', markStuck, { passive: true });
+$('todayBtn').onclick = () => {
+  const d = new Date();
+  S.y = d.getFullYear(); S.m = d.getMonth() + 1;
+  S.flashUntil = Date.now() + 1700;
+  moveMonth(0);
+  const cell = document.querySelector('.day.today');
+  if (cell) {
+    const r = cell.getBoundingClientRect();
+    if (r.top < 0 || r.bottom > innerHeight) cell.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+};
+$('meBtn').onclick = openMe;
+$('teamBtn').onclick = openTeam;
+
+// 화면 폭이 바뀌면(칩 개수) 다시 그림
+let rzT = null;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(() => { if (S.phase === 'team') { $('grid').__h = null; renderCalendar(); } }, 150); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme);
+
+// 다른 사람이 적은 것 반영: 팀 설정에서 고른 주기(기본 1분)마다, 화면으로 돌아왔을 때도 그 주기가 지났으면.
+// 하루 = 마지막으로 불러온 뒤 낮 12시를 지났으면. 화면이 안 보이거나 창이 열려 있으면 쉼
+const REFRESH = [
+  { k: '30s', label: '30초', ms: 30e3 }, { k: '1m', label: '1분', ms: 60e3 }, { k: '10m', label: '10분', ms: 600e3 },
+  { k: '30m', label: '30분', ms: 1800e3 }, { k: '1h', label: '1시간', ms: 3600e3 }, { k: 'day', label: '하루(낮 12시)', ms: 0 },
+];
+// 기본은 1분(사용자 요청 11-27, 처음엔 30초) — 직접 고른 적이 있으면 그 값
+const refreshOpt = () => REFRESH.find((o) => o.k === store.get('refresh_every', '1m')) || REFRESH[1];
+function refreshDue() {
+  if (!S.lastLoad) return true;
+  const o = refreshOpt();
+  if (o.ms) return Date.now() - S.lastLoad >= o.ms;
+  const noon = new Date(); noon.setHours(12, 0, 0, 0);
+  if (Date.now() < noon.getTime()) noon.setDate(noon.getDate() - 1); // 아직 낮 12시 전이면 어제 낮 12시 기준
+  return S.lastLoad < noon.getTime();
+}
+const autoReload = () => { if (S.phase === 'team' && !document.hidden && !anySheetOpen() && refreshDue()) load(); };
+setInterval(autoReload, 5000); // 5초마다 '때가 됐나'만 봄(서버엔 안 감)
+document.addEventListener('visibilitychange', autoReload);
+
+$('logo').innerHTML = LOGO_SVG;
+$('heroLogo').innerHTML = LOGO_SVG;
+$('mbLogo').innerHTML = LOGO_SVG;
+$('mbBrand').onclick = () => scrollTo({ top: 0, behavior: document.hidden ? 'instant' : 'smooth' });
+$('loginLogo').innerHTML = LOGO_SVG;
+applyTheme();
+render();
+load();
+/* 체험판: 서비스 워커 없음 */
+</script>
+</body>
+</html>

@@ -109,9 +109,11 @@ export const projects: Project[] = [
 		stack: 'Cloudflare Workers · D1',
 		point: '팀원들이 안 되는 날을 적으면 다 같이 모일 수 있는 날을 찾아 주는 웹앱입니다. 날짜 · 시간대 · 장소 투표까지 화면부터 서버 · DB 를 직접 만들었습니다.',
 		roles: ['기획 · 디자인', '프론트 · 백엔드', '서버리스 배포'],
-		tags: ['side', 'dev'],
+		tags: ['demo', 'side', 'dev'],
 		thumb: 'img/moyeo.jpg',
 		live: 'https://moyeo.youn7084084.workers.dev',
+		// 체험판: 서버(Workers · D1) 대신 브라우저 안에서 같은 worker.js 를 sql.js 로 돌림 — D:\MOYEO 의 portfolio-demo 브랜치, npm run build:demo
+		demo: 'moyeo/',
 		description: '팀원들이 각자 휴가 · 출장 · 교육처럼 안 되는 날을 달력에 적으면, 팀 전체가 모일 수 있는 날을 찾아 주는 웹앱입니다. 모임마다 날짜 · 시간대(점심 · 저녁) · 장소를 투표하고, 확정하면 팀원에게 앱 알림이 갑니다.',
 		caseStudy: {
 			did: [
@@ -126,13 +128,16 @@ export const projects: Project[] = [
 			flow: {
 				title: '직접 써 보기',
 				steps: [
-					'팀을 만들면 6자리 PIN 이 나오고, 팀원은 PIN 으로 들어와 이름과 ID 를 등록합니다',
-					'달력에서 날짜를 눌러 휴가 · 출장 · 교육 같은 안 되는 날을 적습니다',
-					'다 같이 되는 날과 점심만 · 저녁만 되는 날이 달력에 표시됩니다',
-					'모임을 열어 날짜 · 시간대 · 장소를 투표하고, 호스트가 확정합니다'
+					'Try it 을 열면 가상 팀 \'디자인·개발팀\'에 호스트(하늘)로 들어가 있습니다',
+					'달력에서 날짜를 눌러 휴가 · 출장 · 교육 같은 안 되는 날을 적습니다 — 다 같이 되는 날과 점심만 · 저녁만 되는 날이 달력에 표시됩니다',
+					'모임 정하기에서 날짜 · 시간대 · 장소를 투표하고, 호스트로서 모임을 확정합니다',
+					'실제 서비스에서는 팀을 만들면 6자리 PIN 이 나오고, 팀원은 PIN 으로 들어와 이름과 ID 를 등록합니다'
 				],
-				links: [{ label: 'MOYEO 열기', href: 'https://moyeo.youn7084084.workers.dev' }],
-				note: '실제로 배포된 서비스라, 열어서 만든 팀은 실제 서버에 저장됩니다. 아래 화면의 팀 · 이름 · 일정은 모두 가상 데이터입니다.'
+				links: [
+					{ label: '체험 화면 열기', href: 'moyeo/' },
+					{ label: '실제 서비스 (Live)', href: 'https://moyeo.youn7084084.workers.dev' }
+				],
+				note: 'Try it 은 서버 대신 브라우저 안에서 같은 서버 코드를 돌리는 체험판이라, 남긴 데이터는 지금 쓰는 브라우저에만 저장되고 앱 알림은 빠져 있습니다. 실제 서비스(Live)에서 만든 팀은 실제 서버에 저장됩니다. 팀 · 이름 · 일정은 모두 가상 데이터입니다.'
 			},
 			shots: [
 				{ src: 'case/moyeo-board.jpg', caption: '모임 정하기 — 날짜 · 시간대 · 장소 투표와 지금 가장 유력한 안' },
