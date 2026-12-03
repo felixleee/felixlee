@@ -62,6 +62,85 @@ export const FILTERS: { key: FilterKey | 'all'; label: string }[] = [
 
 export const projects: Project[] = [
 	{
+		slug: 'cad-label-system',
+		title: 'CAD 라벨링',
+		date: '2026.11',
+		category: 'CAD 도면 라벨링 · 부품 검사',
+		format: 'PC',
+		stack: 'React · TypeScript · dxf-viewer',
+		point: 'CAD 도면을 브라우저에서 열어 설비 · 구역에 라벨을 달고, 부품 도면은 치수를 눌러 검사기준표를 만드는 웹앱입니다.',
+		roles: ['라이브러리 검토 · 설계', '프론트 개발', 'DWG 변환 서버'],
+		tags: ['demo', 'dev'],
+		thumb: 'img/cad-label.jpg',
+		demo: 'cad-label-system/#/start',
+		description: 'CAD 도면에 설비 · 카메라 · 센서 · 구역 같은 라벨을 얹어 위치 정보를 정리하는 파일럿입니다. DXF 는 서버 없이 브라우저만으로 열고 라벨은 브라우저(IndexedDB)에 저장하며, DWG 는 .NET 변환 서버(ACadSharp)를 거쳐 엽니다. 부품 도면에서는 치수를 눌러 검사 풍선을 달면 기준값 · 공차를 읽어 검사기준표와 측정 기록을 만듭니다.',
+		caseStudy: {
+			did: [
+				'2D 도면 라이브러리 비교와 설계 — 포맷별 그리기 엔진 · DWG 읽는 경로 · 좌표계 · 데이터 모델',
+				'DXF 뷰어 위의 점 · 사각형 · 다각형 라벨, 속성 · 분류 관리, 검색, 실행 취소',
+				'레이어 · 블록 · 글자 묶음별로 켜고 끄기, 요소 골라 숨기기, 미니맵',
+				'라벨 내보내기 — JSON · CSV · 라벨 DXF, 원본 위에 라벨을 얹은 DXF',
+				'DWG 를 바로 올리는 .NET 변환 서버 (뷰어가 못 그리는 지시선 · 다중선 · 표를 풀어 넣기)',
+				'부품 도면 검사 — 치수를 눌러 풍선, 기준값 · 공차 읽기, 검사기준표 · 측정 기록 · CSV',
+				'38MB 도면을 약 2.9초에 열고, 라벨 1,000개를 얹어도 화면 이동이 끊기지 않게'
+			],
+			flow: {
+				steps: [
+					'공장 배치도(샘플)에 미리 달아 둔 설비 · 카메라 · 구역 라벨을 눌러 속성을 봅니다',
+					'도구막대에서 점 · 사각형 · 다각형을 골라 도면을 누르면 새 라벨이 생깁니다',
+					'왼쪽 레이어 패널에서 레이어와 묶음을 켜고 끄며 도면을 정리합니다',
+					'도면 탭에서 부품 도면(샘플)을 열고, 검사 항목(B) 도구로 치수를 누르면 풍선과 검사기준표가 만들어집니다'
+				],
+				links: [{ label: 'CAD 라벨링 열기', href: 'cad-label-system/#/start' }],
+				note: '도면은 모두 직접 만든 샘플이고, 라벨은 지금 쓰는 브라우저에만 저장됩니다. 체험판에는 변환 서버가 없어 DWG 올리기와 원본+라벨 DXF 는 빠져 있습니다.'
+			},
+			shots: [
+				{ src: 'case/cad-labels.jpg', caption: '공장 배치도 — 설비 · 카메라 · 구역 라벨과 속성' },
+				{ src: 'case/cad-inspect.jpg', caption: '부품 도면 — 치수를 눌러 만든 검사 풍선과 검사기준표' }
+			]
+		}
+	},
+	{
+		slug: 'moyeo',
+		title: 'MOYEO',
+		date: '2026.11',
+		category: '팀 모임 날짜 찾기',
+		format: '웹앱',
+		stack: 'Cloudflare Workers · D1',
+		point: '팀원들이 안 되는 날을 적으면 다 같이 모일 수 있는 날을 찾아 주는 웹앱입니다. 날짜 · 시간대 · 장소 투표까지 화면부터 서버 · DB 를 직접 만들었습니다.',
+		roles: ['기획 · 디자인', '프론트 · 백엔드', '서버리스 배포'],
+		tags: ['side', 'dev'],
+		thumb: 'img/moyeo.jpg',
+		live: 'https://moyeo.youn7084084.workers.dev',
+		description: '팀원들이 각자 휴가 · 출장 · 교육처럼 안 되는 날을 달력에 적으면, 팀 전체가 모일 수 있는 날을 찾아 주는 웹앱입니다. 모임마다 날짜 · 시간대(점심 · 저녁) · 장소를 투표하고, 확정하면 팀원에게 앱 알림이 갑니다.',
+		caseStudy: {
+			did: [
+				'프레임워크 없는 단일 파일 화면 (HTML · CSS · JS)',
+				'Workers API 와 D1(SQLite) 스키마 설계 — 팀 · 팀원 · 안 되는 날 · 모임 · 투표 · 장소',
+				'6자리 팀 PIN 으로 들어오고, 팀 안에서는 각자 정한 ID 로 로그인 (ID 는 해시로만 저장)',
+				'안 되는 날은 종일 · 점심만 · 저녁만으로 — 반차 · 외근이면 모임에 빠지는 쪽만 적기',
+				'모임별 날짜 · 시간대 · 장소 투표, 가장 유력한 안과 투표 완료 인원 표시, 확정',
+				'호스트 · 스태프 권한과 기간 범위 · 주말 포함 같은 팀 설정',
+				'PWA · 웹 푸시 알림 (새 모임 · 모임 확정)'
+			],
+			flow: {
+				title: '직접 써 보기',
+				steps: [
+					'팀을 만들면 6자리 PIN 이 나오고, 팀원은 PIN 으로 들어와 이름과 ID 를 등록합니다',
+					'달력에서 날짜를 눌러 휴가 · 출장 · 교육 같은 안 되는 날을 적습니다',
+					'다 같이 되는 날과 점심만 · 저녁만 되는 날이 달력에 표시됩니다',
+					'모임을 열어 날짜 · 시간대 · 장소를 투표하고, 호스트가 확정합니다'
+				],
+				links: [{ label: 'MOYEO 열기', href: 'https://moyeo.youn7084084.workers.dev' }],
+				note: '실제로 배포된 서비스라, 열어서 만든 팀은 실제 서버에 저장됩니다. 아래 화면의 팀 · 이름 · 일정은 모두 가상 데이터입니다.'
+			},
+			shots: [
+				{ src: 'case/moyeo-board.jpg', caption: '모임 정하기 — 날짜 · 시간대 · 장소 투표와 지금 가장 유력한 안' },
+				{ src: 'case/moyeo-day.jpg', caption: '날짜를 누르면 그날 안 되는 사람을 보고 내 일정을 적습니다' }
+			]
+		}
+	},
+	{
 		slug: 'mdeautify',
 		title: 'MDeautify',
 		date: '2026.07',
@@ -545,5 +624,5 @@ export const formatLabel = (p: Project) => {
 	if (p.format === 'PC') return 'PC 전용';
 	if (p.format === '반응형' || p.format === '적응형') return `${p.format} 웹`;
 	if (p.format === '데스크톱 앱') return 'Windows 데스크톱 앱';
-	return '웹 · 데스크톱 앱 창';
+	return p.download ? '웹 · 데스크톱 앱 창' : '웹앱 (PWA)'; // exe 앱 창이 있는 건 WHOSCOFFEE, 없는 건 홈 화면 설치형(MOYEO)
 };
