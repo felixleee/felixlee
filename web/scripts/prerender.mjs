@@ -10,15 +10,37 @@ const { render, routes } = await import(pathToFileURL(path.join(webDir, 'dist/se
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
+/** 사이트 주소 (끝 '/' 포함) — 공유 · 검색엔진용 절대 주소 */
+const SITE = 'https://felixleee.github.io/felixlee/';
+
+/** 경로별 공유 썸네일 — og/<슬러그>.jpg 가 있으면 그것, 없으면 메인 것 (npm run og 로 만듦) */
+function ogImage(url) {
+	const slug = url.match(/^\/projects\/([^/]+)/)?.[1];
+	return slug && fs.existsSync(path.join(clientDir, 'og', `${slug}.jpg`)) ? `og/${slug}.jpg` : 'og/home.jpg';
+}
+
 function page(url) {
 	const { html, head } = render(url);
 	if (!template.includes('<!--app-html-->')) throw new Error('템플릿에 <!--app-html--> 이 없어요');
-	return template
-		.replace('<!--app-html-->', html)
-		.replace(/<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`)
-		.replace(/(<meta name="description" content=")[^"]*(")/, `$1${esc(head.description)}$2`)
-		.replace(/(<meta property="og:title" content=")[^"]*(")/, `$1${esc(head.title)}$2`)
-		.replace(/(<meta property="og:description" content=")[^"]*(")/, `$1${esc(head.description)}$2`);
+	const pageUrl = SITE + (url === '/' ? '' : url.slice(1) + '/');
+	const meta = (attr, key, value) => [new RegExp(`(<meta ${attr}="${key}" content=")[^"]*(")`), `$1${esc(value)}$2`];
+	const swaps = [
+		[/<title>[^<]*<\/title>/, `<title>${esc(head.title)}</title>`],
+		meta('name', 'description', head.description),
+		meta('property', 'og:title', head.title),
+		meta('property', 'og:description', head.description),
+		meta('property', 'og:image:alt', head.title),
+		meta('property', 'og:image', SITE + ogImage(url)),
+		meta('property', 'og:url', pageUrl),
+		[/(<link rel="canonical" href=")[^"]*(")/, `$1${esc(pageUrl)}$2`]
+	];
+	let out = template.replace('<!--app-html-->', html);
+	for (const [re, to] of swaps) {
+		if (!re.test(out)) throw new Error('템플릿에 없는 태그: ' + re);
+		out = out.replace(re, to);
+	}
+	// 404 는 검색엔진에 주소를 알리지 않음
+	return url === '/404' ? out.replace(/\s*<link rel="canonical"[^>]*>/, '').replace(/\s*<meta property="og:url"[^>]*>/, '') : out;
 }
 
 let n = 0;

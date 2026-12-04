@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+	<!-- jaeyoun.lee 의 'j.' : 버터 바탕 + 브라운 글자 (사이트 accent · accent-ink 색) -->
+	<rect width="64" height="64" rx="15" fill="#ffe98a"/>
+	<circle cx="30" cy="15.5" r="5" fill="#3b302e"/>
+	<path d="M30 26.5V43.5Q30 53.5 19.5 53.5" fill="none" stroke="#3b302e" stroke-width="8.5" stroke-linecap="round"/>
+	<circle cx="44.5" cy="48" r="5.5" fill="#3b302e"/>
+</svg>

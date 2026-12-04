@@ -4,11 +4,24 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>이재윤 · Front-end Developer &amp; UX/UI Designer</title>
-	<!-- description · og:description 은 빌드 때 prerender 가 경로마다 채운다 (프로젝트 · Try it 개수는 projects.ts 에서 자동 계산) -->
+	<!-- description · og:* · canonical 은 빌드 때 prerender 가 경로마다 채운다 (프로젝트 · Try it 개수는 projects.ts 에서 자동 계산)
+	     공유 썸네일 og/*.jpg 와 favicon PNG 는 npm run og 로 만든다 -->
 	<meta name="description" content="디자인부터 프론트 개발까지 — 웹 퍼블리셔·프론트엔드 개발자 이재윤의 포트폴리오.">
+	<link rel="canonical" href="https://felixleee.github.io/felixlee/">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="이재윤 포트폴리오">
+	<meta property="og:locale" content="ko_KR">
+	<meta property="og:url" content="https://felixleee.github.io/felixlee/">
 	<meta property="og:title" content="이재윤 · Front-end Developer &amp; UX/UI Designer">
 	<meta property="og:description" content="디자인부터 프론트 개발까지 — 웹 퍼블리셔·프론트엔드 개발자 이재윤의 포트폴리오.">
-	<meta property="og:image" content="https://felixleee.github.io/felixlee/img/toadmin.jpg">
+	<meta property="og:image" content="https://felixleee.github.io/felixlee/og/home.jpg">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="이재윤 포트폴리오">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+	<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+	<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 	<meta name="theme-color" content="#161412">
 	<script>
 		// 저장된 테마를 그리기 전에 적용 (깜빡임 방지)
