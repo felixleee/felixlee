@@ -62,6 +62,47 @@ export const FILTERS: { key: FilterKey | 'all'; label: string }[] = [
 
 export const projects: Project[] = [
 	{
+		slug: 'weather-webgl',
+		title: 'On-Haneul',
+		date: '2026.12',
+		category: '기상 · 대기 환경 지도',
+		format: 'PC',
+		stack: 'WebGL2 · TypeScript · React',
+		point: '공공 기상자료를 바람 입자 · 색 격자로 그리는 기상 지도입니다. 지도 엔진을 라이브러리 없이 WebGL2 로 직접 만들고, 실행 중 외부 요청 없이 돌아가게 했습니다.',
+		roles: ['기술 검토 · 설계', 'WebGL2 지도 엔진', '자료 수집 · 정적 배포'],
+		tags: ['dev'],
+		thumb: 'img/weather-webgl.jpg',
+		// 정적판(npm run static:build)을 Cloudflare Workers 에 올린 공개 주소 — frame-ancestors 'self' 라 창 안 미리보기는 없음
+		live: 'https://on-haneul.youn7084084.workers.dev',
+		description: '환경 모니터링 화면에 들어갈 기상 지도를 외부 지도 · API · CDN 없이 만들 수 있는지 확인한 기술 검증 파일럿입니다. 미국 기상청 GFS 예보 자료를 직접 받아 풀고, 바람 · 기온 · 강수 같은 기상 요소를 고도별로 WebGL2 로 그립니다. 대기질 측정소와 사업장은 모의 자료로, 그 위에 궤적 · 확산 계산을 얹었습니다.',
+		caseStudy: {
+			did: [
+				'라이브러리 없는 WebGL2 지도 엔진 — 바람 입자, 색 격자, 등치선, 해안선 · 행정구역 바탕지도',
+				'GFS 예보 자료(GRIB2) 디코더를 직접 구현해 받기 · 변환, 발표 일정에 맞춘 자동 동기화',
+				'고도(기압면) 사이 보간, 지점 예보, 선을 그어 보는 거리 × 고도 단면',
+				'측정소 값 보간(IDW), 역추적 · 정추적 궤적, 입자로 계산하는 확산 농도 면',
+				'1 · 2 · 4칸 분할 화면 — 칸마다 다른 요소 · 고도, 같은 시간으로 함께 재생',
+				'남한 시군구 · 읍면동 경계와 이름 4,800여 곳, 확대 13단계까지',
+				'서버 없는 정적판 — 지점 예보 · 궤적 · 확산을 서버와 같은 코드로 브라우저가 계산'
+			],
+			flow: {
+				title: '직접 써 보기',
+				steps: [
+					'오른쪽 위에서 바람 · 기온 · 습도 · 강수 같은 요소를 바꾸고, 그 아래 슬라이더로 고도(기압면)를 고릅니다',
+					'아래 타임라인의 재생을 누르면 앞으로 5일 동안의 예보가 시간대로 움직입니다',
+					'지도를 누르면 그 지점의 값이 나오고, 지점 예보 · 역추적 · 정추적 · 확산을 볼 수 있습니다',
+					'오른쪽 위 1 · 2 · 4칸 버튼으로 화면을 나눠 요소 · 고도를 칸마다 따로 봅니다'
+				],
+				links: [{ label: 'On-Haneul 열기 (Live)', href: 'https://on-haneul.youn7084084.workers.dev' }],
+				note: '기상 자료는 공개된 GFS 예보이고, 대기질 측정소 · 사업장은 모두 모의 자료입니다. 공개 주소는 서버 없이 올린 정적판이라 새 예보를 자동으로 받지는 않습니다.'
+			},
+			shots: [
+				{ src: 'case/weather-split.jpg', caption: '4칸 분할 — 지면 바람 · 850hPa 바람 · 기온 · 해면기압을 같은 시간으로' },
+				{ src: 'case/weather-spread.jpg', caption: '지도를 눌러 본 확산 — 입자가 퍼진 정도와 주변 가상 사업장' }
+			]
+		}
+	},
+	{
 		slug: 'cad-label-system',
 		title: 'CAD 라벨링',
 		date: '2026.11',

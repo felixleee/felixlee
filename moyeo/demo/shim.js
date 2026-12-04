@@ -2,7 +2,10 @@
 // - 화면(index.html)이 부르는 /api/* 를 가로채 worker 에 넘기고, D1 자리에는 sql.js(브라우저 SQLite)를 끼운다
 // - 데이터는 이 브라우저의 IndexedDB 에만. 처음 열면 가상 팀(demo/seed.js)을 만들고 그 팀 호스트로 들어가 있다
 // - 앱 알림(웹 푸시) · 홈 화면 설치는 실제 서버가 있어야 해서 체험판에서는 뺀다 (demo/build.mjs)
+// - /api 요청은 Service Worker(MSW)를 거쳐 응답한다 → DevTools Network 탭에 실제 요청 · 응답처럼 찍힘.
+//   Service Worker 를 못 쓰면(강력 새로 고침 · 막힌 브라우저) 화면 안에서 바로 응답한다 (Network 탭에는 안 찍힘)
 // 페이지 스크립트보다 먼저, 일반 스크립트로 읽혀야 한다 — 첫 /api 요청 전에 fetch 를 바꿔 두려고.
+// 체험판 빌드에만 들어가는 파일 — 실제 서비스(src/ · public/)는 이 파일을 읽지 않는다.
 (() => {
   const HERE = new URL('.', document.currentScript.src); // …/demo/
   const IDB = 'moyeo-demo';
@@ -90,7 +93,9 @@
     const persist = () => { clearTimeout(timer); timer = setTimeout(() => save(db.export()), 150); };
     const env = { DB: makeD1(db, persist) }; // VAPID 키가 없으니 worker 가 알림 보내기를 건너뜀
     const worker = (await import(new URL('worker.js', HERE).href)).default;
-    const call = (path, init) => worker.fetch(new Request(new URL(path, location.origin).href, init), env, { waitUntil() {} });
+    /** 요청 하나를 브라우저 안에서 실제 서버 코드로 처리 (MSW 핸들러 · 시드 · Service Worker 없을 때 공용) */
+    const handle = (req) => worker.fetch(req, env, { waitUntil() {} });
+    const call = (path, init) => handle(new Request(new URL(path, location.origin).href, init));
     if (fresh) {
       db.exec(await (await fetch(new URL('schema.sql', HERE))).text());
       const { seedDemo } = await import(new URL('seed.js', HERE).href);
@@ -99,15 +104,52 @@
       await save(db.export());
       ls.set(SEEDED, '1');
     }
-    return call;
+    // 가상 팀을 만드는 요청(시드)은 화면 안에서 끝냈고, 이제부터 화면이 보내는 요청만 Service Worker 로
+    return { call, viaSW: await startMsw(handle) };
   })();
+
+  // ── Service Worker(MSW): 페이지가 진짜로 보낸 /api 요청을 받아 handle() 의 응답을 돌려준다
+  //    등록 범위는 체험판 폴더(…/moyeo/)뿐 — 포트폴리오의 다른 화면 · 실제 서비스 주소와는 상관없음
+  async function startMsw(handle) {
+    const M = window.MoyeoMsw; // demo/msw.js (build.mjs 가 msw 에서 setupWorker · http 만 묶음)
+    if (!M || !('serviceWorker' in navigator)) return false;
+    const within = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(false), ms))]);
+    try {
+      const sw = M.setupWorker(M.http.all('/api/*', ({ request }) => handle(request)));
+      const started = await within(
+        sw.start({ serviceWorker: { url: new URL('../mockServiceWorker.js', HERE).pathname }, quiet: true, onUnhandledRequest: 'bypass' }).then(() => true),
+        5000
+      );
+      if (!started) return false;
+      // 처음 열 때는 등록 직후 이 페이지를 넘겨받기까지 잠깐 걸린다
+      if (!navigator.serviceWorker.controller) {
+        await within(new Promise((r) => navigator.serviceWorker.addEventListener('controllerchange', () => r(true), { once: true })), 1500);
+      }
+      return !!navigator.serviceWorker.controller;
+    } catch (e) {
+      return false;
+    }
+  }
 
   // ── /api/* 만 가로챔 (나머지는 그대로)
   const realFetch = window.fetch.bind(window);
   window.fetch = async (input, init) => {
     const url = new URL(typeof input === 'string' ? input : input.url, location.href);
     if (url.origin !== location.origin || !url.pathname.startsWith('/api/')) return realFetch(input, init);
-    const call = await ready;
+    const { call, viaSW } = await ready;
+    // Service Worker 가 있으면 진짜로 보낸다 (Network 탭에 찍힘), 없으면 화면 안에서 바로
+    if (viaSW) {
+      try {
+        const res = await realFetch(input, init);
+        // 브라우저가 Service Worker 를 멈췄다 다시 띄우면 이 페이지를 잊어 요청이 진짜 서버(GitHub Pages → 404 HTML)로 감
+        // (worker.js 의 응답은 오류도 JSON 이라, JSON 이 아닌 404 는 진짜 서버에서 온 것)
+        if (!(res.status === 404 && !/json/.test(res.headers.get('content-type') || ''))) return res;
+      } catch (e) {
+        if (e && e.name === 'AbortError') throw e;
+      }
+      // → 다시 알려 두고(MSW 워커의 MOCK_ACTIVATE) 이번 요청만 화면 안에서 응답
+      navigator.serviceWorker.controller?.postMessage('MOCK_ACTIVATE');
+    }
     return call(url.pathname + url.search, init);
   };
 
