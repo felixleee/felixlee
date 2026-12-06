@@ -74,6 +74,7 @@ function GapReveal() {
 			set('--iy', `${20 * (1 - it)}px`);
 			set('--hh', `${hh}px`);
 			set('--fade', String(fade));
+			set('--cue', String(1 - seg(p, 0, 0.06)));
 			// 버터 위 브라운 → 페이지 글자색 (테마를 바꿔도 맞게 매번 읽음)
 			const cs = getComputedStyle(sec);
 			const from = rgb(cs.getPropertyValue('--gr-ink'));
@@ -106,6 +107,11 @@ function GapReveal() {
 				</p>
 				<p className="gr-word gr-r" aria-hidden="true">
 					{g.right}
+				</p>
+				{/* 아래로 내려 보라는 표시 — 상자가 자라기 시작하면 사라짐(--cue) */}
+				<p className="gr-cue" aria-hidden="true">
+					<span>스크롤해서 이어 보기</span>
+					<i />
 				</p>
 				<div className="gr-box">
 					<div className="gr-inner">
