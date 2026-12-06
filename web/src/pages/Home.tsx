@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type CSSProperties } from 'react';
 import BlurText from '../components/BlurText';
 import GapReveal from '../components/GapReveal';
-import StackMarquee from '../components/StackMarquee';
 import ProjectCard from '../components/ProjectCard';
 import RollText from '../components/RollText';
 import SectionRail from '../components/SectionRail';
@@ -265,7 +264,6 @@ export default function Home() {
 					document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
 				}}
 			/>
-			<StackMarquee />
 			<GapReveal />
 			<Projects filter={filter} onChange={change} />
 			<About />

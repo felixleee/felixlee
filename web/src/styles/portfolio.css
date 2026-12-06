@@ -458,24 +458,6 @@ html.intro .hero h1 > em.h-line {
 }
 @keyframes cue-wheel { 0% { opacity: 0; transform: translateY(-3px); } 40% { opacity: 1; } 100% { opacity: 0; transform: translateY(8px); } }
 
-/* ---------- How I work 아래 기술 띠 (StackMarquee) ---------- */
-.mq {
-	position: relative; z-index: 2; overflow: hidden; margin-top: 56px; padding: 22px 0;
-	border-block: 1px solid var(--line);
-	/* 양 끝을 흐리게 — 왼쪽 구간 표시(.rail)와도 겹쳐 보이지 않게 */
-	mask-image: linear-gradient(90deg, transparent, #000 9%, #000 91%, transparent);
-}
-.mq-track { display: flex; width: max-content; animation: mq-flow 60s linear infinite; }
-.mq:hover .mq-track { animation-play-state: paused; }
-.mq-row { display: flex; list-style: none; margin: 0; padding: 0; }
-.mq-row li {
-	display: flex; align-items: center; white-space: nowrap;
-	font-size: clamp(18px, 2.1vw, 28px); font-weight: 700; letter-spacing: -0.02em; color: var(--sub);
-}
-.mq-row li.is-em { color: var(--accent-text); }
-.mq-row li::after { content: '✦'; margin: 0 clamp(22px, 2.6vw, 40px); font-size: .6em; color: var(--line); }
-@keyframes mq-flow { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .mq-track { animation: none; } }
 :root[data-theme="light"] .gap-reveal { --gr-box: #ffe27a; } /* 밝은 바탕에서도 상자가 보이게 진한 버터 */
 .gr-stage { position: sticky; top: 0; height: 100vh; overflow: hidden; }
 .gr-word {
