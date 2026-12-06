@@ -1,0 +1,1 @@
+import{d as s,o as a,c as r,u as t,i as p,D as l}from"./index-XdCxexrM.js";const _=s({__name:"EditButton",props:{column:{},rowData:{}},emits:["click"],setup(n,{emit:e}){const c=n,i=e;return(m,o)=>(a(),r(t(l),{icon:t(p)("ico_edit.png"),stylingMode:"text",onClick:o[0]||(o[0]=u=>i("click",c.rowData))},null,8,["icon"]))}});export{_};

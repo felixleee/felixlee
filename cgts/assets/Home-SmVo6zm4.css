@@ -1,0 +1,1 @@
+.home-content{display:flex;justify-content:center;align-items:center;width:100%;height:100%}.home-content .banner-wrap{display:flex;align-items:flex-end;justify-content:center;flex-direction:column;gap:3px;width:50%}.home-content .banner-wrap img{width:100%;height:auto}.home-content .banner-wrap span{text-align:right;opacity:.8}

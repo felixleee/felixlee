@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- 위쪽 막대의 앱 아이콘과 같은 모양 — 브랜드색 네모(32px, 모서리 8px) 안에 흰 layers 아이콘(18px) -->
+  <rect width="32" height="32" rx="8" fill="#2453c7"/>
+  <g transform="translate(7 7) scale(0.75)" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 3 3 7.5l9 4.5 9-4.5L12 3Z"/>
+    <path d="m3 12 9 4.5 9-4.5"/>
+    <path d="m3 16.5 9 4.5 9-4.5"/>
+  </g>
+</svg>
