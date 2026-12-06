@@ -150,5 +150,10 @@ try {
 } finally {
 	ws.close();
 	proc.kill();
-	setTimeout(() => fs.rmSync(profileDir, { recursive: true, force: true }), 500);
+	// Edge 가 늦게 닫히면 임시 프로필을 못 지움 — 몇 번 더 시도하고, 그래도 안 되면 그냥 둠(OS 임시 폴더)
+	setTimeout(() => {
+		try {
+			fs.rmSync(profileDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
+		} catch {}
+	}, 500);
 }
