@@ -103,17 +103,17 @@ export const projects: Project[] = [
 		}
 	},
 	{
-		slug: 'archive-link',
-		title: 'Archive Link',
+		slug: 'arc',
+		title: '파일 보관·복원 플랫폼',
 		date: '2026.11',
-		category: '파일 보관 · 복원 플랫폼',
+		category: '스토리지 계층화 · 결재 복원',
 		format: 'PC',
 		stack: 'React 19 · TypeScript · elkjs',
 		point: '오래된 공유 드라이브 파일을 값싼 보관 저장소로 옮기고 원래 자리에 바로가기를 남겨, 필요할 때 결재를 거쳐 되돌려 받는 웹입니다.',
 		roles: ['화면 설계 · 디자인', '프론트 개발', '다국어(한국어 · 영어)'],
 		tags: ['demo', 'dev', 'admin'],
-		thumb: 'img/archive-link.jpg',
-		demo: 'archive-link/',
+		thumb: 'img/arc.jpg',
+		demo: 'arc/',
 		description: '공유 드라이브에서 오래된 파일을 보관 계층으로 옮기고 원래 폴더에는 바로가기(.url)만 남기는 스토리지 계층화 플랫폼의 웹 화면입니다. 임직원은 바로가기를 눌러 복원을 요청하고 결재가 나면 파일이 원래 폴더로 돌아오며, 관리자는 이관 회차 · 바로가기 생성 · 복원 작업을 대시보드에서 살핍니다. 조직 개편에 따라 바뀐 부서 이력을 계보도로 그립니다.',
 		caseStudy: {
 			did: [
@@ -131,12 +131,12 @@ export const projects: Project[] = [
 					'복원 요청에서 대기 → 진행 중 → 완료로 바뀌는 것을 봅니다 (약 40초)',
 					'인프라 관리자 역할로 들어가 대시보드와 부서 계보도를 봅니다'
 				],
-				links: [{ label: 'Archive Link 열기', href: 'archive-link/' }],
+				links: [{ label: '파일 보관·복원 플랫폼 열기', href: 'arc/' }],
 				note: '회사 · 부서 · 사람 · 파일은 모두 지어낸 가상 데이터이고, 바꾼 내용은 지금 쓰는 브라우저에만 저장됩니다. 복원에 걸리는 시간은 체험판에서 짧게 줄였습니다.'
 			},
 			shots: [
-				{ src: 'case/archive-restore.jpg', caption: '결재 요청 — 바로가기로 담은 보관 파일과 사유' },
-				{ src: 'case/archive-lineage.jpg', caption: '부서 계보도 — 연도별 신설 · 통합 · 분리 · 이름 변경' }
+				{ src: 'case/arc-restore.jpg', caption: '결재 요청 — 바로가기로 담은 보관 파일과 사유' },
+				{ src: 'case/arc-lineage.jpg', caption: '부서 계보도 — 연도별 신설 · 통합 · 분리 · 이름 변경' }
 			]
 		}
 	},
@@ -224,19 +224,19 @@ export const projects: Project[] = [
 			]
 		}
 	},
-	// 회사 업무 시스템 4개(MCP · GWM · Archive Link · MAP) — 체험판은 회사 흔적을 뺀 별도 복사본(D:\toy\company-demo)의 빌드. 데이터 · 회사 · 사람은 모두 가상
+	// 회사 업무 시스템 4개(QDP · GWM · ARC · VMS — 원래 이름 대신 가제) — 체험판은 회사 흔적을 뺀 별도 복사본(D:\toy\company-demo)의 빌드. 데이터 · 회사 · 사람은 모두 가상
 	{
-		slug: 'mcp-web',
-		title: 'MCP Web',
+		slug: 'qdp',
+		title: '품질 데이터 플랫폼',
 		date: '2026.10',
-		category: '품질 데이터 플랫폼',
+		category: '협력사 수입검사 · 품질 분석',
 		format: 'PC',
 		stack: 'React · DevExtreme · Recoil',
 		point: '협력사가 올린 수입검사 결과(접촉식 측정 · 비전 검사)를 한곳에 모아, 불량률 알람과 파레토 · 관리도 차트로 품질을 살피는 제조 현장 웹입니다.',
 		roles: ['화면 설계', '프론트 개발', '운영 · 유지보수'],
 		tags: ['demo', 'dev', 'admin'],
-		thumb: 'img/mcp-web.jpg',
-		demo: 'mcp-web/',
+		thumb: 'img/qdp.jpg',
+		demo: 'qdp/',
 		description: '협력사가 보낸 수입검사 데이터를 공장 · 협력사 · 설비 · 품번별로 모아 보는 웹 플랫폼입니다. 불량률이 기준을 넘으면 알람을 띄우고, 결과 추이 · 정상품 추이를 파레토 · P 관리도 · I-MR 관리도로 보여 줍니다. NG 결과 정정과 비전 검사 모델 배포, 검사 기준 정보 관리까지 한 화면 틀(MDI 탭) 안에서 다룹니다.',
 		caseStudy: {
 			did: [
@@ -254,27 +254,27 @@ export const projects: Project[] = [
 					'정상품 추이에서 품목을 골라 I-MR 관리도를 봅니다',
 					'검사 결과 정정에서 정정값과 사유를 넣고 저장합니다'
 				],
-				links: [{ label: 'MCP Web 열기', href: 'mcp-web/' }],
+				links: [{ label: '품질 데이터 플랫폼 열기', href: 'qdp/' }],
 				note: '회사 · 협력사 · 품번 · 사람은 모두 지어낸 가상 데이터이고, 바꾼 내용은 지금 쓰는 브라우저에만 저장됩니다. 체험판은 UI 라이브러리(DevExtreme) 라이선스 키 없이 빌드해 위쪽에 평가판 안내가 보입니다.'
 			},
 			shots: [
-				{ src: 'case/mcp-vision.jpg', caption: '비전 검사 통계 — KPI · 불량 파레토와 검사 목록' },
-				{ src: 'case/mcp-ng.jpg', caption: '검사 결과 정정 — 여러 화면을 MDI 탭으로 열어 두고 작업' }
+				{ src: 'case/qdp-vision.jpg', caption: '비전 검사 통계 — KPI · 불량 파레토와 검사 목록' },
+				{ src: 'case/qdp-ng.jpg', caption: '검사 결과 정정 — 여러 화면을 MDI 탭으로 열어 두고 작업' }
 			]
 		}
 	},
 	{
-		slug: 'map-web',
-		title: 'MAP',
+		slug: 'vms',
+		title: '비전 검사 관제 시스템',
 		date: '2026.10',
-		category: '비전 검사 관제 시스템',
+		category: 'AI 비전 검사 · 학습 데이터',
 		format: 'PC',
 		stack: 'React · TypeScript · Chart.js',
 		point: '제조 라인의 AI 비전 검사와 공정 품질을 한 화면에서 보고, 검사 이미지에 라벨을 달아 학습 데이터셋을 만들고 모델을 설비에 배포하는 관제 웹입니다.',
 		roles: ['화면 설계', '프론트 개발', '이미지 라벨링 도구'],
 		tags: ['demo', 'dev', 'admin'],
-		thumb: 'img/map-web.jpg',
-		demo: 'map-web/',
+		thumb: 'img/vms.jpg',
+		demo: 'vms/',
 		description: 'AI 비전 검사 결과와 압입 공정 품질, 공정별 전력 사용량을 한 화면에 모아 보는 관제 시스템입니다. NG 이미지를 확인하고 조치를 남기며, 검사 이미지에 라벨을 달아 데이터셋을 만들고 학습된 검사 모델을 설비로 배포하는 흐름까지 다룹니다.',
 		caseStudy: {
 			did: [
@@ -290,12 +290,12 @@ export const projects: Project[] = [
 					'비전 NG 모니터링에서 유형별 추이를 보고, 이미지 보기로 NG 이미지를 엽니다',
 					'데이터셋에서 이미지 라벨링을 열고, 도형 도구로 결함에 라벨을 달아 저장합니다'
 				],
-				links: [{ label: 'MAP 열기', href: 'map-web/' }],
+				links: [{ label: '비전 검사 관제 시스템 열기', href: 'vms/' }],
 				note: '사업장 · 설비 · 사람은 모두 지어낸 가상 데이터이고, 검사 이미지는 캔버스로 그린 가상 부품입니다. 바꾼 내용은 지금 쓰는 브라우저에만 저장됩니다.'
 			},
 			shots: [
-				{ src: 'case/map-labeling.jpg', caption: '이미지 라벨링 — 가상 부품 이미지에 결함 라벨 달기' },
-				{ src: 'case/map-vision-ng.jpg', caption: '비전 NG 모니터링 — 유형별 NG 발생 추이와 누적 검출률' }
+				{ src: 'case/vms-labeling.jpg', caption: '이미지 라벨링 — 가상 부품 이미지에 결함 라벨 달기' },
+				{ src: 'case/vms-vision-ng.jpg', caption: '비전 NG 모니터링 — 유형별 NG 발생 추이와 누적 검출률' }
 			]
 		}
 	},
