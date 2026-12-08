@@ -490,12 +490,12 @@ export const projects: Project[] = [
 		format: '반응형',
 		stack: 'Vue.js',
 		point: '운영 중인 라이딩 플랫폼의 UI/UX를 다시 정리하고 Vue.js로 프론트를 개발했습니다.',
-		roles: ['UI/UX 재정리', '퍼블리싱', 'Vue.js 개발'],
+		roles: ['UI/UX 재정리', '화면 구현', 'Vue.js 개발'],
 		tags: ['demo', 'dev', 'responsive'],
 		thumb: 'img/airbike.jpg',
 		demo: 'airbike/#/',
 		fullShot: 'img/full/airbike.jpg',
-		description: '자전거 라이딩 플랫폼입니다. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 퍼블리싱을 포함한 프론트 개발을 맡았습니다.',
+		description: '자전거 라이딩 플랫폼입니다. Vue.js로 개발된 프로젝트로, 서비스의 UI/UX를 다시 정리하고 프론트 개발을 맡았습니다.',
 		caseStudy: {
 			flow: {
 				steps: [
@@ -517,12 +517,12 @@ export const projects: Project[] = [
 		format: '반응형',
 		stack: 'Next.js',
 		point: '어학연수 플랫폼을 UI/UX 디자인부터 Next.js 프론트 개발까지 맡았습니다.',
-		roles: ['UI/UX 디자인', '퍼블리싱', 'Next.js 개발'],
+		roles: ['UI/UX 디자인', '화면 구현', 'Next.js 개발'],
 		tags: ['demo', 'dev', 'responsive'],
 		thumb: 'img/bs_uhak.jpg',
 		demo: 'bs-uhak/',
 		demoView: 'mo', // 원래 모바일 웹 (PC 에선 가운데 좁은 칸)
-		description: '어학연수 플랫폼 프로젝트입니다. Next.js로 개발했고, UI/UX 디자인부터 퍼블리싱을 포함한 프론트 개발까지 맡았습니다.',
+		description: '어학연수 플랫폼 프로젝트입니다. Next.js로 개발했고, UI/UX 디자인부터 프론트 개발까지 맡았습니다.',
 		caseStudy: {
 			flow: {
 				steps: [
@@ -575,11 +575,11 @@ export const projects: Project[] = [
 		category: '국가과제 · 관리자',
 		format: 'PC',
 		point: '종이 문서로 하던 엔진 정비 기록을 웹 관리 화면으로 옮겼습니다. 창원 STX엔진에 7개월 상주했습니다.',
-		roles: ['전체 디자인', '퍼블리싱', '7개월 상주'],
+		roles: ['전체 디자인', '화면 구현', '7개월 상주'],
 		tags: ['demo', 'admin'],
 		thumb: 'img/stx.jpg',
 		demo: 'stxadmin/index.html',
-		description: 'STX엔진의 기존 아날로그식 문서 처리 방식을 대체하고자 발주된 프로젝트입니다. 국가과제로 선정되어 창원에 있는 STX엔진에 7개월가량 상주하며 진행했고, 전체 디자인과 퍼블리싱을 맡았습니다.',
+		description: 'STX엔진의 기존 아날로그식 문서 처리 방식을 대체하고자 발주된 프로젝트입니다. 국가과제로 선정되어 창원에 있는 STX엔진에 7개월가량 상주하며 진행했고, 전체 디자인과 화면 구현을 맡았습니다.',
 		caseStudy: {
 			background: [
 				'엔진 정비(오버홀) 과정에서 오가는 입고·이력·품질 문서를 종이로 관리하던 것을 웹 시스템으로 옮기는 프로젝트였습니다.',
@@ -587,7 +587,7 @@ export const projects: Project[] = [
 			],
 			did: [
 				'관리자 화면 전체의 UI 디자인',
-				'모든 화면의 퍼블리싱 (HTML · CSS · jQuery)',
+				'모든 화면 구현 (HTML · CSS · jQuery)',
 				'입고정보 · 이력관리 · 품질문서 · 긴급일정 · 소요율 집계 화면 구성'
 			],
 			flow: {
@@ -618,12 +618,12 @@ export const projects: Project[] = [
 		date: '2022.05',
 		category: '유아 · 부모 강의 플랫폼',
 		format: '반응형',
-		point: '유치원생과 부모를 위한 강의 플랫폼입니다. 클라이언트 디자이너 시안에 피드백하며 전체를 퍼블리싱했습니다.',
-		roles: ['시안 피드백', '전체 퍼블리싱'],
+		point: '유치원생과 부모를 위한 강의 플랫폼입니다. 클라이언트 디자이너 시안에 피드백하며 전체 화면을 구현했습니다.',
+		roles: ['시안 피드백', '전체 화면 구현'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/ciel.jpg',
 		demo: 'cielpia/main/pure_main.html',
-		description: '유치원생과 부모님을 대상으로 여러 강의를 제공하는 플랫폼형 사이트입니다. 클라이언트 측에 디자이너가 있어, 전달받은 시안에 대한 피드백과 전체 퍼블리싱을 맡았습니다.'
+		description: '유치원생과 부모님을 대상으로 여러 강의를 제공하는 플랫폼형 사이트입니다. 클라이언트 측에 디자이너가 있어, 전달받은 시안에 대한 피드백과 전체 화면 구현을 맡았습니다.'
 	},
 	{
 		slug: 'vipevent',
@@ -632,7 +632,7 @@ export const projects: Project[] = [
 		category: '해외 박람회 전문 여행사',
 		format: '반응형',
 		point: 'TourOffice 반응형 기본형을 해외 박람회 전문 사이트로 맞춤 개발하고, 이후 유지보수도 맡았습니다.',
-		roles: ['맞춤 개발', '퍼블리싱', '유지보수'],
+		roles: ['맞춤 개발', '화면 구현', '유지보수'],
 		tags: ['responsive'],
 		thumb: 'img/vipevent.jpg',
 		fullShot: 'img/full/vipevent.jpg',
@@ -644,12 +644,12 @@ export const projects: Project[] = [
 		date: '2021.09',
 		category: '미국 전문 여행사 리뉴얼',
 		format: '반응형',
-		point: '클라이언트 디자이너와 시안을 정한 뒤, 퍼블리싱은 혼자 끝까지 진행했습니다.',
-		roles: ['디자이너 협업', '퍼블리싱 단독'],
+		point: '클라이언트 디자이너와 시안을 정한 뒤, 화면 구현은 혼자 끝까지 진행했습니다.',
+		roles: ['디자이너 협업', '화면 구현 단독'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/athome.jpg',
 		demo: 'athome/main/pure_main.html',
-		description: '미국 전문 여행사 사이트의 리뉴얼 프로젝트입니다. 클라이언트 측 디자이너와 협업해 시안을 결정한 뒤, 퍼블리싱은 단독으로 진행했습니다.'
+		description: '미국 전문 여행사 사이트의 리뉴얼 프로젝트입니다. 클라이언트 측 디자이너와 협업해 시안을 결정한 뒤, 화면 구현은 단독으로 진행했습니다.'
 	},
 	{
 		slug: 'hidden-cliff',
@@ -658,7 +658,7 @@ export const projects: Project[] = [
 		category: '제주 호텔 공식 · 예약 사이트',
 		format: '적응형',
 		point: '호텔 공식 사이트의 메인 · 상세를 리뉴얼하고, 오픈 후 배너와 유지보수를 맡았습니다.',
-		roles: ['리뉴얼 퍼블리싱', '배너 제작', '유지보수'],
+		roles: ['리뉴얼 구현', '배너 제작', '유지보수'],
 		tags: ['adaptive'],
 		thumb: 'img/hiddencliff.jpg',
 		fullShot: 'img/full/hidden-cliff.jpg',
@@ -671,11 +671,11 @@ export const projects: Project[] = [
 		category: '성지순례 전문 여행사',
 		format: '적응형',
 		point: '운영 중인 사이트의 전체 레이아웃을 리뉴얼하고, 이후 유지보수를 맡았습니다.',
-		roles: ['레이아웃 리뉴얼', '퍼블리싱', '유지보수'],
+		roles: ['레이아웃 리뉴얼', '화면 구현', '유지보수'],
 		tags: ['demo', 'adaptive'],
 		thumb: 'img/rothem.jpg',
 		demo: 'rothem/main/pure_main.html',
-		description: '해외 성지순례 전문 여행사 사이트입니다. 서비스 중인 사이트의 전반적인 레이아웃 리뉴얼 퍼블리싱과 그 후 유지보수를 맡았습니다.'
+		description: '해외 성지순례 전문 여행사 사이트입니다. 서비스 중인 사이트의 전반적인 레이아웃 리뉴얼 구현과 그 후 유지보수를 맡았습니다.'
 	},
 	{
 		slug: 'treksta',
@@ -697,19 +697,19 @@ export const projects: Project[] = [
 		category: '여행사 운영자용 관리자',
 		format: 'PC',
 		point: '여행사 운영자가 쓰는 예약관리 시스템을 리뉴얼했습니다. 예약 처리 흐름을 Try it 으로 직접 해 볼 수 있습니다.',
-		roles: ['리뉴얼 디자인', '퍼블리싱'],
+		roles: ['리뉴얼 디자인', '화면 구현'],
 		tags: ['demo', 'admin'],
 		thumb: 'img/toadmin.jpg',
 		demo: 'toadmin/main/pure_main.html',
-		description: 'TourOffice의 여행관리 시스템(TMS)으로, 업체와 계약한 여행사 운영자 전용 관리자(Admin) 페이지입니다. 리뉴얼 디자인과 퍼블리싱을 맡았습니다.',
+		description: 'TourOffice의 여행관리 시스템(TMS)으로, 업체와 계약한 여행사 운영자 전용 관리자(Admin) 페이지입니다. 리뉴얼 디자인과 화면 구현을 맡았습니다.',
 		caseStudy: {
 			background: [
 				'TourOffice는 여행사용 홈페이지 솔루션이고, TMS는 그 솔루션을 쓰는 여행사 운영자가 상품 · 예약 · 회원을 관리하는 관리자 시스템입니다.',
-				'기존 관리자 화면을 리뉴얼하는 프로젝트로, 디자인 리뉴얼과 퍼블리싱을 맡았습니다.'
+				'기존 관리자 화면을 리뉴얼하는 프로젝트로, 디자인 리뉴얼과 화면 구현을 맡았습니다.'
 			],
 			did: [
 				'관리자 화면 리뉴얼 디자인',
-				'대시보드 · 예약관리 등 관리자 화면 퍼블리싱'
+				'대시보드 · 예약관리 등 관리자 화면 구현'
 			],
 			flow: {
 				steps: [
@@ -739,12 +739,12 @@ export const projects: Project[] = [
 		date: '2020.10',
 		category: '국내여행 전문 여행사',
 		format: '적응형',
-		point: '메인 · 상세를 퍼블리싱하고, 오픈 후 추가 기능 개발 등 프론트 유지보수를 맡았습니다.',
-		roles: ['퍼블리싱', '추가 기능 개발', '유지보수'],
+		point: '메인 · 상세 화면을 구현하고, 오픈 후 추가 기능 개발 등 프론트 유지보수를 맡았습니다.',
+		roles: ['화면 구현', '추가 기능 개발', '유지보수'],
 		tags: ['adaptive'],
 		thumb: 'img/tourboss.jpg',
 		fullShot: 'img/full/tourboss.jpg',
-		description: '국내여행 전문 여행사 사이트입니다. 메인과 상세 페이지 퍼블리싱을 진행했고, 완료 후 추가 기능 개발 등 프론트 유지보수를 맡았습니다.'
+		description: '국내여행 전문 여행사 사이트입니다. 메인과 상세 페이지 화면 구현을 진행했고, 완료 후 추가 기능 개발 등 프론트 유지보수를 맡았습니다.'
 	},
 	{
 		slug: 'touroffice',
@@ -752,12 +752,12 @@ export const projects: Project[] = [
 		date: '2020.08',
 		category: '여행사 홈페이지 솔루션',
 		format: '반응형',
-		point: '여행사 솔루션 기본형을 반응형으로 리뉴얼하며 디자인과 퍼블리싱을 모두 맡았습니다.',
-		roles: ['전체 디자인', '반응형 퍼블리싱'],
+		point: '여행사 솔루션 기본형을 반응형으로 리뉴얼하며 디자인과 화면 구현을 모두 맡았습니다.',
+		roles: ['전체 디자인', '반응형 구현'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/touroffice.jpg',
 		demo: 'touroffice/main/pure_main.html',
-		description: 'TourOffice 솔루션의 기본형을 반응형으로 리뉴얼한 프로젝트입니다. 전체 디자인과 퍼블리싱을 맡았습니다. Try it 에서는 상품 목록 · 상세 · 예약을 해 보고, 그 예약을 TourOffice TMS 관리자 화면에서 처리할 수 있습니다.'
+		description: 'TourOffice 솔루션의 기본형을 반응형으로 리뉴얼한 프로젝트입니다. 전체 디자인과 화면 구현을 맡았습니다. Try it 에서는 상품 목록 · 상세 · 예약을 해 보고, 그 예약을 TourOffice TMS 관리자 화면에서 처리할 수 있습니다.'
 	},
 	{
 		slug: 'monami',
@@ -765,12 +765,12 @@ export const projects: Project[] = [
 		date: '2020.06',
 		category: '프랑스 현지투어 여행사',
 		format: '적응형',
-		point: '디자이너 시안에 피드백하며 퍼블리싱하고, 서비스 오픈 후 유지보수까지 맡았습니다.',
-		roles: ['시안 피드백', '퍼블리싱', '유지보수'],
+		point: '디자이너 시안에 피드백하며 화면을 구현하고, 서비스 오픈 후 유지보수까지 맡았습니다.',
+		roles: ['시안 피드백', '화면 구현', '유지보수'],
 		tags: ['demo', 'adaptive'],
 		thumb: 'img/monami.jpg',
 		demo: 'monami/main/pure_main.html',
-		description: '프랑스 전문 여행사 사이트입니다. 클라이언트 측 디자이너의 시안을 받아 피드백과 퍼블리싱을 진행했고, 서비스 시작 후 유지보수도 맡았습니다.'
+		description: '프랑스 전문 여행사 사이트입니다. 클라이언트 측 디자이너의 시안을 받아 피드백과 화면 구현을 진행했고, 서비스 시작 후 유지보수도 맡았습니다.'
 	},
 	{
 		slug: 'songdo-cablecar',
@@ -778,12 +778,12 @@ export const projects: Project[] = [
 		date: '2020.04',
 		category: '케이블카 공식 사이트',
 		format: '반응형',
-		point: '부산 송도 케이블카 공식 사이트의 배너를 디자인하고 퍼블리싱했습니다.',
-		roles: ['배너 디자인', '퍼블리싱'],
+		point: '부산 송도 케이블카 공식 사이트의 배너를 디자인하고 구현했습니다.',
+		roles: ['배너 디자인', '화면 구현'],
 		tags: ['responsive'],
 		thumb: 'img/songdo.jpg',
 		fullShot: 'img/full/songdo-cablecar.jpg',
-		description: '부산 송도에 있는 케이블카의 공식 사이트입니다. 배너 디자인과 퍼블리싱을 맡았습니다.'
+		description: '부산 송도에 있는 케이블카의 공식 사이트입니다. 배너 디자인과 구현을 맡았습니다.'
 	},
 	{
 		slug: 'mycultureis',
@@ -791,12 +791,12 @@ export const projects: Project[] = [
 		date: '2020.03',
 		category: '원데이 클래스 예약',
 		format: '반응형',
-		point: '세계 요리부터 한국 전통문화까지, 클래스 예약 사이트의 레이아웃을 디자인하고 퍼블리싱했습니다.',
-		roles: ['레이아웃 디자인', '퍼블리싱', '유지보수'],
+		point: '세계 요리부터 한국 전통문화까지, 클래스 예약 사이트의 레이아웃을 디자인하고 구현했습니다.',
+		roles: ['레이아웃 디자인', '화면 구현', '유지보수'],
 		tags: ['demo', 'responsive'],
 		thumb: 'img/myculture.jpg',
 		demo: 'myculture/main/pure_main.html',
-		description: '세계 각국 요리부터 한국 전통문화까지 클래스를 예약하는 사이트입니다. 레이아웃 디자인과 퍼블리싱에 참여해 완성했고, 유지보수까지 맡았습니다.'
+		description: '세계 각국 요리부터 한국 전통문화까지 클래스를 예약하는 사이트입니다. 레이아웃 디자인과 화면 구현에 참여해 완성했고, 유지보수까지 맡았습니다.'
 	},
 	{
 		slug: 'ryokanclub',
@@ -804,12 +804,12 @@ export const projects: Project[] = [
 		date: '2020.03',
 		category: '일본 료칸 여행사',
 		format: '반응형',
-		point: '이전 작업자의 작업을 이어받아 전체 퍼블리싱을 마무리하고, 이후 유지보수를 맡았습니다.',
-		roles: ['작업 인수', '퍼블리싱', '유지보수'],
+		point: '이전 작업자의 작업을 이어받아 전체 화면 구현을 마무리하고, 이후 유지보수를 맡았습니다.',
+		roles: ['작업 인수', '화면 구현', '유지보수'],
 		tags: ['responsive'],
 		thumb: 'img/ryokan.jpg',
 		fullShot: 'img/full/ryokanclub.jpg',
-		description: '일본 료칸 여행 전문 여행사 사이트입니다. 이전 작업자의 작업을 이어받아 전반적인 퍼블리싱을 맡았고, 완료 후 유지보수도 맡았습니다.'
+		description: '일본 료칸 여행 전문 여행사 사이트입니다. 이전 작업자의 작업을 이어받아 전반적인 화면 구현을 맡았고, 완료 후 유지보수도 맡았습니다.'
 	}
 ];
 
