@@ -1,0 +1,1 @@
+import{k as o}from"./index-BtsnWqox.js";const p={getBFLookup(t,s,e){return o.post(`/feas/lookup/${t}`,s,e)},getBFList(t,s){return o.post("/feas/lists",t,s)},getBFView(t,s){return o.post("/feas/rfq",t,s)},simulationBF(t,s){return o.post("/feas/simulation",t,s)}};export{p as B};
